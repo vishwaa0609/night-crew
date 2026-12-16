@@ -3,7 +3,7 @@ import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { createOmega, modelRouter, setDefaultToolJournal, InMemoryOmegaDurableTaskJournalStore, requireToolJournal } from "@future-agi/omega-core";
+import { createOmega, modelRouter } from "@future-agi/omega-core";
 import { scriptedModel } from "@future-agi/omega-core/testing";
 import { createCrewAgents } from "../src/crew/agents.js";
 import { createBatchWorkflow, runBatch } from "../src/crew/batch-workflow.js";
@@ -15,11 +15,6 @@ test("batch workflow execution with scripted model (approve path)", async () => 
       "APPROVE\n# Summary\nFixed issue.\n## Fixed issues\n- S123, lines 1-2\n## How it was verified\nRan tests.",
     ],
   });
-
-  try {
-    requireToolJournal();
-    setDefaultToolJournal(new InMemoryOmegaDurableTaskJournalStore());
-  } catch {}
 
   const router = modelRouter({
     id: "test-router",
@@ -60,6 +55,7 @@ test("batch workflow execution with scripted model (approve path)", async () => 
     },
   });
 
+  if (run.status !== "succeeded") console.log(JSON.stringify(run, null, 2));
   assert.strictEqual(run.status, "succeeded");
   assert.strictEqual(store.threads().length, 0); // cleaned up on finish
 
@@ -73,11 +69,6 @@ test("batch workflow execution with reject path", async () => {
       "REJECT: Changes behavior.\n# Summary\nBad fix.",
     ],
   });
-
-  try {
-    requireToolJournal();
-    setDefaultToolJournal(new InMemoryOmegaDurableTaskJournalStore());
-  } catch {}
 
   const router = modelRouter({
     id: "test-router",
@@ -113,6 +104,7 @@ test("batch workflow execution with reject path", async () => {
     log: (ev) => {},
   });
 
+  if (run.status !== "succeeded") console.log(JSON.stringify(run, null, 2));
   assert.strictEqual(run.status, "succeeded");
   const output = run.output || run.result;
   const parsed = typeof output === "string" ? JSON.parse(output) : output;

@@ -18,7 +18,7 @@ export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any)
       const batch = JSON.parse(args.batchJson);
       deps.log("scout", "prepare", { batchKey: batch.key });
       const res = await deps.prepare(batch);
-      return JSON.stringify(res);
+      return res;
     },
   });
 
@@ -30,7 +30,7 @@ export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any)
       const batch = JSON.parse(args.batchJson);
       deps.log("tirion", "fix", { batchKey: batch.key });
       const res = await deps.fix(batch, args.worktreeDir);
-      return JSON.stringify(res);
+      return res;
     },
   });
 
@@ -42,7 +42,7 @@ export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any)
       const batch = JSON.parse(args.batchJson);
       deps.log("verifier", "check", { batchKey: batch.key });
       const res = await deps.check(batch, args.worktreeDir);
-      return JSON.stringify(res);
+      return res;
     },
   });
 
@@ -54,27 +54,30 @@ export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any)
       worktreeDir: "string",
       branch: "string",
       reviewContent: "string",
-      checkContent: "string",
+      checkContent: "object",
     },
     execute: async (args: {
       batchJson: string;
       worktreeDir: string;
       branch: string;
-      reviewContent: string;
-      checkContent: string;
+      reviewContent: any;
+      checkContent: any;
     }) => {
       const batch = JSON.parse(args.batchJson);
-      const reviewText = args.reviewContent;
+      const reviewText = typeof args.reviewContent === "string" 
+        ? args.reviewContent 
+        : (args.reviewContent?.content || JSON.stringify(args.reviewContent));
       const verdict = parseReviewVerdict(reviewText);
 
-      let checkRes: any = {};
-      if (typeof args.checkContent === "object" && args.checkContent !== null) {
-        checkRes = args.checkContent;
-      } else {
+      let checkRes: any = args.checkContent;
+      if (checkRes && typeof checkRes === "object" && "content" in checkRes) {
+        checkRes = checkRes.content;
+      }
+      if (typeof checkRes === "string") {
         try {
-          checkRes = JSON.parse(args.checkContent);
+          checkRes = JSON.parse(checkRes);
         } catch {
-          checkRes = { ok: false, reasons: [args.checkContent] };
+          checkRes = { ok: false, reasons: [checkRes] };
         }
       }
 
