@@ -37,6 +37,7 @@ env:
   STATE_DIR: ${{ github.workspace }}/state
   NIGHT_CREW_MODELS: google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite,google:gemma-4-31b-it
   TIRION_HOME: ${{ github.workspace }}/.tirion-home
+  TEST_COMMAND: ${{ vars.TEST_COMMAND || 'npm test' }}
 
 jobs:
   shift:
