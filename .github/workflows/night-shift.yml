@@ -43,6 +43,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Fail fast
+        run: |
+          if [ -z "$SONAR_TOKEN" ] || [ -z "$GEMINI_API_KEY" ] || [ -z "$TARGET_TOKEN" ] || [ -z "$SONAR_ORG" ] || [ -z "$SONAR_PROJECT_KEY" ] || [ -z "$TARGET_REPO" ]; then
+            echo "Required environment variables are missing."
+            exit 1
+          fi
       - name: Checkout this repo
         uses: actions/checkout@v4
 
@@ -59,14 +65,15 @@ jobs:
 
       - name: Restore state
         run: |
+          mkdir -p /tmp/crew-state
           git fetch origin crew-state || true
           if git rev-parse --verify origin/crew-state >/dev/null 2>&1; then
-            git worktree add /tmp/crew-state origin/crew-state
-            mkdir -p "$STATE_DIR"
-            cp -r /tmp/crew-state/state/* "$STATE_DIR"/ || true
+            git worktree add -B crew-state /tmp/crew-state origin/crew-state
           else
-            mkdir -p "$STATE_DIR"
+            git worktree add --orphan -b crew-state /tmp/crew-state
           fi
+          mkdir -p "$STATE_DIR"
+          cp -r /tmp/crew-state/state/* "$STATE_DIR"/ || true
 
       - name: Checkout target repo
         uses: actions/checkout@v4
@@ -97,6 +104,8 @@ jobs:
           tirion vortex status --json || true
 
       - name: Run shift
+        env:
+          GITHUB_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           cd "$TARGET_DIR"
@@ -108,41 +117,46 @@ jobs:
           node "$GITHUB_WORKSPACE/dist/cli.js" gates || true
 
       - name: Morning report
+        env:
+          GITHUB_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           cd "$TARGET_DIR"
           HHMM=$(date -u +%H%M)
-          if [ "$HHMM" -ge 0130 ]; then
+          if [ "$((10#$HHMM))" -ge 130 ]; then
             node "$GITHUB_WORKSPACE/dist/cli.js" report
           fi
 
       - name: Save state and push to crew-state
         if: always()
         run: |
-          mkdir -p /tmp/crew-state
-          if git rev-parse --verify origin/crew-state >/dev/null 2>&1; then
-            git worktree add /tmp/crew-state origin/crew-state
-          else
-            git worktree add --orphan /tmp/crew-state crew-state
+          node "$GITHUB_WORKSPACE/dist/cli.js" log >> "$STATE_DIR/timeline.txt" || true
+          if [ ! -d /tmp/crew-state ]; then
+            git fetch origin crew-state || true
+            if git rev-parse --verify origin/crew-state >/dev/null 2>&1; then
+              git worktree add -B crew-state /tmp/crew-state origin/crew-state
+            else
+              git worktree add --orphan -b crew-state /tmp/crew-state
+            fi
           fi
           cd /tmp/crew-state
-          mkdir -p state
-          cp -r "$STATE_DIR"/* state/ || true
-          rm -rf state/worktrees || true
-          cd "$GITHUB_WORKSPACE"
-          node dist/cli.js log >> "$STATE_DIR/timeline.txt" || true
-          cd /tmp/crew-state
-          cp -r "$STATE_DIR"/* state/ || true
+          git config user.name "night-crew[bot]"
+          git config user.email "night-crew@users.noreply.github.com"
+          rsync -a --delete --exclude 'worktrees/' "$STATE_DIR/" ./state/
           git add state
-          git status
-          git commit -m "night-crew state $(date -u +'%Y-%m-%d %H:%M:%S UTC)" || true
-          git push origin crew-state || true
+          if ! git diff-index --quiet HEAD; then
+            git commit -m "night-crew state $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+            git pull --rebase origin crew-state
+            git push origin HEAD:crew-state
+          fi
 
       - name: Upload artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: night-shift-${{ github.run_id }}
           path: |
-            state/runlog.jsonl
-            state/report.md
-            state/timeline.txt
+            ${{ env.STATE_DIR }}/runlog.jsonl
+            ${{ env.STATE_DIR }}/timeline.txt
+            ${{ env.TARGET_DIR }}/reports/
+          if-no-files-found: ignore
