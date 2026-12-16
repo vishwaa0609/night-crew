@@ -11,6 +11,7 @@
     "night-crew": "dist/cli.js"
   },
   "scripts": {
+    "pretest": "node -e \"import('fs').then(fs => fs.mkdirSync('coverage', { recursive: true }))\"",
     "build": "tsc",
     "test": "node --import tsx --test --experimental-test-coverage --test-reporter=spec --test-reporter=lcov --test-reporter-destination=stdout --test-reporter-destination=coverage/lcov.info test/**/*.test.ts",
     "lint": "tsc --noEmit"
