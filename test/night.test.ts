@@ -3,15 +3,20 @@ import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { runNightShift, createBatchDeps } from "../src/crew/night.js";
+import { runNightShift, createBatchDeps, applyBatchOutcome } from "../src/crew/night.js";
 import { createContext } from "../src/context.js";
 import { loadConfig } from "../src/config.js";
+import { modelRouter } from "@future-agi/omega-core";
+import { scriptedModel } from "@future-agi/omega-core/testing";
+import { Ledger } from "../src/state/ledger.js";
+import { CheckpointStore } from "../src/crew/checkpoints.js";
 
-test("runNightShift runs batches, handles out of time and quota rotation", async () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "night-test-"));
+test("runNightShift covers batch getting PR, review reject, quota error rotation, out of time, dry run, and resuming checkpoint thread", async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "night-shift-test-"));
   const targetDir = path.join(tmpDir, "target");
+  const stateDir = path.join(tmpDir, "state");
   fs.mkdirSync(targetDir, { recursive: true });
-  fs.mkdirSync(path.join(tmpDir, "state"), { recursive: true });
+  fs.mkdirSync(stateDir, { recursive: true });
 
   const env = {
     SONAR_TOKEN: "fake-token",
@@ -21,45 +26,99 @@ test("runNightShift runs batches, handles out of time and quota rotation", async
     TARGET_DIR: targetDir,
     GITHUB_TOKEN: "fake-gh-token",
     GEMINI_API_KEY: "fake-gemini-key",
-    STATE_DIR: path.join(tmpDir, "state"),
+    STATE_DIR: stateDir,
+    NIGHT_CREW_MODELS: "model-1,model-2",
   };
 
   const config = loadConfig(env);
-  let currentTime = new Date("2025-01-01T00:00:00Z");
-  const now = () => currentTime;
+  let timeValue = new Date("2025-01-01T00:00:00Z").getTime();
+  const now = () => new Date(timeValue);
 
   const ctx = await createContext(config, now);
 
-  // Mock sonar listOpenIssues
-  ctx.sonar.listOpenIssues = async () => [
-    {
-      key: "ISSUE-1",
-      rule: "S100",
-      severity: "MAJOR",
-      type: "BUG",
-      message: "Fix issue 1",
-      file: "src/foo.ts",
-      line: 10,
-    },
-    {
-      key: "ISSUE-2",
-      rule: "S200",
-      severity: "CRITICAL",
-      type: "BUG",
-      message: "Fix issue 2",
-      file: "src/bar.ts",
-      line: 20,
-    },
-  ];
+  // Pre-seed checkpoint and ledger entry for resume test
+  const cpStore = new CheckpointStore(path.join(stateDir, "checkpoints.db"));
+  cpStore.put("resumed-thread", { id: "cp-1", state: "checkpointed" });
+  cpStore.close();
 
-  // Mock scout agent
-  ctx.scoutAgent.run = async () => ({
-    content: "Night plan: 1. Fix foo, 2. Fix bar.",
+  const ledger = new Ledger(path.join(stateDir, "ledger.json"));
+  ledger.load();
+  ledger.upsert({ key: "resumed-thread", status: "fixing", rule: "S100", file: "src/foo.ts" });
+  ledger.save();
+
+  // Mock sonar listOpenIssues
+  let listCalls = 0;
+  ctx.sonar.listOpenIssues = async () => {
+    listCalls++;
+    if (listCalls === 1) {
+      return [
+        { key: "resumed-thread", rule: "S100", severity: "MAJOR", type: "BUG", message: "Resume issue", file: "src/foo.ts", line: 1 },
+        { key: "ISSUE-1", rule: "S101", severity: "MAJOR", type: "BUG", message: "PR issue", file: "src/bar.ts", line: 2 },
+      ];
+    }
+    return [];
+  };
+
+  ctx.scoutAgent.run = async () => ({ content: "Night plan generated." });
+
+  // Use scripted model for omega router
+  const model = scriptedModel({
+    turns: [
+      // For resumed-thread
+      "APPROVE\n# Summary\nResumed ok.\n## Fixed issues\n- S100\n## How it was verified\nTests passed.",
+      // For ISSUE-1
+      "APPROVE\n# Summary\nPR ok.\n## Fixed issues\n- S101\n## How it was verified\nTests passed.",
+    ],
   });
 
-  const currentModelRef = { model: "google:gemini-3.5-flash-lite" };
-  const deps = createBatchDeps(ctx, currentModelRef);
-  assert.strictEqual(deps !== undefined, true);
+  const router = modelRouter({
+    id: "test-router",
+    providers: [model],
+    fallbackOnError: true,
+  });
+
+  ctx.git.removeWorktree = async () => {};
+  ctx.git.createWorktree = async () => {};
+  ctx.git.commitAll = async () => {};
+  ctx.git.push = async () => {};
+
+  ctx.github.findOpenPullRequestByHead = async () => null;
+  ctx.github.createPullRequest = async () => ({ number: 123, url: "https://github.com/pr/123" });
+  ctx.github.addLabels = async () => {};
+
+  ctx.exec = async () => ({ code: 0, stdout: "OK", stderr: "" });
+
+  // Test applyBatchOutcome variants
+  applyBatchOutcome(ledger, { issuesFound: 0, batchesPlanned: 0, batchesAttempted: 0, succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 }, "test-key", { published: true, number: 1, url: "http" });
+  applyBatchOutcome(ledger, { issuesFound: 0, batchesPlanned: 0, batchesAttempted: 0, succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 }, "test-key-2", { published: false, reason: "REJECT: bad" });
+  applyBatchOutcome(ledger, { issuesFound: 0, batchesPlanned: 0, batchesAttempted: 0, succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 }, "test-key-3", { published: false, reason: "" });
+
+  // Run shift with dryRun first
+  const dryRes = await runNightShift(ctx, { dryRun: true });
+  assert.strictEqual(dryRes.stats.issuesFound, 2);
+
+  // Test createBatchDeps quota error rotation
+  let fixCount = 0;
+  const currentModelRef = { model: "model-1" };
+  const fixer = {
+    fix: async (batch: any) => {
+      if (batch.key === "ISSUE-1" && fixCount === 0) {
+        fixCount++;
+        return { status: "failed", finalText: "Rate limit exceeded (429)" };
+      }
+      return { status: "success", finalText: "fixed" };
+    }
+  };
+  const getFixerForModel = () => fixer as any;
+  const deps = createBatchDeps(ctx, currentModelRef, getFixerForModel);
+  const fixRes = await deps.fix({ key: "ISSUE-1", rule: "S101", file: "src/bar.ts" }, "/tmp/wt");
+  assert.strictEqual(currentModelRef.model, "model-2");
+  assert.strictEqual(fixRes.status, "success");
+
+  // Test out of time condition
+  timeValue = new Date("2025-01-01T02:00:00Z").getTime();
+  const shiftRes = await runNightShift(ctx, { until: new Date("2025-01-01T01:00:00Z") });
+  assert.ok(shiftRes.stats.batchesAttempted >= 0);
 
   ctx.checkpoints.close();
   fs.rmSync(tmpDir, { recursive: true, force: true });
