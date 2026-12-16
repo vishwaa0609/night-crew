@@ -1,0 +1,122 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import path from 'node:path';
+
+const execFileAsync = promisify(execFile);
+
+export type Exec = (cmd: string, args: string[], opts: { cwd: string; timeoutMs?: number }) => Promise<{ code: number; stdout: string; stderr: string }>;
+
+export class GitError extends Error {
+  constructor(public command: string, public code: number, public stderr: string) {
+    super(`Git command '${command}' failed with code ${code}: ${stderr}`);
+    this.name = 'GitError';
+  }
+}
+
+export const execFileExec: Exec = async (cmd, args, opts) => {
+  try {
+    const result = await execFileAsync(cmd, args, {
+      cwd: opts.cwd,
+      timeout: opts.timeoutMs,
+      encoding: 'utf-8',
+      maxBuffer: 10 * 1024 * 1024,
+    });
+    return {
+      code: 0,
+      stdout: result.stdout ?? '',
+      stderr: result.stderr ?? '',
+    };
+  } catch (err: any) {
+    return {
+      code: typeof err.code === 'number' ? err.code : 1,
+      stdout: err.stdout ?? '',
+      stderr: err.stderr ?? err.message ?? '',
+    };
+  }
+};
+
+export class Git {
+  constructor(private exec: Exec = execFileExec, private repoDir: string = process.cwd()) {}
+
+  async currentHead(): Promise<string> {
+    const res = await this.run(['rev-parse', 'HEAD']);
+    return res.stdout.trim();
+  }
+
+  async createWorktree(branch: string, dir: string, base: string = 'HEAD'): Promise<void> {
+    await this.run(['worktree', 'add', '-B', branch, dir, base]);
+  }
+
+  async removeWorktree(dir: string): Promise<void> {
+    await this.run(['worktree', 'remove', '--force', dir]);
+  }
+
+  async changedFiles(dir: string): Promise<string[]> {
+    const diffRes = await this.exec('git', ['diff', '--name-only', 'HEAD'], { cwd: dir });
+    if (diffRes.code !== 0) {
+      throw new GitError('git diff --name-only HEAD', diffRes.code, diffRes.stderr);
+    }
+    const untrackedRes = await this.exec('git', ['ls-files', '--others', '--exclude-standard'], { cwd: dir });
+    if (untrackedRes.code !== 0) {
+      throw new GitError('git ls-files --others --exclude-standard', untrackedRes.code, untrackedRes.stderr);
+    }
+
+    const filesSet = new Set<string>();
+    for (const line of diffRes.stdout.split('\n')) {
+      const trimmed = line.trim();
+      if (trimmed) filesSet.add(trimmed);
+    }
+    for (const line of untrackedRes.stdout.split('\n')) {
+      const trimmed = line.trim();
+      if (trimmed) filesSet.add(trimmed);
+    }
+    return Array.from(filesSet);
+  }
+
+  async diffStats(dir: string): Promise<{ files: number; added: number; removed: number }> {
+    const res = await this.run(['diff', '--numstat', 'HEAD'], dir);
+    let added = 0;
+    let removed = 0;
+    const fileSet = new Set<string>();
+
+    for (const line of res.stdout.split('\n')) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const parts = trimmed.split(/\s+/);
+      if (parts.length >= 3) {
+        if (parts[0] !== '-') added += parseInt(parts[0], 10) || 0;
+        if (parts[1] !== '-') removed += parseInt(parts[1], 10) || 0;
+        fileSet.add(parts.slice(2).join(' '));
+      }
+    }
+    return {
+      files: fileSet.size,
+      added,
+      removed,
+    };
+  }
+
+  async commitAll(dir: string, message: string): Promise<void> {
+    await this.exec('git', ['add', '-A'], { cwd: dir });
+    const commitRes = await this.exec('git', ['commit', '-m', message], { cwd: dir });
+    if (commitRes.code !== 0) {
+      throw new GitError(`git commit -m "${message}"`, commitRes.code, commitRes.stderr);
+    }
+  }
+
+  async push(dir: string, branch: string): Promise<void> {
+    const res = await this.exec('git', ['push', '-u', 'origin', branch, '--force-with-lease'], { cwd: dir });
+    if (res.code !== 0) {
+      throw new GitError(`git push -u origin ${branch} --force-with-lease`, res.code, res.stderr);
+    }
+  }
+
+  private async run(args: string[], customDir?: string): Promise<{ stdout: string; stderr: string }> {
+    const cwd = customDir ?? this.repoDir;
+    const res = await this.exec('git', args, { cwd });
+    if (res.code !== 0) {
+      throw new GitError(`git ${args.join(' ')}`, res.code, res.stderr);
+    }
+    return res;
+  }
+}

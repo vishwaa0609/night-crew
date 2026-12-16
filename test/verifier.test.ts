@@ -1,0 +1,136 @@
+import test from 'node:test';
+import assert from 'node:assert';
+import { verifyBatch } from '../src/crew/verifier.js';
+import { Git, Exec } from '../src/git.js';
+import { Batch } from '../src/crew/batches.js';
+
+const batch: Batch = {
+  key: 'r1:src/target.ts:111122223333',
+  rule: 'r1',
+  file: 'src/target.ts',
+  issues: [{ key: 'i1', rule: 'r1', severity: 'MAJOR', type: 'BUG', message: 'msg', file: 'src/target.ts' }],
+};
+
+test('verifyBatch succeeds when all checks pass', async () => {
+  const fakeGit = {
+    async changedFiles() {
+      return ['src/target.ts'];
+    },
+    async diffStats() {
+      return { files: 1, added: 10, removed: 2 };
+    },
+  } as unknown as Git;
+
+  const fakeExec: Exec = async () => {
+    return { code: 0, stdout: 'tests passed', stderr: '' };
+  };
+
+  const verdict = await verifyBatch({
+    batch,
+    git: fakeGit,
+    worktreeDir: '/work',
+    exec: fakeExec,
+    testCommand: 'npm test',
+    maxChangedLines: 50,
+  });
+
+  assert.strictEqual(verdict.ok, true);
+  assert.deepStrictEqual(verdict.reasons, []);
+});
+
+test('verifyBatch rejects when no files changed', async () => {
+  const fakeGit = {
+    async changedFiles() {
+      return [];
+    },
+    async diffStats() {
+      return { files: 0, added: 0, removed: 0 };
+    },
+  } as unknown as Git;
+
+  const fakeExec: Exec = async () => ({ code: 0, stdout: '', stderr: '' });
+
+  const verdict = await verifyBatch({
+    batch,
+    git: fakeGit,
+    worktreeDir: '/work',
+    exec: fakeExec,
+    testCommand: 'npm test',
+  });
+
+  assert.strictEqual(verdict.ok, false);
+  assert.strictEqual(verdict.reasons.some((r) => r.includes('No files changed')), true);
+});
+
+test('verifyBatch rejects when changed file does not match batch file', async () => {
+  const fakeGit = {
+    async changedFiles() {
+      return ['src/target.ts', 'src/unauthorized.ts'];
+    },
+    async diffStats() {
+      return { files: 2, added: 15, removed: 2 };
+    },
+  } as unknown as Git;
+
+  const fakeExec: Exec = async () => ({ code: 0, stdout: '', stderr: '' });
+
+  const verdict = await verifyBatch({
+    batch,
+    git: fakeGit,
+    worktreeDir: '/work',
+    exec: fakeExec,
+    testCommand: 'npm test',
+  });
+
+  assert.strictEqual(verdict.ok, false);
+  assert.strictEqual(verdict.reasons.some((r) => r.includes('is not batch file')), true);
+});
+
+test('verifyBatch rejects when maxChangedLines exceeded', async () => {
+  const fakeGit = {
+    async changedFiles() {
+      return ['src/target.ts'];
+    },
+    async diffStats() {
+      return { files: 1, added: 100, removed: 20 };
+    },
+  } as unknown as Git;
+
+  const fakeExec: Exec = async () => ({ code: 0, stdout: '', stderr: '' });
+
+  const verdict = await verifyBatch({
+    batch,
+    git: fakeGit,
+    worktreeDir: '/work',
+    exec: fakeExec,
+    testCommand: 'npm test',
+    maxChangedLines: 50,
+  });
+
+  assert.strictEqual(verdict.ok, false);
+  assert.strictEqual(verdict.reasons.some((r) => r.includes('exceeds maxChangedLines')), true);
+});
+
+test('verifyBatch rejects when test command fails', async () => {
+  const fakeGit = {
+    async changedFiles() {
+      return ['src/target.ts'];
+    },
+    async diffStats() {
+      return { files: 1, added: 5, removed: 1 };
+    },
+  } as unknown as Git;
+
+  const fakeExec: Exec = async () => ({ code: 1, stdout: '', stderr: 'AssertionError' });
+
+  const verdict = await verifyBatch({
+    batch,
+    git: fakeGit,
+    worktreeDir: '/work',
+    exec: fakeExec,
+    testCommand: 'npm test',
+  });
+
+  assert.strictEqual(verdict.ok, false);
+  assert.strictEqual(verdict.reasons.some((r) => r.includes('Test command failed with exit code 1')), true);
+});

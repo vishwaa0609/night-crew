@@ -1,0 +1,100 @@
+import { SonarIssue } from '../sonar/client.js';
+import { batchKey } from '../state/ledger.js';
+
+export interface Batch {
+  key: string;
+  rule: string;
+  file: string;
+  issues: SonarIssue[];
+}
+
+const SEVERITY_ORDER: Record<string, number> = {
+  BLOCKER: 1,
+  CRITICAL: 2,
+  MAJOR: 3,
+  MINOR: 4,
+  INFO: 5,
+};
+
+export function planBatches(
+  issues: SonarIssue[],
+  {
+    maxBatchSize = 5,
+    maxBatches = 20,
+    skip = (key: string) => false,
+  }: {
+    maxBatchSize?: number;
+    maxBatches?: number;
+    skip?: (key: string) => boolean;
+  } = {}
+): Batch[] {
+  // Group issues by file then rule
+  const groups = new Map<string, SonarIssue[]>();
+
+  for (const issue of issues) {
+    const file = issue.file;
+    const rule = issue.rule;
+    if (!file || !rule) continue;
+    const groupKey = `${file}::${rule}`;
+    let list = groups.get(groupKey);
+    if (!list) {
+      list = [];
+      groups.set(groupKey, list);
+    }
+    list.push(issue);
+  }
+
+  const rawBatches: Batch[] = [];
+
+  for (const [groupKey, groupIssues] of groups.entries()) {
+    const [file, rule] = groupKey.split('::');
+    // Sort issues within group for deterministic hashing and splitting
+    const sortedIssues = [...groupIssues].sort((a, b) => a.key.localeCompare(b.key));
+
+    // Split into chunks of maxBatchSize
+    for (let i = 0; i < sortedIssues.length; i += maxBatchSize) {
+      const chunk = sortedIssues.slice(i, i + maxBatchSize);
+      const issueKeys = chunk.map((iss) => iss.key);
+      const key = batchKey(rule, file, issueKeys);
+
+      if (skip(key)) {
+        continue;
+      }
+
+      rawBatches.push({
+        key,
+        rule,
+        file,
+        issues: chunk,
+      });
+    }
+  }
+
+  // Sort batches by severity of highest severity issue in batch, then by fewest issues
+  rawBatches.sort((a, b) => {
+    const minSevA = Math.min(...a.issues.map((iss) => SEVERITY_ORDER[iss.severity?.toUpperCase()] || 99));
+    const minSevB = Math.min(...b.issues.map((iss) => SEVERITY_ORDER[iss.severity?.toUpperCase()] || 99));
+
+    if (minSevA !== minSevB) {
+      return minSevA - minSevB;
+    }
+    if (a.issues.length !== b.issues.length) {
+      return a.issues.length - b.issues.length;
+    }
+    return a.key.localeCompare(b.key);
+  });
+
+  return rawBatches.slice(0, maxBatches);
+}
+
+export function describeBatch(batch: Batch): string {
+  const issueLines = batch.issues
+    .map((iss) => {
+      const lineStr = iss.line !== undefined ? ` line ${iss.line}:` : '';
+      return `- [${batch.rule}]${lineStr} ${iss.message}`;
+    })
+    .join('\n');
+
+  return `Fix exactly these SonarQube issues in that one file with the smallest safe change, not to touch other files, not to change behaviour, to run the project's tests if they exist.
+${issueLines}`;
+}

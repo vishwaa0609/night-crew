@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert';
+import { planBatches, describeBatch } from '../src/crew/batches.js';
+import { SonarIssue } from '../src/sonar/client.js';
+
+test('planBatches groups by file and rule, splits by maxBatchSize, sorts by severity', () => {
+  const issues: SonarIssue[] = [
+    { key: 'i1', rule: 'ruleA', severity: 'MAJOR', type: 'BUG', message: 'msg1', file: 'src/a.ts', line: 10 },
+    { key: 'i2', rule: 'ruleA', severity: 'CRITICAL', type: 'BUG', message: 'msg2', file: 'src/a.ts', line: 12 },
+    { key: 'i3', rule: 'ruleB', severity: 'BLOCKER', type: 'VULN', message: 'msg3', file: 'src/b.ts', line: 5 },
+    { key: 'i4', rule: 'ruleA', severity: 'MINOR', type: 'CODE_SMELL', message: 'msg4', file: 'src/a.ts', line: 20 },
+  ];
+
+  const batches = planBatches(issues, { maxBatchSize: 2, maxBatches: 10 });
+  // There are 3 issues for ruleA in src/a.ts, split into chunks of 2 -> 2 batches, plus 1 batch for ruleB in src/b.ts = 3 batches total
+  assert.strictEqual(batches.length, 3);
+  assert.strictEqual(batches[0].file, 'src/b.ts');
+  assert.strictEqual(batches[0].rule, 'ruleB');
+  assert.strictEqual(batches[0].issues.length, 1);
+});
+
+test('planBatches respects skip function and maxBatches', () => {
+  const issues: SonarIssue[] = [
+    { key: 'i1', rule: 'ruleA', severity: 'MAJOR', type: 'BUG', message: 'msg1', file: 'src/a.ts' },
+    { key: 'i2', rule: 'ruleB', severity: 'MAJOR', type: 'BUG', message: 'msg2', file: 'src/b.ts' },
+  ];
+
+  const batches = planBatches(issues, {
+    skip: (key) => key.includes('ruleA'),
+    maxBatches: 5,
+  });
+
+  assert.strictEqual(batches.length, 1);
+  assert.strictEqual(batches[0].rule, 'ruleB');
+});
+
+test('describeBatch produces correct description text', () => {
+  const batch = {
+    key: 'ruleA:src/a.ts:1234567890ab',
+    rule: 'ruleA',
+    file: 'src/a.ts',
+    issues: [
+      { key: 'i1', rule: 'ruleA', severity: 'MAJOR', type: 'BUG', message: 'Fix typo', file: 'src/a.ts', line: 15 },
+    ],
+  };
+
+  const desc = describeBatch(batch);
+  assert.match(desc, /Fix exactly these SonarQube issues/);
+  assert.match(desc, /- \[ruleA\] line 15: Fix typo/);
+});
