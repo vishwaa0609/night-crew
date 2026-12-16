@@ -1,6 +1,8 @@
-export class SonarApiError extends Error {
-  constructor(public status: number, public endpoint: string) {
-    super(`Sonar API error: status ${status} at ${endpoint}`);
+import { requestWithRetry, HttpApiError } from '../http.js';
+
+export class SonarApiError extends HttpApiError {
+  constructor(status: number, endpoint: string) {
+    super(status, endpoint, `Sonar API error: status ${status} at ${endpoint}`);
     this.name = 'SonarApiError';
   }
 }
@@ -16,9 +18,42 @@ export interface SonarIssue {
   effort?: string;
 }
 
+export interface QualityGateCondition {
+  metricKey?: string;
+  status?: string;
+  [key: string]: unknown;
+}
+
 export interface QualityGateResult {
   status: string;
-  conditions: Array<any>;
+  conditions: QualityGateCondition[];
+}
+
+interface SonarRawIssue {
+  key: string;
+  rule: string;
+  severity: string;
+  type: string;
+  message: string;
+  component?: string;
+  line?: number;
+  effort?: string;
+}
+
+interface SonarSearchResponse {
+  total?: number;
+  issues?: SonarRawIssue[];
+  [key: string]: unknown;
+}
+
+interface SonarQualityGateResponse {
+  projectStatus?: {
+    status: string;
+    conditions?: QualityGateCondition[];
+  };
+  status?: string;
+  conditions?: QualityGateCondition[];
+  [key: string]: unknown;
 }
 
 export class SonarClient {
@@ -44,7 +79,7 @@ export class SonarClient {
     this.retryDelayMs = retryDelayMs;
   }
 
-  private async request(path: string, params: Record<string, string | number | undefined> = {}): Promise<any> {
+  private async request(path: string, params: Record<string, string | number | undefined> = {}): Promise<unknown> {
     const url = new URL(path, this.host);
     for (const [key, val] of Object.entries(params)) {
       if (val !== undefined) {
@@ -52,46 +87,24 @@ export class SonarClient {
       }
     }
 
-    let attempts = 0;
-    const maxAttempts = 4; // initial + 3 retries
+    const response = await requestWithRetry({
+      fetchImpl: this.fetchImpl,
+      url,
+      init: {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${this.token}`,
+          Accept: 'application/json',
+        },
+      },
+      retryDelayMs: this.retryDelayMs,
+    });
 
-    while (attempts < maxAttempts) {
-      attempts++;
-      try {
-        const response = await this.fetchImpl(url.toString(), {
-          method: 'GET',
-          headers: {
-            Authorization: `Bearer ${this.token}`,
-            Accept: 'application/json',
-          },
-        });
-
-        if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
-          if (attempts < maxAttempts) {
-            const delay = this.retryDelayMs * Math.pow(2, attempts - 1);
-            await new Promise((resolve) => setTimeout(resolve, delay));
-            continue;
-          }
-        }
-
-        if (!response.ok) {
-          throw new SonarApiError(response.status, path);
-        }
-
-        return await response.json();
-      } catch (err: any) {
-        if (err instanceof SonarApiError) {
-          throw err;
-        }
-        if (attempts >= maxAttempts) {
-          throw err;
-        }
-        const delay = this.retryDelayMs * Math.pow(2, attempts - 1);
-        await new Promise((resolve) => setTimeout(resolve, delay));
-      }
+    if (!response.ok) {
+      throw new SonarApiError(response.status, path);
     }
 
-    throw new SonarApiError(500, path);
+    return await response.json();
   }
 
   async listOpenIssues({
@@ -110,19 +123,18 @@ export class SonarClient {
     let totalRead = 0;
 
     while (p <= maxPages) {
-      const data = await this.request('/api/issues/search', {
+      const data = (await this.request('/api/issues/search', {
         componentKeys: projectKey,
         organization,
         resolved: 'false',
         ps: pageSize,
         p,
-      });
+      })) as SonarSearchResponse;
 
       const rawIssues = data.issues || [];
       const total = data.total ?? rawIssues.length;
 
       for (const raw of rawIssues) {
-        // component is formatted like "projectKey:path/to/file.ts"
         const component = raw.component || '';
         const colonIdx = component.indexOf(':');
         const file = colonIdx !== -1 ? component.slice(colonIdx + 1) : component;
@@ -164,10 +176,10 @@ export class SonarClient {
       branch,
     };
 
-    const data = await this.request('/api/qualitygates/project_status', params);
+    const data = (await this.request('/api/qualitygates/project_status', params)) as SonarQualityGateResponse;
     const statusObj = data.projectStatus || data;
     return {
-      status: statusObj.status,
+      status: statusObj.status || 'UNKNOWN',
       conditions: statusObj.conditions || [],
     };
   }
