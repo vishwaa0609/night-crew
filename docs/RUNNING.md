@@ -1,0 +1,34 @@
+# Running Night Crew
+
+Night Crew can be run locally via CLI or automatically overnight via GitHub Actions (`Night Shift`).
+
+## Setup and Configuration
+
+### GitHub Secrets
+Configure the following secrets in your GitHub repository settings:
+- `GEMINI_API_KEY`: API key for Gemini models (also used for `GOOGLE_API_KEY`).
+- `SONAR_TOKEN`: SonarQube token for quality gate checks and vortex setup.
+- `TARGET_REPO_TOKEN`: Personal Access Token (PAT) or GitHub App token with `contents` and `pull-requests` read/write permissions on the target repository.
+
+### GitHub Variables
+Configure the following repository variables:
+- `SONAR_ORG`: SonarQube organization name.
+- `SONAR_PROJECT_KEY` (or repository variable `TARGET_SONAR_PROJECT_KEY` as referenced in workflow env): SonarQube project key.
+- `TARGET_REPO`: Full name of the target repository (e.g., `owner/repo`).
+
+## Triggering a Run by Hand
+You can trigger the Night Shift workflow manually from the GitHub Actions tab using `workflow_dispatch`:
+- `max_batches`: Maximum number of batches to process (default: `6`).
+- `dry_run`: Run without pushing commits or opening pull requests (boolean, default: `false`).
+
+## Run Logs and Morning Report
+- **Run Log**: `state/runlog.jsonl` records all execution steps and outcomes.
+- **Morning Report**: `state/report.md` is generated on runs starting at or after 01:30 UTC.
+- **Timeline**: `state/timeline.txt` tracks timeline progress across runs.
+- **Artifacts**: Each workflow run uploads `runlog.jsonl`, `report.md`, and `timeline.txt` as artifacts named `night-shift-<run_id>`.
+
+## Pull-the-Plug Test & Resiliency
+Night Crew is designed to be resilient against interruptions and crashes:
+1. **Stale Tirion Session Sweep**: If a run is cancelled mid-batch or interrupted (the "pull-the-plug" test), the next run automatically detects and cleans up any stale Tirion session locks/processes.
+2. **Omega Checkpoints**: Batches resume from their last Omega checkpoint.
+3. **Ledger Protection**: The transaction ledger prevents duplicate pull requests or duplicate batch processing even if runs are restarted or overlapping.
