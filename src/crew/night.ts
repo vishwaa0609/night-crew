@@ -362,7 +362,7 @@ export async function runNightShift(
   ledger.save();
   for (const f of fixerMap.values()) {
     try {
-      f.dispose();
+      await f.dispose();
     } catch {
       // ignore
     }

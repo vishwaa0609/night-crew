@@ -262,7 +262,7 @@ export class TirionFixer {
   }
 
   async dispose(): Promise<void> {
-    this.supervisor.dispose();
+    await this.supervisor.dispose();
   }
 }
 
