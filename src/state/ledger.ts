@@ -9,6 +9,7 @@ export interface LedgerEntry {
   rule: string;
   file: string;
   issueKeys: string[];
+  issues?: any[];
   status: BatchStatus;
   prNumber?: number;
   prUrl?: string;

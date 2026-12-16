@@ -4,9 +4,9 @@ import { NightCrewContext } from '../context.js';
 import { Batch, planBatches, describeBatch } from './batches.js';
 import { verifyBatch } from './verifier.js';
 import { parseModelList, tirionModelName, isQuotaError, createCrewRouter } from './models.js';
-import { createCrewAgents } from './agents.js';
+import { createCrewAgents, runCrewAgent } from './agents.js';
 import { createBatchWorkflow, runBatch, BatchWorkflowDeps } from './batch-workflow.js';
-import { sweepStale, TirionFixer, tirionProfile } from './tirion.js';
+import { sweepStale, TirionFixer, tirionProfile, tirionEnv } from './tirion.js';
 import { createOmega } from '@future-agi/omega-core';
 
 export interface RunNightShiftOptions {
@@ -25,7 +25,11 @@ export interface NightShiftStats {
   prsOpened: number;
 }
 
-export function createBatchDeps(ctx: NightCrewContext, currentModelRef: { model: string }): BatchWorkflowDeps {
+export function createBatchDeps(
+  ctx: NightCrewContext,
+  currentModelRef: { model: string },
+  getFixerForModel: (modelName: string) => TirionFixer
+): BatchWorkflowDeps {
   const { config, git, github, runlog, fixer } = ctx;
   const stateDir = config.STATE_DIR;
   const worktreesDir = path.join(stateDir, 'worktrees');
@@ -63,34 +67,21 @@ export function createBatchDeps(ctx: NightCrewContext, currentModelRef: { model:
 
     fix: async (batch: Batch, worktreeDir: string) => {
       // If quota error occurred previously, fixer uses currentModelRef.model
-      let res = await fixer.fix(batch, worktreeDir);
+      let currentFixer = getFixerForModel(currentModelRef.model);
+      let res = await currentFixer.fix(batch, worktreeDir);
       
       if (res.status === 'failed' || res.status === 'timed_out' || isQuotaError(res.finalText)) {
         if (isQuotaError(res.finalText)) {
           runlog.append('tirion', 'quota_error', `Quota error encountered for batch ${batch.key}, rotating model`);
           // Rotate model
-          const modelList = parseModelList(config.NIGHT_CREW_MODEL);
+          const modelList = parseModelList(config.NIGHT_CREW_MODELS);
           const currentIndex = modelList.indexOf(currentModelRef.model);
           const nextModel = modelList[(currentIndex + 1) % modelList.length];
           if (nextModel && nextModel !== currentModelRef.model) {
             currentModelRef.model = nextModel;
             runlog.append('tirion', 'model_rotated', `Rotated to model ${nextModel}`);
             
-            // Re-create fixer profile with new model
-            const profile = tirionProfile({
-              bin: config.TIRION_BIN,
-              timeoutS: config.TIRION_TIMEOUT_S,
-              model: nextModel,
-              env: {
-                ...process.env,
-                GEMINI_API_KEY: config.GEMINI_API_KEY,
-              },
-            });
-            const rotatedFixer = new TirionFixer({
-              storePath: path.join(config.STATE_DIR, 'sessions'),
-              supervisorId: 'night-crew',
-              profile,
-            });
+            const rotatedFixer = getFixerForModel(nextModel);
             res = await rotatedFixer.fix(batch, worktreeDir);
           }
         }
@@ -140,6 +131,35 @@ export function createBatchDeps(ctx: NightCrewContext, currentModelRef: { model:
   };
 }
 
+export function applyBatchOutcome(ledger: any, stats: NightShiftStats, key: string, output: any): void {
+  const parsed = typeof output === 'string' ? JSON.parse(output || '{}') : (output || {});
+  const reason = parsed.reason || '';
+  if (parsed.published) {
+    ledger.upsert({
+      key,
+      status: 'pr_opened',
+      prNumber: parsed.number,
+      prUrl: parsed.url,
+    });
+    stats.succeeded++;
+    stats.prsOpened++;
+  } else if (reason.startsWith('REJECT') || reason.toLowerCase().includes('rejected') || reason.toLowerCase().includes('reject')) {
+    ledger.upsert({
+      key,
+      status: 'rejected',
+      reason,
+    });
+    stats.rejected++;
+  } else {
+    ledger.upsert({
+      key,
+      status: 'failed',
+      reason: reason || 'Workflow execution failed',
+    });
+    stats.failed++;
+  }
+}
+
 export async function runNightShift(
   ctx: NightCrewContext,
   { until, maxBatches = 20, dryRun = false }: RunNightShiftOptions = {}
@@ -158,10 +178,32 @@ export async function runNightShift(
 
   ledger.load();
 
-  // Model reference for rotation
-  const modelList = parseModelList(config.NIGHT_CREW_MODEL);
+  // Model reference for rotation and fixer map
+  const modelList = parseModelList(config.NIGHT_CREW_MODELS);
   const currentModelRef = { model: modelList[0] };
-  const deps = createBatchDeps(ctx, currentModelRef);
+  const fixerMap = new Map<string, TirionFixer>();
+
+  function getFixerForModel(modelName: string): TirionFixer {
+    let f = fixerMap.get(modelName);
+    if (!f) {
+      const profile = tirionProfile({
+        bin: config.TIRION_BIN,
+        timeoutS: config.TIRION_TIMEOUT_S,
+        model: tirionModelName(modelName),
+        env: tirionEnv(config),
+      });
+      f = new TirionFixer({
+        storePath: path.join(config.STATE_DIR, 'sessions'),
+        supervisorId: 'night-crew',
+        profile,
+      });
+      fixerMap.set(modelName, f);
+    }
+    return f;
+  }
+
+  // Also dispose all fixers at end of shift (via finally or at return points)
+  const deps = createBatchDeps(ctx, currentModelRef, getFixerForModel);
 
   const agents = createCrewAgents(currentModelRef.model);
   const router = createCrewRouter(modelList);
@@ -214,32 +256,7 @@ export async function runNightShift(
         });
 
         const output = run.output || run.result;
-        const parsed = typeof output === 'string' ? JSON.parse(output || '{}') : (output || {});
-        
-        if (parsed.published) {
-          ledger.upsert({
-            key: threadId,
-            status: 'pr_opened',
-            prNumber: parsed.number,
-            prUrl: parsed.url,
-          });
-          stats.succeeded++;
-          stats.prsOpened++;
-        } else if (parsed.reason && parsed.reason.includes('Review rejected')) {
-          ledger.upsert({
-            key: threadId,
-            status: 'rejected',
-            reason: parsed.reason,
-          });
-          stats.rejected++;
-        } else {
-          ledger.upsert({
-            key: threadId,
-            status: 'failed',
-            reason: parsed.reason || 'Workflow execution failed',
-          });
-          stats.failed++;
-        }
+        applyBatchOutcome(ledger, stats, threadId, output);
       } catch (err: any) {
         ledger.upsert({
           key: threadId,
@@ -287,11 +304,8 @@ export async function runNightShift(
   }));
 
   try {
-    const scoutRun = await scoutAgent.run({
-      input: JSON.stringify(planSummary),
-    });
-    const nightPlanText = scoutRun.content || scoutRun.result || 'No night plan generated';
-    runlog.append('scout', 'night_plan', nightPlanText);
+    const scoutRunContent = await runCrewAgent(ctx, scoutAgent, JSON.stringify(planSummary));
+    runlog.append('scout', 'night_plan', scoutRunContent);
   } catch (err: any) {
     runlog.append('scout', 'night_plan_error', err.message);
   }
@@ -303,7 +317,7 @@ export async function runNightShift(
   }
 
   // d. For each batch while now() < until (stop with "out_of_time" when less than 12 minutes remain)
-  const untilDate = until || new Date(now().getTime() + 8 * 60 * 60 * 1000); // default 8 hours ahead if not specified
+  const untilDate = until || new Date(now().getTime() + 50 * 60 * 1000); // 50 minutes from now matching Actions schedule and job limit
 
   for (const batch of plannedBatches) {
     const timeLeftMs = untilDate.getTime() - now().getTime();
@@ -334,32 +348,7 @@ export async function runNightShift(
       });
 
       const output = run.output || run.result;
-      const parsed = typeof output === 'string' ? JSON.parse(output || '{}') : (output || {});
-
-      if (parsed.published) {
-        ledger.upsert({
-          key: batch.key,
-          status: 'pr_opened',
-          prNumber: parsed.number,
-          prUrl: parsed.url,
-        });
-        stats.succeeded++;
-        stats.prsOpened++;
-      } else if (parsed.reason && parsed.reason.includes('Review rejected')) {
-        ledger.upsert({
-          key: batch.key,
-          status: 'rejected',
-          reason: parsed.reason,
-        });
-        stats.rejected++;
-      } else {
-        ledger.upsert({
-          key: batch.key,
-          status: 'failed',
-          reason: parsed.reason || 'Workflow execution failed',
-        });
-        stats.failed++;
-      }
+      applyBatchOutcome(ledger, stats, batch.key, output);
     } catch (err: any) {
       ledger.upsert({
         key: batch.key,
@@ -370,8 +359,15 @@ export async function runNightShift(
     }
   }
 
-  // e. Always save the ledger, log "shift_ended" with stats, and return {stats, batchesAttempted}
+  // e. Always save the ledger, dispose fixers, log "shift_ended" with stats, and return {stats, batchesAttempted}
   ledger.save();
+  for (const f of fixerMap.values()) {
+    try {
+      f.dispose();
+    } catch {
+      // ignore
+    }
+  }
   runlog.append('crew', 'shift_ended', JSON.stringify(stats));
 
   return { stats, batchesAttempted };

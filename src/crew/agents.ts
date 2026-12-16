@@ -1,4 +1,9 @@
-import { agent } from "@future-agi/omega-core";
+import { agent, runAgent } from "@future-agi/omega-core";
+
+export async function runCrewAgent(ctx: { router: any }, agentSpec: any, input: string): Promise<string> {
+  const result = await runAgent(agentSpec, input, { providers: [ctx.router] });
+  return typeof result.content === 'string' ? result.content : JSON.stringify(result.content);
+}
 
 export function createCrewAgents(modelId: string) {
   const scout = agent({

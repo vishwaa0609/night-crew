@@ -7,9 +7,9 @@ import { Git, execFileExec } from './git.js';
 import { Ledger } from './state/ledger.js';
 import { RunLog } from './state/runlog.js';
 import { CheckpointStore } from './crew/checkpoints.js';
-import { TirionFixer, tirionProfile } from './crew/tirion.js';
+import { TirionFixer, tirionProfile, tirionEnv } from './crew/tirion.js';
 import { createCrewAgents } from './crew/agents.js';
-import { createCrewRouter, parseModelList } from './crew/models.js';
+import { createCrewRouter, parseModelList, tirionModelName } from './crew/models.js';
 import { createBatchWorkflow } from './crew/batch-workflow.js';
 import { createOmega } from '@future-agi/omega-core';
 
@@ -22,9 +22,10 @@ export interface NightCrewContext {
   runlog: RunLog;
   checkpoints: CheckpointStore;
   fixer: TirionFixer;
-  app: any;
-  workflow: any;
-  scoutAgent: any;
+  app: ReturnType<typeof createOmega>;
+  workflow: ReturnType<typeof createBatchWorkflow> | null;
+  scoutAgent: ReturnType<typeof createCrewAgents>['scout'];
+  router: ReturnType<typeof createCrewRouter>;
   exec: typeof execFileExec;
   now: () => Date;
 }
@@ -47,18 +48,15 @@ export async function createContext(config: NightCrewConfig, now: () => Date = (
   const runlog = new RunLog(path.join(stateDir, 'runlog.jsonl'), now);
   const checkpoints = new CheckpointStore(path.join(stateDir, 'checkpoints.sqlite'));
 
-  const modelList = parseModelList(config.NIGHT_CREW_MODEL);
+  const modelList = parseModelList(config.NIGHT_CREW_MODELS);
   const router = createCrewRouter(modelList);
   const agents = createCrewAgents(modelList[0]);
 
   const profile = tirionProfile({
     bin: config.TIRION_BIN,
     timeoutS: config.TIRION_TIMEOUT_S,
-    model: modelList[0],
-    env: {
-      ...process.env,
-      GEMINI_API_KEY: config.GEMINI_API_KEY,
-    },
+    model: tirionModelName(modelList[0]),
+    env: tirionEnv(config),
   });
 
   const fixer = new TirionFixer({
@@ -87,6 +85,7 @@ export async function createContext(config: NightCrewConfig, now: () => Date = (
     app: routerApp,
     workflow: null,
     scoutAgent,
+    router,
     exec: execFileExec,
     now,
   };

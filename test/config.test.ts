@@ -34,7 +34,7 @@ test('loadConfig defaults and missing variables', () => {
 
   const config = loadConfig();
   assert.equal(config.SONAR_HOST, 'https://sonarcloud.io');
-  assert.equal(config.NIGHT_CREW_MODEL, 'google:gemini-3.5-flash');
+  assert.equal(config.NIGHT_CREW_MODELS, 'google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite,google:gemma-4-31b-it');
   assert.equal(config.TIRION_BIN, 'tirion');
   assert.equal(config.TIRION_TIMEOUT_S, 900);
   assert.equal(config.TEST_COMMAND, 'npm test');

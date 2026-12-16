@@ -3,9 +3,29 @@ import assert from 'node:assert';
 import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
-import { tirionProfile, parseTirionResult, TirionFixer, sweepStale } from '../src/crew/tirion.js';
+import { tirionProfile, parseTirionResult, TirionFixer, sweepStale, tirionEnv } from '../src/crew/tirion.js';
 import { Batch } from '../src/crew/batches.js';
 
+test('tirionEnv returns expected variables', () => {
+  const env = {
+    PATH: '/bin',
+    HOME: '/home/user',
+    TIRION_HOME: '/home/user/.tirion',
+    SECRET_VAL: 'keep-out',
+  };
+  const config = {
+    GEMINI_API_KEY: 'gemini-key-123',
+    SONAR_TOKEN: 'sonar-token-456',
+  };
+  const filtered = tirionEnv(config, env);
+  assert.deepStrictEqual(filtered, {
+    PATH: '/bin',
+    HOME: '/home/user',
+    TIRION_HOME: '/home/user/.tirion',
+    GOOGLE_API_KEY: 'gemini-key-123',
+    SONAR_TOKEN: 'sonar-token-456',
+  });
+});
 test('parseTirionResult parses real JSON shape, timeout, junk lines, and no JSON', () => {
   // Real shape with exit_code: 0, exit_classification: success, outcome: { status: completed }
   const realJsonStdout = `log 1

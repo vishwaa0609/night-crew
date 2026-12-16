@@ -7,7 +7,7 @@ export interface NightCrewConfig {
   GITHUB_TOKEN: string;
   GEMINI_API_KEY: string;
   SONAR_HOST: string;
-  NIGHT_CREW_MODEL: string;
+  NIGHT_CREW_MODELS: string;
   TIRION_BIN: string;
   TIRION_TIMEOUT_S: number;
   TEST_COMMAND: string;
@@ -43,7 +43,7 @@ export function loadConfig(env = process.env): NightCrewConfig {
   }
 
   const SONAR_HOST = env.SONAR_HOST || 'https://sonarcloud.io';
-  const NIGHT_CREW_MODEL = env.NIGHT_CREW_MODEL || 'google:gemini-3.5-flash';
+  const NIGHT_CREW_MODELS = env.NIGHT_CREW_MODELS || 'google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite,google:gemma-4-31b-it';
   const TIRION_BIN = env.TIRION_BIN || 'tirion';
   const TIRION_TIMEOUT_S = env.TIRION_TIMEOUT_S !== undefined ? Number(env.TIRION_TIMEOUT_S) : 900;
   const TEST_COMMAND = env.TEST_COMMAND || 'npm test';
@@ -58,7 +58,7 @@ export function loadConfig(env = process.env): NightCrewConfig {
     GITHUB_TOKEN: GITHUB_TOKEN!,
     GEMINI_API_KEY: GEMINI_API_KEY!,
     SONAR_HOST,
-    NIGHT_CREW_MODEL,
+    NIGHT_CREW_MODELS,
     TIRION_BIN,
     TIRION_TIMEOUT_S,
     TEST_COMMAND,
