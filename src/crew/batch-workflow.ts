@@ -1,0 +1,176 @@
+import { defineWorkflow, inputStep, toolStep, agentStep, outputStep, tool } from "@future-agi/omega-core";
+import { parseReviewVerdict } from "./agents.js";
+
+export interface BatchWorkflowDeps {
+  prepare(batch: any): Promise<{ worktreeDir: string; branch: string }>;
+  fix(batch: any, worktreeDir: string): Promise<any>;
+  check(batch: any, worktreeDir: string): Promise<any>;
+  publish(batch: any, worktreeDir: string, branch: string, prBody: string): Promise<{ number: number; url: string }>;
+  log(agent: string, event: string, detail: any): void;
+}
+
+export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any) {
+  const prepareTool = tool({
+    name: "prepare_worktree",
+    description: "Prepare worktree for batch",
+    inputSchema: { batchJson: "string" },
+    execute: async (args: { batchJson: string }) => {
+      const batch = JSON.parse(args.batchJson);
+      deps.log("scout", "prepare", { batchKey: batch.key });
+      const res = await deps.prepare(batch);
+      return JSON.stringify(res);
+    },
+  });
+
+  const fixTool = tool({
+    name: "tirion_fix",
+    description: "Fix batch issues using Tirion",
+    inputSchema: { batchJson: "string", worktreeDir: "string" },
+    execute: async (args: { batchJson: string; worktreeDir: string }) => {
+      const batch = JSON.parse(args.batchJson);
+      deps.log("tirion", "fix", { batchKey: batch.key });
+      const res = await deps.fix(batch, args.worktreeDir);
+      return JSON.stringify(res);
+    },
+  });
+
+  const checkTool = tool({
+    name: "run_checks",
+    description: "Run automatic checks and get diff",
+    inputSchema: { batchJson: "string", worktreeDir: "string" },
+    execute: async (args: { batchJson: string; worktreeDir: string }) => {
+      const batch = JSON.parse(args.batchJson);
+      deps.log("verifier", "check", { batchKey: batch.key });
+      const res = await deps.check(batch, args.worktreeDir);
+      return JSON.stringify(res);
+    },
+  });
+
+  const publishTool = tool({
+    name: "open_pull_request",
+    description: "Open pull request if review approves and checks ok",
+    inputSchema: {
+      batchJson: "string",
+      worktreeDir: "string",
+      branch: "string",
+      reviewContent: "string",
+      checkContent: "string",
+    },
+    execute: async (args: {
+      batchJson: string;
+      worktreeDir: string;
+      branch: string;
+      reviewContent: string;
+      checkContent: string;
+    }) => {
+      const batch = JSON.parse(args.batchJson);
+      const reviewText = args.reviewContent;
+      const verdict = parseReviewVerdict(reviewText);
+
+      let checkRes: any = {};
+      if (typeof args.checkContent === "object" && args.checkContent !== null) {
+        checkRes = args.checkContent;
+      } else {
+        try {
+          checkRes = JSON.parse(args.checkContent);
+        } catch {
+          checkRes = { ok: false, reasons: [args.checkContent] };
+        }
+      }
+
+      const checksOk = checkRes.ok === true || checkRes.success === true;
+
+      if (verdict.approved && checksOk) {
+        deps.log("reporter", "publish", { batchKey: batch.key });
+        const pub = await deps.publish(batch, args.worktreeDir, args.branch, verdict.prBody);
+        return { published: true, number: pub.number, url: pub.url, reason: "" };
+      } else {
+        const reason = !verdict.approved
+          ? `Review rejected: ${verdict.reason || "unknown"}`
+          : `Checks failed: ${JSON.stringify(checkRes.reasons || checkRes)}`;
+        deps.log("reporter", "reject", { batchKey: batch.key, reason });
+        return { published: false, number: 0, url: "", reason };
+      }
+    },
+  });
+
+  return defineWorkflow({
+    name: "Night Crew batch",
+    steps: [
+      inputStep(),
+      toolStep("prepare", prepareTool, {
+        arguments: { batchJson: "{{input.batchJson}}" },
+      }),
+      toolStep("fix", fixTool, {
+        arguments: {
+          batchJson: "{{input.batchJson}}",
+          worktreeDir: "{{nodes.prepare.content.worktreeDir}}",
+        },
+      }),
+      toolStep("check", checkTool, {
+        arguments: {
+          batchJson: "{{input.batchJson}}",
+          worktreeDir: "{{nodes.prepare.content.worktreeDir}}",
+        },
+      }),
+      agentStep("review", reviewerAgent, {
+        input:
+          "SonarQube issues for batch: {{input.batchJson}}\nCheck results and diff: {{nodes.check.content}}\nTirion fix output: {{nodes.fix.content}}",
+      }),
+      toolStep("publish", publishTool, {
+        arguments: {
+          batchJson: "{{input.batchJson}}",
+          worktreeDir: "{{nodes.prepare.content.worktreeDir}}",
+          branch: "{{nodes.prepare.content.branch}}",
+          reviewContent: "{{nodes.review.content}}",
+          checkContent: "{{nodes.check.content}}",
+        },
+      }),
+      outputStep("final", { inputFrom: "nodes.publish.content" }),
+    ],
+  });
+}
+
+export async function runBatch({
+  app,
+  workflow,
+  batch,
+  store,
+  log,
+}: {
+  app: any;
+  workflow: any;
+  batch: any;
+  store: any;
+  log: any;
+}) {
+  const threadId = batch.key;
+  const latestCheckpoint = store.latest(threadId);
+
+  const onEvent = (event: any) => {
+    log(event);
+    if (event && event.kind === "workflow.checkpointed" && event.checkpoint) {
+      store.put(threadId, event.checkpoint);
+    }
+  };
+
+  const input = { batchJson: JSON.stringify(batch) };
+  let run;
+
+  if (latestCheckpoint && latestCheckpoint.status !== "finished" && latestCheckpoint.status !== "succeeded") {
+    // Resume
+    const runner = new app.AgentWorkflowRunner({
+      runtime: app.runtime,
+      onEvent,
+    });
+    run = await runner.resume(workflow.workflow || workflow, { input }, { checkpoint: latestCheckpoint });
+  } else {
+    run = await app.runWorkflow(workflow, input, { onEvent });
+  }
+
+  if (run.status === "succeeded" || run.status === "finished") {
+    store.delete(threadId);
+  }
+
+  return run;
+}
