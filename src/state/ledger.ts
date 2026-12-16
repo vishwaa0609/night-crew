@@ -19,8 +19,8 @@ export interface LedgerEntry {
 }
 
 export function batchKey(rule: string, file: string, issueKeys: string[]): string {
-  const sorted = [...issueKeys].sort().join(',');
-  const hash = crypto.createHash('sha256').update(sorted).digest('hex');
+  const sorted = [...issueKeys].sort((a, b) => a.localeCompare(b));
+  const hash = crypto.createHash('sha256').update(sorted.join(',')).digest('hex');
   const hex12 = hash.slice(0, 12);
   return `${rule}:${file}:${hex12}`;
 }

@@ -28,10 +28,10 @@ export function summarizeNight(
 
   const costs = runlogEntries
     .filter((e) => e.event === 'cost')
-    .map((e) => parseFloat(e.detail) || 0);
+    .map((e) => Number.parseFloat(e.detail) || 0);
   const totalCostUsd = costs.reduce((a, b) => a + b, 0);
 
-  const timestamps = runlogEntries.map((e) => new Date(e.ts).getTime()).sort();
+  const timestamps = runlogEntries.map((e) => new Date(e.ts).getTime()).sort((a, b) => a - b);
   const firstTimestamp = timestamps.length > 0 ? new Date(timestamps[0]).toISOString() : '';
   const lastTimestamp = timestamps.length > 0 ? new Date(timestamps[timestamps.length - 1]).toISOString() : '';
 

@@ -84,8 +84,8 @@ export class Git {
       if (!trimmed) continue;
       const parts = trimmed.split(/\s+/);
       if (parts.length >= 3) {
-        if (parts[0] !== '-') added += parseInt(parts[0], 10) || 0;
-        if (parts[1] !== '-') removed += parseInt(parts[1], 10) || 0;
+        if (parts[0] !== '-') added += Number.parseInt(parts[0], 10) || 0;
+        if (parts[1] !== '-') removed += Number.parseInt(parts[1], 10) || 0;
         fileSet.add(parts.slice(2).join(' '));
       }
     }

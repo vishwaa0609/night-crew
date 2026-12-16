@@ -13,8 +13,8 @@ import fs from 'node:fs';
 
 export function parseUntil(hhmm: string, now: Date = new Date()): Date {
   const parts = hhmm.split(':');
-  const targetHour = parseInt(parts[0], 10);
-  const targetMinute = parseInt(parts[1] || '0', 10);
+  const targetHour = Number.parseInt(parts[0], 10);
+  const targetMinute = Number.parseInt(parts[1] || '0', 10);
 
   const target = new Date(Date.UTC(
     now.getUTCFullYear(),
@@ -68,7 +68,7 @@ async function main() {
       if (parsed.until) {
         untilDate = parseUntil(parsed.until);
       }
-      const maxBatches = parsed['max-batches'] ? parseInt(parsed['max-batches'], 10) : undefined;
+      const maxBatches = parsed['max-batches'] ? Number.parseInt(parsed['max-batches'], 10) : undefined;
       const dryRun = parsed['dry-run'] || false;
 
       const stats = await runNightShift(ctx, {
@@ -114,7 +114,7 @@ async function main() {
       const issuesListedEvent = runlogEntries.find((e) => e.event === 'issues_listed');
       if (issuesListedEvent && issuesListedEvent.detail) {
         const m = issuesListedEvent.detail.match(/\d+/);
-        if (m) issuesBefore = parseInt(m[0], 10);
+        if (m) issuesBefore = Number.parseInt(m[0], 10);
       }
       let issuesAfter = issuesBefore; // fallback
 
@@ -170,5 +170,8 @@ async function main() {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main();
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
 }

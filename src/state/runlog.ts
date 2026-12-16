@@ -70,7 +70,7 @@ export function formatTimeline(entries: RunLogEntry[]): string[] {
     let timeStr = '00:00:00';
     try {
       const d = new Date(e.ts);
-      if (!isNaN(d.getTime())) {
+      if (!Number.isNaN(d.getTime())) {
         const hh = String(d.getUTCHours()).padStart(2, '0');
         const mm = String(d.getUTCMinutes()).padStart(2, '0');
         const ss = String(d.getUTCSeconds()).padStart(2, '0');

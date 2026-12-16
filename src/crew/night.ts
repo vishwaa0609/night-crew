@@ -254,8 +254,7 @@ export async function runNightShift(
             runlog.append('crew', 'workflow_event', JSON.stringify(ev));
           },
         });
-
-        const output = run.output || run.result;
+        const output = await run.output || run.result;
         applyBatchOutcome(ledger, stats, threadId, output);
       } catch (err: any) {
         ledger.upsert({
@@ -347,7 +346,7 @@ export async function runNightShift(
         },
       });
 
-      const output = run.output || run.result;
+      const output = await run.output || run.result;
       applyBatchOutcome(ledger, stats, batch.key, output);
     } catch (err: any) {
       ledger.upsert({

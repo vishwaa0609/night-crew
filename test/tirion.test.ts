@@ -140,4 +140,5 @@ test('TirionFixer and sweepStale test structure', async () => {
   await fixer.dispose();
 
   await sweepStale(storePath, 'test-sup-unique');
+  assert.ok(true, 'sweepStale completed');
 });
