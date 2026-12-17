@@ -19,3 +19,22 @@
 {"ts":"2026-12-17T03:15:50.062Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440\"}"}
 {"ts":"2026-12-17T03:15:50.062Z","agent":"fixer","event":"fix_error","detail":"Subagent supervisorId is already active in this process: night-crew"}
 {"ts":"2026-12-17T03:15:50.077Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":2,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":4,\"prsOpened\":0}"}
+{"ts":"2026-12-17T03:26:02.184Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-17T03:26:02.187Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-17T03:26:02.191Z","agent":"crew","event":"resumed","detail":"Resuming thread typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2"}
+{"ts":"2026-12-17T03:26:02.192Z","agent":"crew","event":"resumed","detail":"Resuming thread typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8"}
+{"ts":"2026-12-17T03:26:02.194Z","agent":"crew","event":"resumed","detail":"Resuming thread typescript:S7059:src/Elder.ts:a510f3048ff5"}
+{"ts":"2026-12-17T03:26:02.254Z","agent":"crew","event":"resumed","detail":"Resuming thread typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440"}
+{"ts":"2026-12-17T03:26:02.889Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-17T03:26:04.154Z","agent":"scout","event":"night_plan","detail":"* **Prioritize all batches:** Both planned batches carry a `MAJOR` severity, so they share the same base priority level.\n* **Start with the GitHub Actions workflow (`.github/workflows/node.js.yml`):** Address rule `githubactions:S6505` first (1 issue) because CI/CD configuration files execute globally and changes should be validated before application-level code.\n* **Proceed to TypeScript source code (`src/esbuild/esbuildPluginSvelte.ts`):** Tackle rule `typescript:S1764` next (1 issue) as part of the application logic refactoring.\n* **Group by dependency order:** Infrastructure and pipeline configurations are processed prior to build tooling scripts to prevent deployment regressions.\n* **Execute sequentially:** With only two total issues across distinct files, both batches can be resolved in a single quick session."}
+{"ts":"2026-12-17T03:26:04.167Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735\"}"}
+{"ts":"2026-12-17T03:26:04.217Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735\"}"}
+{"ts":"2026-12-17T03:26:11.319Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735\"}"}
+{"ts":"2026-12-17T03:26:24.895Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735\",\"reason\":\"Review rejected: Automated checks failed due to a Jest configuration error (Preset ts-jest not found) triggered by the changes.\"}"}
+{"ts":"2026-12-17T03:26:24.906Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4\"}"}
+{"ts":"2026-12-17T03:26:24.935Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4\"}"}
+{"ts":"2026-12-17T03:26:33.436Z","agent":"tirion","event":"quota_error","detail":"Quota error encountered for batch typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4, rotating model"}
+{"ts":"2026-12-17T03:26:33.436Z","agent":"tirion","event":"model_rotated","detail":"Rotated to model google:gemini-3.1-flash-lite"}
+{"ts":"2026-12-17T03:36:20.424Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4\"}"}
+{"ts":"2026-12-17T03:36:21.295Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4\",\"reason\":\"Review rejected: No files changed\"}"}
+{"ts":"2026-12-17T03:36:21.300Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":2,\"batchesAttempted\":6,\"succeeded\":0,\"rejected\":2,\"failed\":4,\"prsOpened\":0}"}

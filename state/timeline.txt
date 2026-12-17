@@ -35,3 +35,54 @@ $.model: No provider is registered for model 'google:gemini-3.5-flash-lite'. Reg
 03:15:50  fixer     fix                {"batchKey":"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440"}
 03:15:50  fixer     fix_error          Subagent supervisorId is already active in this process: night-crew
 03:15:50  crew      shift_ended        {"issuesFound":17,"batchesPlanned":2,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":4,"prsOpened":0}
+02:55:04  crew       shift_started      Night shift started
+02:55:04  crew       sweep_stale_error  Subagent supervisorId is already active in this process: night-crew
+02:55:04  scout      issues_listed      Found 17 open issues
+02:55:04  scout      night_plan_error   Agent contract blocked:
+$.model: No provider is registered for model 'google:gemini-3.5-flash-lite'. Register a provider matching the agent's model id: providers: [model] for createOmega/runAgent, or registry.register(model) on a ProviderRegistry for createAgentContract/OmegaRuntime. runAgent's providerFromModel is consulted only for vendor:model ids when no providers are given.
+02:55:04  scout      prepare            {"batchKey":"typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2"}
+02:55:04  scout      prepare            {"batchKey":"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8"}
+02:55:04  crew       shift_ended        {"issuesFound":17,"batchesPlanned":2,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":2,"prsOpened":0}
+02:55:07  reporter   report_published   reports/morning-report-2026-12-17.md
+03:15:47  crew       shift_started      Night shift started
+03:15:47  crew       sweep_stale        Swept 0 stale Tirion sessions
+03:15:47  crew       resumed            Resuming thread typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2
+03:15:47  crew       resumed            Resuming thread typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8
+03:15:48  scout      issues_listed      Found 17 open issues
+03:15:49  scout      night_plan         Here is the night execution plan for the two batches:
+
+* **Prioritize by Severity:** Both batches are marked as `CRITICAL`, so they share the highest urgency level and will be executed in a single run.
+* **Tackle `src/Elder.ts` First:** Execute rule `typescript:S7059` first, as single-issue critical batches provide a quick initial validation of the deployment and build pipeline.
+* **Proceed to `src/partialHydration/propCompression.ts`:** Tackle rule `typescript:S2871` second (2 issues), as it involves a more complex core hydration module.
+* **Risk Mitigation:** Confining changes to these two critical TypeScript files minimizes the blast radius while directly addressing high-priority technical debt overnight.
+* **Automated Verification:** Run the full test suite immediately after both batches are applied to catch any type-checking or build regressions.
+03:15:49  fixer      prepare            {"batchKey":"typescript:S7059:src/Elder.ts:a510f3048ff5"}
+03:15:50  fixer      fix                {"batchKey":"typescript:S7059:src/Elder.ts:a510f3048ff5"}
+03:15:50  fixer      fix_error          Subagent supervisorId is already active in this process: night-crew
+03:15:50  fixer      prepare            {"batchKey":"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440"}
+03:15:50  fixer      fix                {"batchKey":"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440"}
+03:15:50  fixer      fix_error          Subagent supervisorId is already active in this process: night-crew
+03:15:50  crew       shift_ended        {"issuesFound":17,"batchesPlanned":2,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":4,"prsOpened":0}
+03:26:02  crew       shift_started      Night shift started
+03:26:02  crew       sweep_stale        Swept 0 stale Tirion sessions
+03:26:02  crew       resumed            Resuming thread typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2
+03:26:02  crew       resumed            Resuming thread typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8
+03:26:02  crew       resumed            Resuming thread typescript:S7059:src/Elder.ts:a510f3048ff5
+03:26:02  crew       resumed            Resuming thread typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440
+03:26:02  scout      issues_listed      Found 17 open issues
+03:26:04  scout      night_plan         * **Prioritize all batches:** Both planned batches carry a `MAJOR` severity, so they share the same base priority level.
+* **Start with the GitHub Actions workflow (`.github/workflows/node.js.yml`):** Address rule `githubactions:S6505` first (1 issue) because CI/CD configuration files execute globally and changes should be validated before application-level code.
+* **Proceed to TypeScript source code (`src/esbuild/esbuildPluginSvelte.ts`):** Tackle rule `typescript:S1764` next (1 issue) as part of the application logic refactoring.
+* **Group by dependency order:** Infrastructure and pipeline configurations are processed prior to build tooling scripts to prevent deployment regressions.
+* **Execute sequentially:** With only two total issues across distinct files, both batches can be resolved in a single quick session.
+03:26:04  fixer      prepare            {"batchKey":"githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735"}
+03:26:04  fixer      fix                {"batchKey":"githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735"}
+03:26:11  verifier   check              {"batchKey":"githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735"}
+03:26:24  publisher  reject             {"batchKey":"githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735","reason":"Review rejected: Automated checks failed due to a Jest configuration error (Preset ts-jest not found) triggered by the changes."}
+03:26:24  fixer      prepare            {"batchKey":"typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4"}
+03:26:24  fixer      fix                {"batchKey":"typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4"}
+03:26:33  tirion     quota_error        Quota error encountered for batch typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4, rotating model
+03:26:33  tirion     model_rotated      Rotated to model google:gemini-3.1-flash-lite
+03:36:20  verifier   check              {"batchKey":"typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4"}
+03:36:21  publisher  reject             {"batchKey":"typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4","reason":"Review rejected: No files changed"}
+03:36:21  crew       shift_ended        {"issuesFound":17,"batchesPlanned":2,"batchesAttempted":6,"succeeded":0,"rejected":2,"failed":4,"prsOpened":0}
