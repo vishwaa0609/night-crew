@@ -1,0 +1,9 @@
+02:55:04  crew      shift_started      Night shift started
+02:55:04  crew      sweep_stale_error  Subagent supervisorId is already active in this process: night-crew
+02:55:04  scout     issues_listed      Found 17 open issues
+02:55:04  scout     night_plan_error   Agent contract blocked:
+$.model: No provider is registered for model 'google:gemini-3.5-flash-lite'. Register a provider matching the agent's model id: providers: [model] for createOmega/runAgent, or registry.register(model) on a ProviderRegistry for createAgentContract/OmegaRuntime. runAgent's providerFromModel is consulted only for vendor:model ids when no providers are given.
+02:55:04  scout     prepare            {"batchKey":"typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2"}
+02:55:04  scout     prepare            {"batchKey":"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8"}
+02:55:04  crew      shift_ended        {"issuesFound":17,"batchesPlanned":2,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":2,"prsOpened":0}
+02:55:07  reporter  report_published   reports/morning-report-2026-12-17.md

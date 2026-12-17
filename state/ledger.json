@@ -1,0 +1,26 @@
+[
+  {
+    "key": "typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2",
+    "rule": "typescript:S2699",
+    "file": "src/partialHydration/__tests__/mountComponentsInHtml.spec.ts",
+    "issueKeys": [
+      "AaKB5jR3OV2USCWVHLdb"
+    ],
+    "status": "failed",
+    "reason": "Workflow execution failed",
+    "attempts": 1,
+    "updatedAt": "2026-12-17T02:55:04.983Z"
+  },
+  {
+    "key": "typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8",
+    "rule": "typescript:S4790",
+    "file": "src/esbuild/esbuildPluginSvelte.ts",
+    "issueKeys": [
+      "AaKB5jSuOV2USCWVHLdh"
+    ],
+    "status": "failed",
+    "reason": "Workflow execution failed",
+    "attempts": 1,
+    "updatedAt": "2026-12-17T02:55:04.996Z"
+  }
+]

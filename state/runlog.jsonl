@@ -1,0 +1,8 @@
+{"ts":"2026-12-17T02:55:04.566Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-17T02:55:04.566Z","agent":"crew","event":"sweep_stale_error","detail":"Subagent supervisorId is already active in this process: night-crew"}
+{"ts":"2026-12-17T02:55:04.923Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-17T02:55:04.949Z","agent":"scout","event":"night_plan_error","detail":"Agent contract blocked:\n$.model: No provider is registered for model 'google:gemini-3.5-flash-lite'. Register a provider matching the agent's model id: providers: [model] for createOmega/runAgent, or registry.register(model) on a ProviderRegistry for createAgentContract/OmegaRuntime. runAgent's providerFromModel is consulted only for vendor:model ids when no providers are given."}
+{"ts":"2026-12-17T02:55:04.964Z","agent":"scout","event":"prepare","detail":"{\"batchKey\":\"typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2\"}"}
+{"ts":"2026-12-17T02:55:04.985Z","agent":"scout","event":"prepare","detail":"{\"batchKey\":\"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8\"}"}
+{"ts":"2026-12-17T02:55:04.997Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":2,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":2,\"prsOpened\":0}"}
+{"ts":"2026-12-17T02:55:07.124Z","agent":"reporter","event":"report_published","detail":"reports/morning-report-2026-12-17.md"}
