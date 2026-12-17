@@ -7,3 +7,31 @@ $.model: No provider is registered for model 'google:gemini-3.5-flash-lite'. Reg
 02:55:04  scout     prepare            {"batchKey":"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8"}
 02:55:04  crew      shift_ended        {"issuesFound":17,"batchesPlanned":2,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":2,"prsOpened":0}
 02:55:07  reporter  report_published   reports/morning-report-2026-12-17.md
+02:55:04  crew      shift_started      Night shift started
+02:55:04  crew      sweep_stale_error  Subagent supervisorId is already active in this process: night-crew
+02:55:04  scout     issues_listed      Found 17 open issues
+02:55:04  scout     night_plan_error   Agent contract blocked:
+$.model: No provider is registered for model 'google:gemini-3.5-flash-lite'. Register a provider matching the agent's model id: providers: [model] for createOmega/runAgent, or registry.register(model) on a ProviderRegistry for createAgentContract/OmegaRuntime. runAgent's providerFromModel is consulted only for vendor:model ids when no providers are given.
+02:55:04  scout     prepare            {"batchKey":"typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2"}
+02:55:04  scout     prepare            {"batchKey":"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8"}
+02:55:04  crew      shift_ended        {"issuesFound":17,"batchesPlanned":2,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":2,"prsOpened":0}
+02:55:07  reporter  report_published   reports/morning-report-2026-12-17.md
+03:15:47  crew      shift_started      Night shift started
+03:15:47  crew      sweep_stale        Swept 0 stale Tirion sessions
+03:15:47  crew      resumed            Resuming thread typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2
+03:15:47  crew      resumed            Resuming thread typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8
+03:15:48  scout     issues_listed      Found 17 open issues
+03:15:49  scout     night_plan         Here is the night execution plan for the two batches:
+
+* **Prioritize by Severity:** Both batches are marked as `CRITICAL`, so they share the highest urgency level and will be executed in a single run.
+* **Tackle `src/Elder.ts` First:** Execute rule `typescript:S7059` first, as single-issue critical batches provide a quick initial validation of the deployment and build pipeline.
+* **Proceed to `src/partialHydration/propCompression.ts`:** Tackle rule `typescript:S2871` second (2 issues), as it involves a more complex core hydration module.
+* **Risk Mitigation:** Confining changes to these two critical TypeScript files minimizes the blast radius while directly addressing high-priority technical debt overnight.
+* **Automated Verification:** Run the full test suite immediately after both batches are applied to catch any type-checking or build regressions.
+03:15:49  fixer     prepare            {"batchKey":"typescript:S7059:src/Elder.ts:a510f3048ff5"}
+03:15:50  fixer     fix                {"batchKey":"typescript:S7059:src/Elder.ts:a510f3048ff5"}
+03:15:50  fixer     fix_error          Subagent supervisorId is already active in this process: night-crew
+03:15:50  fixer     prepare            {"batchKey":"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440"}
+03:15:50  fixer     fix                {"batchKey":"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440"}
+03:15:50  fixer     fix_error          Subagent supervisorId is already active in this process: night-crew
+03:15:50  crew      shift_ended        {"issuesFound":17,"batchesPlanned":2,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":4,"prsOpened":0}

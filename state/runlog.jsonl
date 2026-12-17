@@ -6,3 +6,16 @@
 {"ts":"2026-12-17T02:55:04.985Z","agent":"scout","event":"prepare","detail":"{\"batchKey\":\"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8\"}"}
 {"ts":"2026-12-17T02:55:04.997Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":2,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":2,\"prsOpened\":0}"}
 {"ts":"2026-12-17T02:55:07.124Z","agent":"reporter","event":"report_published","detail":"reports/morning-report-2026-12-17.md"}
+{"ts":"2026-12-17T03:15:47.917Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-17T03:15:47.920Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-17T03:15:47.925Z","agent":"crew","event":"resumed","detail":"Resuming thread typescript:S2699:src/partialHydration/__tests__/mountComponentsInHtml.spec.ts:39dd3d3b45e2"}
+{"ts":"2026-12-17T03:15:47.941Z","agent":"crew","event":"resumed","detail":"Resuming thread typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8"}
+{"ts":"2026-12-17T03:15:48.583Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-17T03:15:49.955Z","agent":"scout","event":"night_plan","detail":"Here is the night execution plan for the two batches:\n\n* **Prioritize by Severity:** Both batches are marked as `CRITICAL`, so they share the highest urgency level and will be executed in a single run.\n* **Tackle `src/Elder.ts` First:** Execute rule `typescript:S7059` first, as single-issue critical batches provide a quick initial validation of the deployment and build pipeline.\n* **Proceed to `src/partialHydration/propCompression.ts`:** Tackle rule `typescript:S2871` second (2 issues), as it involves a more complex core hydration module.\n* **Risk Mitigation:** Confining changes to these two critical TypeScript files minimizes the blast radius while directly addressing high-priority technical debt overnight.\n* **Automated Verification:** Run the full test suite immediately after both batches are applied to catch any type-checking or build regressions."}
+{"ts":"2026-12-17T03:15:49.986Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\"}"}
+{"ts":"2026-12-17T03:15:50.014Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\"}"}
+{"ts":"2026-12-17T03:15:50.015Z","agent":"fixer","event":"fix_error","detail":"Subagent supervisorId is already active in this process: night-crew"}
+{"ts":"2026-12-17T03:15:50.026Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440\"}"}
+{"ts":"2026-12-17T03:15:50.062Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440\"}"}
+{"ts":"2026-12-17T03:15:50.062Z","agent":"fixer","event":"fix_error","detail":"Subagent supervisorId is already active in this process: night-crew"}
+{"ts":"2026-12-17T03:15:50.077Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":2,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":4,\"prsOpened\":0}"}

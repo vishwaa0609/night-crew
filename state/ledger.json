@@ -7,9 +7,9 @@
       "AaKB5jR3OV2USCWVHLdb"
     ],
     "status": "failed",
-    "reason": "Workflow execution failed",
-    "attempts": 1,
-    "updatedAt": "2026-12-17T02:55:04.983Z"
+    "reason": "app.AgentWorkflowRunner is not a constructor",
+    "attempts": 2,
+    "updatedAt": "2026-12-17T03:15:47.925Z"
   },
   {
     "key": "typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8",
@@ -19,8 +19,33 @@
       "AaKB5jSuOV2USCWVHLdh"
     ],
     "status": "failed",
+    "reason": "app.AgentWorkflowRunner is not a constructor",
+    "attempts": 2,
+    "updatedAt": "2026-12-17T03:15:47.945Z"
+  },
+  {
+    "key": "typescript:S7059:src/Elder.ts:a510f3048ff5",
+    "rule": "typescript:S7059",
+    "file": "src/Elder.ts",
+    "issueKeys": [
+      "AaKB5jRfOV2USCWVHLdX"
+    ],
+    "status": "failed",
     "reason": "Workflow execution failed",
     "attempts": 1,
-    "updatedAt": "2026-12-17T02:55:04.996Z"
+    "updatedAt": "2026-12-17T03:15:50.023Z"
+  },
+  {
+    "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",
+    "rule": "typescript:S2871",
+    "file": "src/partialHydration/propCompression.ts",
+    "issueKeys": [
+      "AaKB5jSrOV2USCWVHLde",
+      "AaKB5jSrOV2USCWVHLdf"
+    ],
+    "status": "failed",
+    "reason": "Workflow execution failed",
+    "attempts": 1,
+    "updatedAt": "2026-12-17T03:15:50.076Z"
   }
 ]
