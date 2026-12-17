@@ -145,10 +145,12 @@ jobs:
           git config user.email "night-crew@users.noreply.github.com"
           rsync -a --delete --exclude 'worktrees/' "$STATE_DIR/" ./state/
           git add state
-          if ! git diff-index --quiet HEAD; then
+          if [ -n "$(git status --porcelain)" ]; then
             git commit -m "night-crew state $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
-            git pull --rebase origin crew-state
-            git push origin HEAD:crew-state
+            if ! git push origin HEAD:crew-state; then
+              git pull --rebase origin crew-state
+              git push origin HEAD:crew-state
+            fi
           fi
 
       - name: Upload artifact
