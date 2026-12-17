@@ -62,6 +62,11 @@ export function createBatchDeps(
       }
 
       await git.createWorktree(branch, worktreeDir, `origin/${defaultBranch}`);
+      
+      const targetNodeModules = path.join(process.cwd(), 'node_modules');
+      if (fs.existsSync(targetNodeModules)) {
+        fs.symlinkSync(targetNodeModules, path.join(worktreeDir, 'node_modules'), 'dir');
+      }
 
       return { worktreeDir, branch };
     },
@@ -104,7 +109,7 @@ export function createBatchDeps(
 
     publish: async (batch: Batch, worktreeDir: string, branch: string, prBody: string) => {
       // commit all, push, open PR (reusing existing open PR for same head)
-      await git.commitAll(worktreeDir, `fix(${batch.file}): fix ${batch.rule} [night-crew]`);
+      await git.commitAll(worktreeDir, `fix(${batch.file}): fix ${batch.rule} [night-crew]`, { stageAll: ['-A', '--', '.', ':!node_modules'] });
       await git.push(worktreeDir, branch);
 
       // Check for existing open PR for this branch head
@@ -129,7 +134,16 @@ export function createBatchDeps(
     log: (agent: string, event: string, detail: any) => {
       runlog.append(agent, event, typeof detail === 'string' ? detail : JSON.stringify(detail));
     },
+    logResult: (agent: string, event: string, detail: any, stderrTail?: string) => {
+      const data = { ...detail, stderrTail };
+      runlog.append(agent, event, JSON.stringify(data));
+    }
   };
+}
+
+function applyBatchOutcomeFinished(output: any): boolean {
+  const parsed = typeof output === 'string' ? JSON.parse(output || '{}') : (output || {});
+  return !!parsed.published || !!parsed.reason;
 }
 
 export function applyBatchOutcome(ledger: any, stats: NightShiftStats, key: string, output: any): void {
@@ -240,11 +254,11 @@ export async function runNightShift(
 
   const handledKeys = new Set<string>();
 
-  // b. Resume first: for every checkpoint thread whose ledger entry is not terminal (pr_opened, rejected), call runBatch to finish it
+  // b. Resume first: for every checkpoint thread whose ledger entry is status 'fixing' or 'verifying', call runBatch to finish it
   const threads = checkpoints.threads();
   for (const threadId of threads) {
     const entry = ledger.get(threadId);
-    if (!entry || (entry.status !== 'pr_opened' && entry.status !== 'rejected')) {
+    if (entry && (entry.status === 'fixing' || entry.status === 'verifying')) {
       handledKeys.add(threadId);
       // Find batch or construct dummy batch from entry
       const batch: Batch = {
@@ -254,7 +268,6 @@ export async function runNightShift(
         issues: [],
       };
       runlog.append('crew', 'resumed', `Resuming thread ${threadId}`);
-      ledger.upsert({ key: threadId, status: 'fixing' });
 
       try {
         batchesAttempted++;
@@ -270,9 +283,16 @@ export async function runNightShift(
         });
         const output = await run.output || run.result;
         applyBatchOutcome(ledger, stats, threadId, output);
+        if (applyBatchOutcomeFinished(output)) {
+          checkpoints.delete(threadId);
+        }
       } catch (err: any) {
         applyBatchOutcome(ledger, stats, threadId, { reason: err.message });
+        checkpoints.delete(threadId);
       }
+    } else if (threadId) {
+      // Delete checkpoints for non-resumable threads
+      checkpoints.delete(threadId);
     }
   }
 
