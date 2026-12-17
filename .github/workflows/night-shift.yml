@@ -32,8 +32,8 @@ permissions:
 
 env:
   SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-  GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_NIGHT || secrets.CREW_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
+  GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY_NIGHT || secrets.CREW_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
   TARGET_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
   SONAR_ORG: ${{ vars.SONAR_ORG }}
   SONAR_PROJECT_KEY: ${{ vars.TARGET_SONAR_PROJECT_KEY }}
