@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
-import { tirionProfile, parseTirionResult, TirionFixer, sweepStale, tirionEnv } from '../src/crew/tirion.js';
+import { tirionProfile, parseTirionResult, TirionFixer, tirionEnv } from '../src/crew/tirion.js';
 import { Batch } from '../src/crew/batches.js';
 
 test('tirionEnv returns expected variables', () => {
@@ -138,7 +138,6 @@ test('TirionFixer and sweepStale test structure', async () => {
   });
 
   await fixer.dispose();
-
-  await sweepStale(storePath, 'test-sup-unique');
-  assert.ok(true, 'sweepStale completed');
+  const swept = await fixer.sweepStaleSessions();
+  assert.strictEqual(typeof swept, 'number');
 });

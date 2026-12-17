@@ -6,7 +6,7 @@ import { verifyBatch } from './verifier.js';
 import { parseModelList, tirionModelName, isQuotaError, createCrewRouter } from './models.js';
 import { createCrewAgents, runCrewAgent } from './agents.js';
 import { createBatchWorkflow, runBatch, BatchWorkflowDeps } from './batch-workflow.js';
-import { sweepStale, TirionFixer, tirionProfile, tirionEnv } from './tirion.js';
+import { TirionFixer, tirionProfile, tirionEnv } from './tirion.js';
 import { createOmega } from '@future-agi/omega-core';
 
 export interface RunNightShiftOptions {
@@ -27,6 +27,7 @@ export interface NightShiftStats {
 
 export function createBatchDeps(
   ctx: NightCrewContext,
+  defaultBranch: string,
   currentModelRef: { model: string },
   getFixerForModel: (modelName: string) => TirionFixer
 ): BatchWorkflowDeps {
@@ -60,7 +61,7 @@ export function createBatchDeps(
         fs.rmSync(worktreeDir, { recursive: true, force: true });
       }
 
-      await git.createWorktree(branch, worktreeDir, 'main');
+      await git.createWorktree(branch, worktreeDir, `origin/${defaultBranch}`);
 
       return { worktreeDir, branch };
     },
@@ -115,7 +116,7 @@ export function createBatchDeps(
         const title = `night-crew: fix ${batch.rule} in ${batch.file}`;
         pr = await github.createPullRequest({
           head: branch,
-          base: 'main',
+          base: defaultBranch,
           title,
           body: prBody,
         });
@@ -165,13 +166,14 @@ export async function runNightShift(
   { until, maxBatches = 20, dryRun = false }: RunNightShiftOptions = {}
 ): Promise<{ stats: NightShiftStats; batchesAttempted: number }> {
   const { config, sonar, github, git, ledger, runlog, checkpoints, scoutAgent, now } = ctx;
+  const defaultBranch = await git.defaultBranch();
 
   runlog.append('crew', 'shift_started', 'Night shift started');
 
   // a. sweep stale Tirion sessions
   try {
-    await sweepStale(path.join(config.STATE_DIR, 'sessions'), 'night-crew');
-    runlog.append('crew', 'sweep_stale', 'Swept stale Tirion sessions');
+    const swept = await ctx.fixer.sweepStaleSessions();
+    runlog.append('crew', 'sweep_stale', `Swept ${swept} stale Tirion sessions`);
   } catch (err: any) {
     runlog.append('crew', 'sweep_stale_error', err.message);
   }
@@ -180,6 +182,7 @@ export async function runNightShift(
 
   // Model reference for rotation and fixer map
   const modelList = parseModelList(config.NIGHT_CREW_MODELS);
+  const router = createCrewRouter(modelList);
   const currentModelRef = { model: modelList[0] };
   const fixerMap = new Map<string, TirionFixer>();
 
@@ -203,10 +206,9 @@ export async function runNightShift(
   }
 
   // Also dispose all fixers at end of shift (via finally or at return points)
-  const deps = createBatchDeps(ctx, currentModelRef, getFixerForModel);
+  const deps = createBatchDeps(ctx, defaultBranch, currentModelRef, getFixerForModel);
 
-  const agents = createCrewAgents(currentModelRef.model);
-  const router = createCrewRouter(modelList);
+  const agents = createCrewAgents(router.id);
   const workflow = createBatchWorkflow(deps, agents.reviewer);
 
   const app = createOmega({

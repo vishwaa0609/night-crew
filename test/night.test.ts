@@ -81,6 +81,7 @@ test("runNightShift covers batch getting PR, review reject, quota error rotation
   ctx.git.createWorktree = async () => {};
   ctx.git.commitAll = async () => {};
   ctx.git.push = async () => {};
+  ctx.git.defaultBranch = async () => 'main';
 
   ctx.github.findOpenPullRequestByHead = async () => null;
   ctx.github.createPullRequest = async () => ({ number: 123, url: "https://github.com/pr/123" });
@@ -110,7 +111,7 @@ test("runNightShift covers batch getting PR, review reject, quota error rotation
     }
   };
   const getFixerForModel = () => fixer as any;
-  const deps = createBatchDeps(ctx, currentModelRef, getFixerForModel);
+  const deps = createBatchDeps(ctx, "main", currentModelRef, getFixerForModel);
   const fixRes = await deps.fix({ key: "ISSUE-1", rule: "S101", file: "src/bar.ts" }, "/tmp/wt");
   assert.strictEqual(currentModelRef.model, "model-2");
   assert.strictEqual(fixRes.status, "success");

@@ -16,9 +16,14 @@ export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any)
     inputSchema: { batchJson: "string" },
     execute: async (args: { batchJson: string }) => {
       const batch = JSON.parse(args.batchJson);
-      deps.log("scout", "prepare", { batchKey: batch.key });
-      const res = await deps.prepare(batch);
-      return res;
+      deps.log("fixer", "prepare", { batchKey: batch.key });
+      try {
+        const res = await deps.prepare(batch);
+        return res;
+      } catch (err: any) {
+        deps.log("fixer", "prepare_error", err.message);
+        throw err;
+      }
     },
   });
 
@@ -28,9 +33,14 @@ export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any)
     inputSchema: { batchJson: "string", worktreeDir: "string" },
     execute: async (args: { batchJson: string; worktreeDir: string }) => {
       const batch = JSON.parse(args.batchJson);
-      deps.log("tirion", "fix", { batchKey: batch.key });
-      const res = await deps.fix(batch, args.worktreeDir);
-      return res;
+      deps.log("fixer", "fix", { batchKey: batch.key });
+      try {
+        const res = await deps.fix(batch, args.worktreeDir);
+        return res;
+      } catch (err: any) {
+        deps.log("fixer", "fix_error", err.message);
+        throw err;
+      }
     },
   });
 
@@ -41,8 +51,13 @@ export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any)
     execute: async (args: { batchJson: string; worktreeDir: string }) => {
       const batch = JSON.parse(args.batchJson);
       deps.log("verifier", "check", { batchKey: batch.key });
-      const res = await deps.check(batch, args.worktreeDir);
-      return res;
+      try {
+        const res = await deps.check(batch, args.worktreeDir);
+        return res;
+      } catch (err: any) {
+        deps.log("verifier", "check_error", err.message);
+        throw err;
+      }
     },
   });
 
@@ -68,7 +83,6 @@ export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any)
         ? args.reviewContent 
         : (args.reviewContent?.content || JSON.stringify(args.reviewContent));
       const verdict = parseReviewVerdict(reviewText);
-
       let checkRes: any = args.checkContent;
       if (checkRes && typeof checkRes === "object" && "content" in checkRes) {
         checkRes = checkRes.content;
@@ -80,18 +94,21 @@ export function createBatchWorkflow(deps: BatchWorkflowDeps, reviewerAgent: any)
           checkRes = { ok: false, reasons: [checkRes] };
         }
       }
-
       const checksOk = checkRes.ok === true || checkRes.success === true;
-
       if (verdict.approved && checksOk) {
-        deps.log("reporter", "publish", { batchKey: batch.key });
-        const pub = await deps.publish(batch, args.worktreeDir, args.branch, verdict.prBody);
-        return { published: true, number: pub.number, url: pub.url, reason: "" };
+        deps.log("publisher", "publish", { batchKey: batch.key });
+        try {
+          const pub = await deps.publish(batch, args.worktreeDir, args.branch, verdict.prBody);
+          return { published: true, number: pub.number, url: pub.url, reason: "" };
+        } catch (err: any) {
+          deps.log("publisher", "publish_error", err.message);
+          throw err;
+        }
       } else {
         const reason = !verdict.approved
           ? `Review rejected: ${verdict.reason || "unknown"}`
           : `Checks failed: ${JSON.stringify(checkRes.reasons || checkRes)}`;
-        deps.log("reporter", "reject", { batchKey: batch.key, reason });
+        deps.log("publisher", "reject", { batchKey: batch.key, reason });
         return { published: false, number: 0, url: "", reason };
       }
     },

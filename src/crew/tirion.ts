@@ -264,13 +264,9 @@ export class TirionFixer {
   async dispose(): Promise<void> {
     await this.supervisor.dispose();
   }
-}
 
-export async function sweepStale(storePath: string, supervisorId: string = 'night-crew'): Promise<void> {
-  const store = new FileSubagentSessionStore(storePath);
-  const supervisor = new SubagentSupervisor({
-    supervisorId,
-    store,
-  });
-  await supervisor.sweepStaleSessions();
+  async sweepStaleSessions(): Promise<number> {
+    const sessions = await this.supervisor.sweepStaleSessions();
+    return sessions.length;
+  }
 }

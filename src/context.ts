@@ -50,7 +50,7 @@ export async function createContext(config: NightCrewConfig, now: () => Date = (
 
   const modelList = parseModelList(config.NIGHT_CREW_MODELS);
   const router = createCrewRouter(modelList);
-  const agents = createCrewAgents(modelList[0]);
+  const agents = createCrewAgents(router.id);
 
   const profile = tirionProfile({
     bin: config.TIRION_BIN,

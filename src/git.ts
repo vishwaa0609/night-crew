@@ -111,6 +111,16 @@ export class Git {
     }
   }
 
+  async defaultBranch(): Promise<string> {
+    try {
+      const res = await this.run(['symbolic-ref', '--short', 'refs/remotes/origin/HEAD']);
+      return res.stdout.trim().replace('origin/', '');
+    } catch {
+      const res = await this.run(['rev-parse', '--abbrev-ref', 'HEAD']);
+      return res.stdout.trim();
+    }
+  }
+
   private async run(args: string[], customDir?: string): Promise<{ stdout: string; stderr: string }> {
     const cwd = customDir ?? this.repoDir;
     const res = await this.exec('git', args, { cwd });
