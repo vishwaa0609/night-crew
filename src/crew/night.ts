@@ -185,8 +185,12 @@ export async function runNightShift(
   const router = createCrewRouter(modelList);
   const currentModelRef = { model: modelList[0] };
   const fixerMap = new Map<string, TirionFixer>();
+  const createdFixers = new Set<TirionFixer>();
 
   function getFixerForModel(modelName: string): TirionFixer {
+    if (modelName === modelList[0]) {
+      return ctx.fixer;
+    }
     let f = fixerMap.get(modelName);
     if (!f) {
       const profile = tirionProfile({
@@ -195,12 +199,16 @@ export async function runNightShift(
         model: tirionModelName(modelName),
         env: tirionEnv(config),
       });
+      const safeModelName = modelName.replace(/[^a-zA-Z0-9]/g, '-');
       f = new TirionFixer({
         storePath: path.join(config.STATE_DIR, 'sessions'),
-        supervisorId: 'night-crew',
+        supervisorId: `night-crew-${safeModelName}`,
         profile,
       });
       fixerMap.set(modelName, f);
+      createdFixers.add(f);
+      // Sweeping stale sessions for new fixer
+      f.sweepStaleSessions().catch(err => runlog.append('crew', 'sweep_stale_error', `Error for ${modelName}: ${err.message}`));
     }
     return f;
   }
@@ -230,11 +238,14 @@ export async function runNightShift(
     prsOpened: 0,
   };
 
+  const handledKeys = new Set<string>();
+
   // b. Resume first: for every checkpoint thread whose ledger entry is not terminal (pr_opened, rejected), call runBatch to finish it
   const threads = checkpoints.threads();
   for (const threadId of threads) {
     const entry = ledger.get(threadId);
     if (!entry || (entry.status !== 'pr_opened' && entry.status !== 'rejected')) {
+      handledKeys.add(threadId);
       // Find batch or construct dummy batch from entry
       const batch: Batch = {
         key: threadId,
@@ -247,6 +258,7 @@ export async function runNightShift(
 
       try {
         batchesAttempted++;
+        stats.batchesAttempted = batchesAttempted;
         const run = await runBatch({
           app,
           workflow,
@@ -259,12 +271,7 @@ export async function runNightShift(
         const output = await run.output || run.result;
         applyBatchOutcome(ledger, stats, threadId, output);
       } catch (err: any) {
-        ledger.upsert({
-          key: threadId,
-          status: 'failed',
-          reason: err.message,
-        });
-        stats.failed++;
+        applyBatchOutcome(ledger, stats, threadId, { reason: err.message });
       }
     }
   }
@@ -321,6 +328,8 @@ export async function runNightShift(
   const untilDate = until || new Date(now().getTime() + 50 * 60 * 1000); // 50 minutes from now matching Actions schedule and job limit
 
   for (const batch of plannedBatches) {
+    if (handledKeys.has(batch.key)) continue;
+
     const timeLeftMs = untilDate.getTime() - now().getTime();
     const twelveMinutesMs = 12 * 60 * 1000;
     if (timeLeftMs < twelveMinutesMs) {
@@ -329,6 +338,7 @@ export async function runNightShift(
     }
 
     batchesAttempted++;
+    stats.batchesAttempted = batchesAttempted;
     ledger.upsert({
       key: batch.key,
       rule: batch.rule,
@@ -351,18 +361,13 @@ export async function runNightShift(
       const output = await run.output || run.result;
       applyBatchOutcome(ledger, stats, batch.key, output);
     } catch (err: any) {
-      ledger.upsert({
-        key: batch.key,
-        status: 'failed',
-        reason: err.message,
-      });
-      stats.failed++;
+      applyBatchOutcome(ledger, stats, batch.key, { reason: err.message });
     }
   }
 
   // e. Always save the ledger, dispose fixers, log "shift_ended" with stats, and return {stats, batchesAttempted}
   ledger.save();
-  for (const f of fixerMap.values()) {
+  for (const f of createdFixers) {
     try {
       await f.dispose();
     } catch {
