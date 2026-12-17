@@ -124,3 +124,32 @@ test("runNightShift covers batch getting PR, review reject, quota error rotation
   ctx.checkpoints.close();
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+import { test as linkTest } from 'node:test';
+import assert2 from 'node:assert/strict';
+import fs2 from 'node:fs';
+import os2 from 'node:os';
+import path2 from 'node:path';
+import { linkDependencies } from '../src/crew/night.js';
+
+linkTest('linkDependencies links node_modules into a worktree and git-excludes it once', () => {
+  const root = fs2.mkdtempSync(path2.join(os2.tmpdir(), 'nc-link-'));
+  const target = path2.join(root, 'target');
+  const worktree = path2.join(root, 'wt');
+  fs2.mkdirSync(path2.join(target, 'node_modules', 'x'), { recursive: true });
+  fs2.mkdirSync(path2.join(target, '.git', 'info'), { recursive: true });
+  fs2.mkdirSync(worktree);
+  linkDependencies(target, worktree);
+  assert2.ok(fs2.lstatSync(path2.join(worktree, 'node_modules')).isSymbolicLink());
+  assert2.ok(fs2.existsSync(path2.join(worktree, 'node_modules', 'x')));
+  linkDependencies(target, path2.join(root, 'wt')); // second call is a no-op
+  const exclude = fs2.readFileSync(path2.join(target, '.git', 'info', 'exclude'), 'utf8');
+  assert2.equal(exclude.split('\n').filter((l) => l === 'node_modules').length, 1);
+});
+
+linkTest('linkDependencies does nothing when the target has no node_modules', () => {
+  const root = fs2.mkdtempSync(path2.join(os2.tmpdir(), 'nc-link-'));
+  fs2.mkdirSync(path2.join(root, 'wt'));
+  linkDependencies(path2.join(root, 'target'), path2.join(root, 'wt'));
+  assert2.equal(fs2.existsSync(path2.join(root, 'wt', 'node_modules')), false);
+});

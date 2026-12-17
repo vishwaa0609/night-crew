@@ -25,6 +25,24 @@ export interface NightShiftStats {
   prsOpened: number;
 }
 
+/**
+ * A git worktree has no node_modules, so the target's tests cannot run in it.
+ * Link the main checkout's node_modules into the worktree and make git ignore
+ * the link (a "/node_modules/" pattern does not match a symlink).
+ */
+export function linkDependencies(targetDir: string, worktreeDir: string): void {
+  const source = path.join(targetDir, 'node_modules');
+  const link = path.join(worktreeDir, 'node_modules');
+  if (!fs.existsSync(source) || fs.existsSync(link)) return;
+  fs.symlinkSync(source, link, 'dir');
+  const exclude = path.join(targetDir, '.git', 'info', 'exclude');
+  const current = fs.existsSync(exclude) ? fs.readFileSync(exclude, 'utf8') : '';
+  if (!current.split('\n').includes('node_modules')) {
+    fs.mkdirSync(path.dirname(exclude), { recursive: true });
+    fs.appendFileSync(exclude, `${current.endsWith('\n') || current === '' ? '' : '\n'}node_modules\n`);
+  }
+}
+
 export function createBatchDeps(
   ctx: NightCrewContext,
   defaultBranch: string,
@@ -62,6 +80,7 @@ export function createBatchDeps(
       }
 
       await git.createWorktree(branch, worktreeDir, `origin/${defaultBranch}`);
+      linkDependencies(config.TARGET_DIR, worktreeDir);
 
       return { worktreeDir, branch };
     },
@@ -88,6 +107,14 @@ export function createBatchDeps(
         }
       }
 
+      runlog.append('fixer', 'fix_result', JSON.stringify({
+        batchKey: batch.key,
+        status: res.status,
+        model: currentModelRef.model,
+        toolCalls: res.toolCalls,
+        costUsd: res.costUsd,
+        answer: (res.finalText ?? '').slice(0, 300),
+      }));
       return res;
     },
 
@@ -244,7 +271,11 @@ export async function runNightShift(
   const threads = checkpoints.threads();
   for (const threadId of threads) {
     const entry = ledger.get(threadId);
-    if (!entry || (entry.status !== 'pr_opened' && entry.status !== 'rejected')) {
+    if (!entry || (entry.status !== 'fixing' && entry.status !== 'verifying')) {
+      checkpoints.delete(threadId);
+      continue;
+    }
+    {
       handledKeys.add(threadId);
       // Find batch or construct dummy batch from entry
       const batch: Batch = {
