@@ -123,13 +123,18 @@ jobs:
           node "$GITHUB_WORKSPACE/dist/cli.js" gates || true
 
       - name: Morning report
-        if: (github.event_name == 'workflow_dispatch' && inputs.morning_report) || (github.event_name == 'schedule' && github.event.schedule == '*/30 0-1 * * *' && (date -u +%H) == '01')
         env:
           GITHUB_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
         run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          cd "$TARGET_DIR"
-          node "$GITHUB_WORKSPACE/dist/cli.js" report
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.morning_report }}" == "true" ]] || \
+             [[ "${{ github.event_name }}" == "schedule" && $((10#$(date -u +%H%M))) -ge 130 && $((10#$(date -u +%H%M))) -le 229 ]]; then
+            export PATH="$HOME/.local/bin:$PATH"
+            cd "$TARGET_DIR"
+            node "$GITHUB_WORKSPACE/dist/cli.js" report
+          else
+            echo "Morning report: not in the report window, skipping"
+            exit 0
+          fi
 
       - name: Save state and push to crew-state
         if: always()
