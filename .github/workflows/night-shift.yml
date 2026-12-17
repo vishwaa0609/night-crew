@@ -15,6 +15,11 @@ on:
         required: false
         type: boolean
         default: false
+      morning_report:
+        description: 'Morning report'
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: night-shift
@@ -118,15 +123,13 @@ jobs:
           node "$GITHUB_WORKSPACE/dist/cli.js" gates || true
 
       - name: Morning report
+        if: (github.event_name == 'workflow_dispatch' && inputs.morning_report) || (github.event_name == 'schedule' && github.event.schedule == '*/30 0-1 * * *' && (date -u +%H) == '01')
         env:
           GITHUB_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           cd "$TARGET_DIR"
-          HHMM=$(date -u +%H%M)
-          if [ "$((10#$HHMM))" -ge 130 ]; then
-            node "$GITHUB_WORKSPACE/dist/cli.js" report
-          fi
+          node "$GITHUB_WORKSPACE/dist/cli.js" report
 
       - name: Save state and push to crew-state
         if: always()
