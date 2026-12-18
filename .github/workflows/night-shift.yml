@@ -83,6 +83,8 @@ jobs:
           fi
           mkdir -p "$STATE_DIR"
           cp -r /tmp/crew-state/state/* "$STATE_DIR"/ || true
+          # Tirion session records are encrypted with a per-runner key, so an old runner's records can't be read.
+          rm -rf "$STATE_DIR/sessions"
 
       - name: Checkout target repo
         uses: actions/checkout@v5
@@ -154,7 +156,7 @@ jobs:
           cd /tmp/crew-state
           git config user.name "night-crew[bot]"
           git config user.email "night-crew@users.noreply.github.com"
-          rsync -a --delete --exclude 'worktrees/' "$STATE_DIR/" ./state/
+          rsync -a --delete --exclude 'worktrees/' --exclude 'sessions/' "$STATE_DIR/" ./state/
           git add state
           if [ -n "$(git status --porcelain)" ]; then
             git commit -m "night-crew state $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
