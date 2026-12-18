@@ -123,6 +123,13 @@ export function createBatchDeps(
     },
 
     check: async (batch: Batch, worktreeDir: string) => {
+      // Tirion sometimes commits its fix; fold any such commits back into staged changes so the
+      // checks see the whole diff against the base branch.
+      try {
+        await git.resetSoft(worktreeDir, `origin/${defaultBranch}`);
+      } catch (err: any) {
+        runlog.append('verifier', 'reset_error', err.message);
+      }
       const verdict = await verifyBatch({
         batch,
         git,
