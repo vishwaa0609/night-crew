@@ -124,5 +124,18 @@
     "reason": "Review rejected: <reason>",
     "attempts": 1,
     "updatedAt": "2026-12-18T19:41:37.803Z"
+  },
+  {
+    "key": "typescript:S8786:src/partialHydration/partialHydration.ts:724a6a4c41aa",
+    "rule": "typescript:S8786",
+    "file": "src/partialHydration/partialHydration.ts",
+    "issueKeys": [
+      "AaKB5jSSOV2USCWVHLdc",
+      "AaKB5jSSOV2USCWVHLdd"
+    ],
+    "status": "rejected",
+    "reason": "Review rejected: No files changed",
+    "attempts": 1,
+    "updatedAt": "2026-12-18T21:09:02.867Z"
   }
 ]
