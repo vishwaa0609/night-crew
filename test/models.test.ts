@@ -3,7 +3,7 @@ import assert from "node:assert";
 import { DEFAULT_MODELS, parseModelList, createCrewRouter, tirionModelName, isQuotaError } from "../src/crew/models.js";
 
 test("DEFAULT_MODELS has expected models", () => {
-  assert.deepStrictEqual(DEFAULT_MODELS, ["openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"]);
+  assert.deepStrictEqual(DEFAULT_MODELS, ["google:gemini-3.5-flash-lite"]);
 });
 
 test("parseModelList parses comma-separated values", () => {

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { NightCrewContext } from '../context.js';
 import { Batch, planBatches, describeBatch } from './batches.js';
 import { verifyBatch } from './verifier.js';
-import { parseModelList, tirionModelName, isQuotaError, createCrewRouter } from './models.js';
+import { parseModelList, tirionModelName, tirionProviderProfile, quotaDayTimeZone, isQuotaError, createCrewRouter } from './models.js';
 import { createCrewAgents, runCrewAgent } from './agents.js';
 import { createBatchWorkflow, runBatch, BatchWorkflowDeps } from './batch-workflow.js';
 import { TirionFixer, tirionProfile, tirionEnv } from './tirion.js';
@@ -201,8 +201,9 @@ export async function runNightShift(
 
   runlog.append('crew', 'shift_started', 'Night shift started');
 
-  if (quotaStoppedToday(config.STATE_DIR, now())) {
-    runlog.append('crew', 'quota_stopped', 'A rate-limit/quota error already stopped today\'s shift; making no model calls until the next UTC day');
+  const quotaTz = quotaDayTimeZone(parseModelList(config.NIGHT_CREW_MODELS)[0]);
+  if (quotaStoppedToday(config.STATE_DIR, now(), quotaTz)) {
+    runlog.append('crew', 'quota_stopped', 'A rate-limit/quota error already stopped today\'s shift; making no model calls until the provider quota resets');
     const stopped: NightShiftStats = { issuesFound: 0, batchesPlanned: 0, batchesAttempted: 0, succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 };
     return { stats: stopped, batchesAttempted: 0 };
   }
@@ -234,6 +235,7 @@ export async function runNightShift(
         bin: config.TIRION_BIN,
         timeoutS: config.TIRION_TIMEOUT_S,
         model: tirionModelName(modelName),
+        providerProfile: tirionProviderProfile(modelName),
         env: tirionEnv(config),
       });
       const safeModelName = modelName.replace(/[^a-zA-Z0-9]/g, '-');
@@ -429,7 +431,7 @@ export async function runNightShift(
   }
 
   if (currentModelRef.quotaStopped) {
-    const file = writeQuotaStop(config.STATE_DIR, now());
+    const file = writeQuotaStop(config.STATE_DIR, now(), quotaTz);
     runlog.append('crew', 'quota_marker', `Wrote ${path.basename(file)}; later runs today make no model calls`);
   }
 
@@ -448,15 +450,20 @@ export async function runNightShift(
 }
 
 /** Marks today (UTC, OpenRouter's quota day) as stopped, so later scheduled runs make no model calls until tomorrow. */
-export function writeQuotaStop(stateDir: string, at: Date = new Date()): string {
-  const file = path.join(stateDir, `quota-stop-${at.toISOString().slice(0, 10)}`);
+/** The provider's quota day (YYYY-MM-DD) in its reset time zone. */
+export function quotaDay(at: Date, timeZone = 'UTC'): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(at);
+}
+
+export function writeQuotaStop(stateDir: string, at: Date = new Date(), timeZone = 'UTC'): string {
+  const file = path.join(stateDir, `quota-stop-${quotaDay(at, timeZone)}`);
   fs.mkdirSync(stateDir, { recursive: true });
   fs.writeFileSync(file, `${at.toISOString()}\n`);
   return file;
 }
 
-export function quotaStoppedToday(stateDir: string, at: Date = new Date()): boolean {
-  return fs.existsSync(path.join(stateDir, `quota-stop-${at.toISOString().slice(0, 10)}`));
+export function quotaStoppedToday(stateDir: string, at: Date = new Date(), timeZone = 'UTC'): boolean {
+  return fs.existsSync(path.join(stateDir, `quota-stop-${quotaDay(at, timeZone)}`));
 }
 
 /** Logs the workflow events that show its path: steps starting, finishing or failing, and the run's end. */

@@ -1,5 +1,6 @@
-// Free-tier OpenRouter only, one model. No rotation: the shift stops on the first rate-limit/quota error.
-export const DEFAULT_MODELS = ["openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"];
+// One free-tier model. No rotation: the shift stops on the first rate-limit/quota error.
+// Gemini free tier by default; "openrouter:<model>:free" also works (set NIGHT_CREW_MODELS).
+export const DEFAULT_MODELS = ["google:gemini-3.5-flash-lite"];
 
 export function parseModelList(value?: string): string[] {
   if (!value || !value.trim()) {
@@ -43,4 +44,18 @@ export function isQuotaError(text: string): boolean {
     upper.includes("TOO MANY REQUESTS") ||
     upper.includes("429")
   );
+}
+
+/** The Tirion provider profile for a model spec: google for "google:"/"gemini:", openrouter for "openrouter:". */
+export function tirionProviderProfile(spec: string): string {
+  if (spec.startsWith("openrouter:")) return "openrouter";
+  return "google";
+}
+
+/**
+ * The time zone of the provider's daily free quota: Gemini resets at midnight Pacific time,
+ * OpenRouter at 00:00 UTC.
+ */
+export function quotaDayTimeZone(spec: string): string {
+  return spec.startsWith("openrouter:") ? "UTC" : "America/Los_Angeles";
 }

@@ -3,6 +3,23 @@ schema_version = 1
 enabled = false
 [traces]
 uploads_enabled = false
+
+# Free tiers: a refused request (429 / quota) is never sent again. Without these, Tirion retried a
+# quota-exhausted 429 about 78 times in 4 minutes (measured against a fake 429 server).
+[provider_profiles.google]
+request_max_retries = 0
+stream_reconnect_max_retries_without_progress = 0
+stream_connect_failure_retry_window_ms = 0
+capacity_retry_window_ms = 0
+[provider_profiles.google.authentication.primary]
+source = "environment"
+name = "GOOGLE_API_KEY"
+
+[provider_profiles.openrouter]
+request_max_retries = 0
+stream_reconnect_max_retries_without_progress = 0
+stream_connect_failure_retry_window_ms = 0
+capacity_retry_window_ms = 0
 [provider_profiles.openrouter.authentication.primary]
 source = "environment"
 name = "OPENROUTER_API_KEY"

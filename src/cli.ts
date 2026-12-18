@@ -100,7 +100,7 @@ async function main() {
         config = loadConfig();
       } catch (err: any) {
         // Report can work with state dir if config is missing or partial, but loadConfig requires vars. Let's try loadConfig or fallback state dir
-        config = { STATE_DIR: process.env.STATE_DIR || 'state', SONAR_PROJECT_KEY: '', SONAR_ORG: '', TARGET_REPO: '', TARGET_DIR: '', GITHUB_TOKEN: '', OPENROUTER_API_KEY: '', SONAR_TOKEN: '' } as any;
+        config = { STATE_DIR: process.env.STATE_DIR || 'state', SONAR_PROJECT_KEY: '', SONAR_ORG: '', TARGET_REPO: '', TARGET_DIR: '', GITHUB_TOKEN: '', OPENROUTER_API_KEY: '', GEMINI_API_KEY: '', SONAR_TOKEN: '' } as any;
       }
       const stateDir = config.STATE_DIR || 'state';
       const ledger = new Ledger(path.join(stateDir, 'ledger.json'));

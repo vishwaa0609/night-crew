@@ -2,8 +2,8 @@ name: Night Shift
 
 on:
   schedule:
-    # Free OpenRouter tier (50 requests per UTC day): six paced runs, one batch each, three on each side of
-    # 00:00 UTC so each quota day carries about half a night. 00:30 to 08:30 IST.
+    # Free tier, slow pacing: six runs, one batch each, 00:30 to 08:30 IST. Gemini's quota day resets at
+    # midnight Pacific (13:30 IST), so the whole night falls in one quota day.
     - cron: '0 19 * * *'
     - cron: '30 20 * * *'
     - cron: '0 22 * * *'
@@ -38,6 +38,8 @@ permissions:
 
 env:
   SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
   # Never resend a refused (429) model request; the crew stops the shift instead.
   OMEGA_MODEL_RETRY: 'off'
@@ -47,7 +49,7 @@ env:
   TARGET_REPO: ${{ vars.TARGET_REPO }}
   TARGET_DIR: ${{ github.workspace }}/target
   STATE_DIR: ${{ github.workspace }}/state
-  NIGHT_CREW_MODELS: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+  NIGHT_CREW_MODELS: google:gemini-3.5-flash-lite
   TIRION_MAX_MODEL_REQUESTS: '12'
   BATCH_GAP_S: '420'
   TIRION_HOME: ${{ github.workspace }}/.tirion-home
@@ -60,7 +62,7 @@ jobs:
     steps:
       - name: Fail fast
         run: |
-          if [ -z "$SONAR_TOKEN" ] || [ -z "$OPENROUTER_API_KEY" ] || [ -z "$TARGET_TOKEN" ] || [ -z "$SONAR_ORG" ] || [ -z "$SONAR_PROJECT_KEY" ] || [ -z "$TARGET_REPO" ]; then
+          if [ -z "$SONAR_TOKEN" ] || { [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; } || [ -z "$TARGET_TOKEN" ] || [ -z "$SONAR_ORG" ] || [ -z "$SONAR_PROJECT_KEY" ] || [ -z "$TARGET_REPO" ]; then
             echo "Required environment variables are missing."
             exit 1
           fi

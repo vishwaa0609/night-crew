@@ -25,7 +25,7 @@ test("runNightShift covers batch getting PR, review reject, quota error stop, ou
     TARGET_REPO: "owner/repo",
     TARGET_DIR: targetDir,
     GITHUB_TOKEN: "fake-gh-token",
-    OPENROUTER_API_KEY: "fake-gemini-key",
+    GEMINI_API_KEY: "fake-gemini-key",
     STATE_DIR: stateDir,
     NIGHT_CREW_MODELS: "model-1,model-2",
   };
@@ -142,7 +142,7 @@ test("runNightShift covers batch getting PR, review reject, quota error stop, ou
   assert.ok(logged[0].includes('"step":"check"') && logged[0].includes("boom"));
 
   // A quota stop earlier today means no model calls at all
-  writeQuotaStop(stateDir, new Date(timeValue));
+  writeQuotaStop(stateDir, new Date(timeValue), "America/Los_Angeles");
   const stoppedRes = await runNightShift(ctx, {});
   assert.strictEqual(stoppedRes.batchesAttempted, 0);
   assert.strictEqual(stoppedRes.stats.issuesFound, 0);
