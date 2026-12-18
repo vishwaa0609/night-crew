@@ -11,7 +11,7 @@ import { scriptedModel } from "@future-agi/omega-core/testing";
 import { Ledger } from "../src/state/ledger.js";
 import { CheckpointStore } from "../src/crew/checkpoints.js";
 
-test("runNightShift covers batch getting PR, review reject, quota error rotation, out of time, dry run, and resuming checkpoint thread", async () => {
+test("runNightShift covers batch getting PR, review reject, quota error stop, out of time, dry run, and resuming checkpoint thread", async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "night-shift-test-"));
   const targetDir = path.join(tmpDir, "target");
   const stateDir = path.join(tmpDir, "state");
@@ -25,7 +25,7 @@ test("runNightShift covers batch getting PR, review reject, quota error rotation
     TARGET_REPO: "owner/repo",
     TARGET_DIR: targetDir,
     GITHUB_TOKEN: "fake-gh-token",
-    GEMINI_API_KEY: "fake-gemini-key",
+    OPENROUTER_API_KEY: "fake-gemini-key",
     STATE_DIR: stateDir,
     NIGHT_CREW_MODELS: "model-1,model-2",
   };
@@ -98,9 +98,9 @@ test("runNightShift covers batch getting PR, review reject, quota error rotation
   const dryRes = await runNightShift(ctx, { dryRun: true });
   assert.strictEqual(dryRes.stats.issuesFound, 2);
 
-  // Test createBatchDeps quota error rotation
+  // Test createBatchDeps quota error: no retry, no model switch, shift marked stopped
   let fixCount = 0;
-  const currentModelRef = { model: "model-1" };
+  const currentModelRef: { model: string; quotaStopped?: boolean } = { model: "model-1" };
   const fixer = {
     fix: async (batch: any) => {
       if (batch.key === "ISSUE-1" && fixCount === 0) {
@@ -113,8 +113,10 @@ test("runNightShift covers batch getting PR, review reject, quota error rotation
   const getFixerForModel = () => fixer as any;
   const deps = createBatchDeps(ctx, "main", currentModelRef, getFixerForModel);
   const fixRes = await deps.fix({ key: "ISSUE-1", rule: "S101", file: "src/bar.ts" }, "/tmp/wt");
-  assert.strictEqual(currentModelRef.model, "model-2");
-  assert.strictEqual(fixRes.status, "success");
+  assert.strictEqual(currentModelRef.model, "model-1");
+  assert.strictEqual(currentModelRef.quotaStopped, true);
+  assert.strictEqual(fixRes.status, "failed");
+  assert.strictEqual(fixCount, 1);
 
   // Test out of time condition
   timeValue = new Date("2025-01-01T02:00:00Z").getTime();

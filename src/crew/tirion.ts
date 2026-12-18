@@ -6,12 +6,12 @@ import {
 } from '@future-agi/omega-core';
 import { Batch, describeBatch } from './batches.js';
 
-export function tirionEnv(config: { GEMINI_API_KEY: string; SONAR_TOKEN?: string }, env = process.env): Record<string, string> {
+export function tirionEnv(config: { OPENROUTER_API_KEY: string; SONAR_TOKEN?: string }, env = process.env): Record<string, string> {
   const result: Record<string, string> = {};
   if (env.PATH) result.PATH = env.PATH;
   if (env.HOME) result.HOME = env.HOME;
   if (env.TIRION_HOME) result.TIRION_HOME = env.TIRION_HOME;
-  if (config.GEMINI_API_KEY) result.GOOGLE_API_KEY = config.GEMINI_API_KEY;
+  if (config.OPENROUTER_API_KEY) result.OPENROUTER_API_KEY = config.OPENROUTER_API_KEY;
   if (config.SONAR_TOKEN) result.SONAR_TOKEN = config.SONAR_TOKEN;
   return result;
 }
@@ -19,13 +19,15 @@ export interface TirionProfileOptions {
   bin?: string;
   timeoutS?: number;
   model?: string;
+  maxModelRequests?: number;
   env: Record<string, string>;
 }
 
 export function tirionProfile({
   bin = 'tirion',
   timeoutS = 900,
-  model = 'gemini-3.5-flash',
+  model = 'z-ai/glm-5.3:free',
+  maxModelRequests = 20,
   env,
 }: TirionProfileOptions) {
   const timeoutMs = (timeoutS + 60) * 1000;
@@ -47,9 +49,11 @@ export function tirionProfile({
       '--timeout',
       String(timeoutS),
       '--build-provider-profile',
-      'google',
+      'openrouter',
       '--build-base-model',
       model,
+      '--max-model-requests',
+      String(maxModelRequests),
     ],
     env,
     timeoutMs,

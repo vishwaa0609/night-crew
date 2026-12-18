@@ -32,15 +32,18 @@ permissions:
 
 env:
   SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_NIGHT || secrets.CREW_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
-  GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY_NIGHT || secrets.CREW_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  # Never resend a refused (429) model request; the crew stops the shift instead.
+  OMEGA_MODEL_RETRY: 'off'
   TARGET_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
   SONAR_ORG: ${{ vars.SONAR_ORG }}
   SONAR_PROJECT_KEY: ${{ vars.TARGET_SONAR_PROJECT_KEY }}
   TARGET_REPO: ${{ vars.TARGET_REPO }}
   TARGET_DIR: ${{ github.workspace }}/target
   STATE_DIR: ${{ github.workspace }}/state
-  NIGHT_CREW_MODELS: google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite,google:gemma-4-31b-it
+  NIGHT_CREW_MODELS: openrouter:z-ai/glm-5.3:free
+  TIRION_MAX_MODEL_REQUESTS: '20'
+  BATCH_GAP_S: '420'
   TIRION_HOME: ${{ github.workspace }}/.tirion-home
   TEST_COMMAND: ${{ vars.TEST_COMMAND || 'npm test' }}
 
@@ -51,7 +54,7 @@ jobs:
     steps:
       - name: Fail fast
         run: |
-          if [ -z "$SONAR_TOKEN" ] || [ -z "$GEMINI_API_KEY" ] || [ -z "$TARGET_TOKEN" ] || [ -z "$SONAR_ORG" ] || [ -z "$SONAR_PROJECT_KEY" ] || [ -z "$TARGET_REPO" ]; then
+          if [ -z "$SONAR_TOKEN" ] || [ -z "$OPENROUTER_API_KEY" ] || [ -z "$TARGET_TOKEN" ] || [ -z "$SONAR_ORG" ] || [ -z "$SONAR_PROJECT_KEY" ] || [ -z "$TARGET_REPO" ]; then
             echo "Required environment variables are missing."
             exit 1
           fi

@@ -3,11 +3,7 @@ import assert from "node:assert";
 import { DEFAULT_MODELS, parseModelList, createCrewRouter, tirionModelName, isQuotaError } from "../src/crew/models.js";
 
 test("DEFAULT_MODELS has expected models", () => {
-  assert.deepStrictEqual(DEFAULT_MODELS, [
-    "google:gemini-3.5-flash-lite",
-    "google:gemini-3.1-flash-lite",
-    "google:gemma-4-31b-it",
-  ]);
+  assert.deepStrictEqual(DEFAULT_MODELS, ["openrouter:z-ai/glm-5.3:free"]);
 });
 
 test("parseModelList parses comma-separated values", () => {
@@ -16,7 +12,8 @@ test("parseModelList parses comma-separated values", () => {
   assert.deepStrictEqual(parseModelList(undefined), DEFAULT_MODELS);
 });
 
-test("tirionModelName strips google prefix", () => {
+test("tirionModelName strips provider prefixes", () => {
+  assert.strictEqual(tirionModelName("openrouter:z-ai/glm-5.3:free"), "z-ai/glm-5.3:free");
   assert.strictEqual(tirionModelName("google:gemini-3.5-flash-lite"), "gemini-3.5-flash-lite");
   assert.strictEqual(tirionModelName("openai:gpt-4"), "openai:gpt-4");
 });
@@ -25,5 +22,6 @@ test("isQuotaError identifies quota and rate limit errors", () => {
   assert.strictEqual(isQuotaError("Error: RESOURCE_EXHAUSTED"), true);
   assert.strictEqual(isQuotaError("Quota exceeded"), true);
   assert.strictEqual(isQuotaError("HTTP error 429 too many requests"), true);
+  assert.strictEqual(isQuotaError("Rate limit exceeded: free-models-per-day"), true);
   assert.strictEqual(isQuotaError("All systems operational"), false);
 });
