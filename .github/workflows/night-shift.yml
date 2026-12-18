@@ -2,14 +2,19 @@ name: Night Shift
 
 on:
   schedule:
-    - cron: '*/30 18-23 * * *'
-    - cron: '*/30 0-1 * * *'
+    # Free OpenRouter tier (50 requests per UTC day): six paced runs, 23:30 to 07:00 IST, one batch each.
+    - cron: '0 18 * * *'
+    - cron: '30 19 * * *'
+    - cron: '0 21 * * *'
+    - cron: '30 22 * * *'
+    - cron: '0 0 * * *'
+    - cron: '30 1 * * *'
   workflow_dispatch:
     inputs:
       max_batches:
         description: 'Max batches'
         required: false
-        default: '6'
+        default: '1'
       dry_run:
         description: 'Dry run'
         required: false
@@ -124,7 +129,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             DRY_ARG="--dry-run"
           fi
-          node "$GITHUB_WORKSPACE/dist/cli.js" run --max-batches "${{ inputs.max_batches || '6' }}" $DRY_ARG
+          node "$GITHUB_WORKSPACE/dist/cli.js" run --max-batches "${{ inputs.max_batches || '1' }}" $DRY_ARG
           node "$GITHUB_WORKSPACE/dist/cli.js" gates || true
 
       - name: Morning report

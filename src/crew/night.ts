@@ -185,6 +185,12 @@ export async function runNightShift(
 
   runlog.append('crew', 'shift_started', 'Night shift started');
 
+  if (quotaStoppedToday(config.STATE_DIR, now())) {
+    runlog.append('crew', 'quota_stopped', 'A rate-limit/quota error already stopped today\'s shift; making no model calls until the next UTC day');
+    const stopped: NightShiftStats = { issuesFound: 0, batchesPlanned: 0, batchesAttempted: 0, succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 };
+    return { stats: stopped, batchesAttempted: 0 };
+  }
+
   // a. sweep stale Tirion sessions
   try {
     const swept = await ctx.fixer.sweepStaleSessions();
@@ -408,6 +414,11 @@ export async function runNightShift(
     }
   }
 
+  if (currentModelRef.quotaStopped) {
+    const file = writeQuotaStop(config.STATE_DIR, now());
+    runlog.append('crew', 'quota_marker', `Wrote ${path.basename(file)}; later runs today make no model calls`);
+  }
+
   // e. Always save the ledger, dispose fixers, log "shift_ended" with stats, and return {stats, batchesAttempted}
   ledger.save();
   for (const f of createdFixers) {
@@ -420,6 +431,18 @@ export async function runNightShift(
   runlog.append('crew', 'shift_ended', JSON.stringify(stats));
 
   return { stats, batchesAttempted };
+}
+
+/** Marks today (UTC, OpenRouter's quota day) as stopped, so later scheduled runs make no model calls until tomorrow. */
+export function writeQuotaStop(stateDir: string, at: Date = new Date()): string {
+  const file = path.join(stateDir, `quota-stop-${at.toISOString().slice(0, 10)}`);
+  fs.mkdirSync(stateDir, { recursive: true });
+  fs.writeFileSync(file, `${at.toISOString()}\n`);
+  return file;
+}
+
+export function quotaStoppedToday(stateDir: string, at: Date = new Date()): boolean {
+  return fs.existsSync(path.join(stateDir, `quota-stop-${at.toISOString().slice(0, 10)}`));
 }
 
 function sleep(ms: number): Promise<void> {

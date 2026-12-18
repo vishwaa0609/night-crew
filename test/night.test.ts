@@ -3,7 +3,7 @@ import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { runNightShift, createBatchDeps, applyBatchOutcome } from "../src/crew/night.js";
+import { runNightShift, createBatchDeps, writeQuotaStop, applyBatchOutcome } from "../src/crew/night.js";
 import { createContext } from "../src/context.js";
 import { loadConfig } from "../src/config.js";
 import { modelRouter } from "@future-agi/omega-core";
@@ -122,6 +122,12 @@ test("runNightShift covers batch getting PR, review reject, quota error stop, ou
   timeValue = new Date("2025-01-01T02:00:00Z").getTime();
   const shiftRes = await runNightShift(ctx, { until: new Date("2025-01-01T01:00:00Z") });
   assert.ok(shiftRes.stats.batchesAttempted >= 0);
+
+  // A quota stop earlier today means no model calls at all
+  writeQuotaStop(stateDir, new Date(timeValue));
+  const stoppedRes = await runNightShift(ctx, {});
+  assert.strictEqual(stoppedRes.batchesAttempted, 0);
+  assert.strictEqual(stoppedRes.stats.issuesFound, 0);
 
   ctx.checkpoints.close();
   fs.rmSync(tmpDir, { recursive: true, force: true });
