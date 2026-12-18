@@ -52,9 +52,18 @@ export function createBatchDeps(
   const { config, git, github, runlog, fixer } = ctx;
   const stateDir = config.STATE_DIR;
   const worktreesDir = path.join(stateDir, 'worktrees');
+  // The workflow runner can run a step again (a replay after a step fails). Within one shift, a batch's
+  // worktree is prepared once and Tirion fixes it once: a replay must not wipe the fix or spend more requests.
+  const prepared = new Map<string, { worktreeDir: string; branch: string }>();
+  const fixed = new Map<string, any>();
 
   return {
     prepare: async (batch: Batch) => {
+      const already = prepared.get(batch.key);
+      if (already) {
+        runlog.append('fixer', 'prepare_reused', JSON.stringify({ batchKey: batch.key }));
+        return already;
+      }
       // safe batch key hash or sanitised name
       const safeKey = batch.key.replace(/[^a-zA-Z0-9_-]/g, '_');
       const worktreeDir = path.join(worktreesDir, safeKey);
@@ -82,10 +91,16 @@ export function createBatchDeps(
       await git.createWorktree(branch, worktreeDir, `origin/${defaultBranch}`);
       linkDependencies(config.TARGET_DIR, worktreeDir);
 
+      prepared.set(batch.key, { worktreeDir, branch });
       return { worktreeDir, branch };
     },
 
     fix: async (batch: Batch, worktreeDir: string) => {
+      const earlier = fixed.get(batch.key);
+      if (earlier) {
+        runlog.append('fixer', 'fix_reused', JSON.stringify({ batchKey: batch.key, status: earlier.status }));
+        return earlier;
+      }
       // One free model only. On a rate-limit/quota error: no retry, no model switch; the shift stops.
       const currentFixer = getFixerForModel(currentModelRef.model);
       const res = await currentFixer.fix(batch, worktreeDir);
@@ -103,6 +118,7 @@ export function createBatchDeps(
         costUsd: res.costUsd,
         answer: (res.finalText ?? '').slice(0, 300),
       }));
+      fixed.set(batch.key, res);
       return res;
     },
 
@@ -400,9 +416,7 @@ export async function runNightShift(
         workflow,
         batch,
         store: checkpoints,
-        log: (ev: any) => {
-          // event logged by deps
-        },
+        log: (ev: any) => logWorkflowEvent(runlog, ev),
       });
 
       const output = await run.output || run.result;
@@ -443,6 +457,15 @@ export function writeQuotaStop(stateDir: string, at: Date = new Date()): string 
 
 export function quotaStoppedToday(stateDir: string, at: Date = new Date()): boolean {
   return fs.existsSync(path.join(stateDir, `quota-stop-${at.toISOString().slice(0, 10)}`));
+}
+
+/** Logs the workflow events that show its path: steps starting, finishing or failing, and the run's end. */
+export function logWorkflowEvent(runlog: { append(agent: string, event: string, detail: string): void }, ev: any): void {
+  const kind = ev?.kind;
+  if (typeof kind !== 'string' || kind === 'workflow.checkpointed' || kind === 'workflow.superstep.started') return;
+  const step = ev.stepId ?? ev.nodeId ?? ev.step?.id ?? ev.node?.id;
+  const error = ev.error?.message ?? (typeof ev.error === 'string' ? ev.error : undefined);
+  runlog.append('crew', 'workflow_event', JSON.stringify({ kind, step, superstep: ev.superstep, attempt: ev.attempt, status: ev.step?.status ?? ev.status, error }));
 }
 
 function sleep(ms: number): Promise<void> {

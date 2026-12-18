@@ -2,13 +2,14 @@ name: Night Shift
 
 on:
   schedule:
-    # Free OpenRouter tier (50 requests per UTC day): six paced runs, 23:30 to 07:00 IST, one batch each.
-    - cron: '0 18 * * *'
-    - cron: '30 19 * * *'
-    - cron: '0 21 * * *'
-    - cron: '30 22 * * *'
+    # Free OpenRouter tier (50 requests per UTC day): six paced runs, one batch each, three on each side of
+    # 00:00 UTC so each quota day carries about half a night. 00:30 to 08:30 IST.
+    - cron: '0 19 * * *'
+    - cron: '30 20 * * *'
+    - cron: '0 22 * * *'
     - cron: '0 0 * * *'
     - cron: '30 1 * * *'
+    - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
       max_batches:
@@ -47,7 +48,7 @@ env:
   TARGET_DIR: ${{ github.workspace }}/target
   STATE_DIR: ${{ github.workspace }}/state
   NIGHT_CREW_MODELS: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
-  TIRION_MAX_MODEL_REQUESTS: '20'
+  TIRION_MAX_MODEL_REQUESTS: '12'
   BATCH_GAP_S: '420'
   TIRION_HOME: ${{ github.workspace }}/.tirion-home
   TEST_COMMAND: ${{ vars.TEST_COMMAND || 'npm test' }}
@@ -137,7 +138,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
         run: |
           if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.morning_report }}" == "true" ]] || \
-             [[ "${{ github.event_name }}" == "schedule" && $((10#$(date -u +%H%M))) -ge 130 && $((10#$(date -u +%H%M))) -le 229 ]]; then
+             [[ "${{ github.event_name }}" == "schedule" && $((10#$(date -u +%H%M))) -ge 300 && $((10#$(date -u +%H%M))) -le 359 ]]; then
             export PATH="$HOME/.local/bin:$PATH"
             cd "$TARGET_DIR"
             node "$GITHUB_WORKSPACE/dist/cli.js" report
