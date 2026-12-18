@@ -137,5 +137,19 @@
     "reason": "Review rejected: No files changed",
     "attempts": 1,
     "updatedAt": "2026-12-18T21:09:02.867Z"
+  },
+  {
+    "key": "typescript:S9383:src/Elder.ts:7411b75ba9f5",
+    "rule": "typescript:S9383",
+    "file": "src/Elder.ts",
+    "issueKeys": [
+      "AaKB5jRfOV2USCWVHLda",
+      "AaKB5jRfOV2USCWVHLdW"
+    ],
+    "status": "pr_opened",
+    "prNumber": 3,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
+    "attempts": 1,
+    "updatedAt": "2026-12-18T22:31:28.397Z"
   }
 ]
