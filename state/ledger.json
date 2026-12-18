@@ -92,9 +92,9 @@
     "issueKeys": [
       "AaKB5jQAOV2USCWVHLdV"
     ],
-    "status": "failed",
-    "reason": "Checks failed: [\"No files changed\"]",
-    "attempts": 1,
-    "updatedAt": "2026-12-18T04:30:12.304Z"
+    "status": "rejected",
+    "reason": "Review rejected: No files changed",
+    "attempts": 2,
+    "updatedAt": "2026-12-18T14:32:43.229Z"
   }
 ]
