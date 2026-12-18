@@ -14,7 +14,7 @@ test('tirionEnv returns expected variables', () => {
     SECRET_VAL: 'keep-out',
   };
   const config = {
-    GEMINI_API_KEY: 'gemini-key-123',
+    OPENROUTER_API_KEY: 'gemini-key-123',
     SONAR_TOKEN: 'sonar-token-456',
   };
   const filtered = tirionEnv(config, env);
@@ -22,7 +22,7 @@ test('tirionEnv returns expected variables', () => {
     PATH: '/bin',
     HOME: '/home/user',
     TIRION_HOME: '/home/user/.tirion',
-    GOOGLE_API_KEY: 'gemini-key-123',
+    OPENROUTER_API_KEY: 'gemini-key-123',
     SONAR_TOKEN: 'sonar-token-456',
   });
 });

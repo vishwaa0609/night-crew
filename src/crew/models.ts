@@ -1,8 +1,5 @@
-export const DEFAULT_MODELS = [
-  "google:gemini-3.5-flash-lite",
-  "google:gemini-3.1-flash-lite",
-  "google:gemma-4-31b-it",
-];
+// Free-tier OpenRouter only, one model. No rotation: the shift stops on the first rate-limit/quota error.
+export const DEFAULT_MODELS = ["openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"];
 
 export function parseModelList(value?: string): string[] {
   if (!value || !value.trim()) {
@@ -18,17 +15,18 @@ export function parseModelList(value?: string): string[] {
 import { modelRouter, createProviderFromModel } from "@future-agi/omega-core";
 
 export function createCrewRouter(models: string[] = DEFAULT_MODELS) {
-  const providers = models.map((model) => createProviderFromModel(model));
+  // retry: false — a refused request (429) is never sent again; the shift stops instead.
+  const providers = models.slice(0, 1).map((model) => createProviderFromModel(model, { retry: false }));
   return modelRouter({
     id: "night-crew-model",
     providers,
-    fallbackOnError: true,
+    fallbackOnError: false,
   });
 }
 
 export function tirionModelName(spec: string): string {
-  if (spec.startsWith("google:")) {
-    return spec.substring("google:".length);
+  for (const prefix of ["openrouter:", "google:"]) {
+    if (spec.startsWith(prefix)) return spec.substring(prefix.length);
   }
   return spec;
 }
@@ -39,6 +37,10 @@ export function isQuotaError(text: string): boolean {
   return (
     upper.includes("RESOURCE_EXHAUSTED") ||
     upper.includes("QUOTA") ||
+    upper.includes("RATE LIMIT") ||
+    upper.includes("RATE_LIMIT") ||
+    upper.includes("RATE-LIMIT") ||
+    upper.includes("TOO MANY REQUESTS") ||
     upper.includes("429")
   );
 }

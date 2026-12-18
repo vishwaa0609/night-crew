@@ -2,14 +2,19 @@ name: Night Shift
 
 on:
   schedule:
-    - cron: '*/30 18-23 * * *'
-    - cron: '*/30 0-1 * * *'
+    # Free OpenRouter tier (50 requests per UTC day): six paced runs, 23:30 to 07:00 IST, one batch each.
+    - cron: '0 18 * * *'
+    - cron: '30 19 * * *'
+    - cron: '0 21 * * *'
+    - cron: '30 22 * * *'
+    - cron: '0 0 * * *'
+    - cron: '30 1 * * *'
   workflow_dispatch:
     inputs:
       max_batches:
         description: 'Max batches'
         required: false
-        default: '6'
+        default: '1'
       dry_run:
         description: 'Dry run'
         required: false
@@ -32,15 +37,18 @@ permissions:
 
 env:
   SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_NIGHT || secrets.CREW_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
-  GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY_NIGHT || secrets.CREW_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  # Never resend a refused (429) model request; the crew stops the shift instead.
+  OMEGA_MODEL_RETRY: 'off'
   TARGET_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
   SONAR_ORG: ${{ vars.SONAR_ORG }}
   SONAR_PROJECT_KEY: ${{ vars.TARGET_SONAR_PROJECT_KEY }}
   TARGET_REPO: ${{ vars.TARGET_REPO }}
   TARGET_DIR: ${{ github.workspace }}/target
   STATE_DIR: ${{ github.workspace }}/state
-  NIGHT_CREW_MODELS: google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite,google:gemma-4-31b-it
+  NIGHT_CREW_MODELS: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
+  TIRION_MAX_MODEL_REQUESTS: '20'
+  BATCH_GAP_S: '420'
   TIRION_HOME: ${{ github.workspace }}/.tirion-home
   TEST_COMMAND: ${{ vars.TEST_COMMAND || 'npm test' }}
 
@@ -51,7 +59,7 @@ jobs:
     steps:
       - name: Fail fast
         run: |
-          if [ -z "$SONAR_TOKEN" ] || [ -z "$GEMINI_API_KEY" ] || [ -z "$TARGET_TOKEN" ] || [ -z "$SONAR_ORG" ] || [ -z "$SONAR_PROJECT_KEY" ] || [ -z "$TARGET_REPO" ]; then
+          if [ -z "$SONAR_TOKEN" ] || [ -z "$OPENROUTER_API_KEY" ] || [ -z "$TARGET_TOKEN" ] || [ -z "$SONAR_ORG" ] || [ -z "$SONAR_PROJECT_KEY" ] || [ -z "$TARGET_REPO" ]; then
             echo "Required environment variables are missing."
             exit 1
           fi
@@ -80,6 +88,8 @@ jobs:
           fi
           mkdir -p "$STATE_DIR"
           cp -r /tmp/crew-state/state/* "$STATE_DIR"/ || true
+          # Tirion session records are encrypted with a per-runner key, so an old runner's records can't be read.
+          rm -rf "$STATE_DIR/sessions"
 
       - name: Checkout target repo
         uses: actions/checkout@v5
@@ -119,7 +129,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             DRY_ARG="--dry-run"
           fi
-          node "$GITHUB_WORKSPACE/dist/cli.js" run --max-batches "${{ inputs.max_batches || '6' }}" $DRY_ARG
+          node "$GITHUB_WORKSPACE/dist/cli.js" run --max-batches "${{ inputs.max_batches || '1' }}" $DRY_ARG
           node "$GITHUB_WORKSPACE/dist/cli.js" gates || true
 
       - name: Morning report
@@ -151,7 +161,7 @@ jobs:
           cd /tmp/crew-state
           git config user.name "night-crew[bot]"
           git config user.email "night-crew@users.noreply.github.com"
-          rsync -a --delete --exclude 'worktrees/' "$STATE_DIR/" ./state/
+          rsync -a --delete --exclude 'worktrees/' --exclude 'sessions/' "$STATE_DIR/" ./state/
           git add state
           if [ -n "$(git status --porcelain)" ]; then
             git commit -m "night-crew state $(date -u +'%Y-%m-%d %H:%M:%S UTC')"

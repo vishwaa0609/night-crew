@@ -46,7 +46,7 @@ export function linkDependencies(targetDir: string, worktreeDir: string): void {
 export function createBatchDeps(
   ctx: NightCrewContext,
   defaultBranch: string,
-  currentModelRef: { model: string },
+  currentModelRef: { model: string; quotaStopped?: boolean },
   getFixerForModel: (modelName: string) => TirionFixer
 ): BatchWorkflowDeps {
   const { config, git, github, runlog, fixer } = ctx;
@@ -86,25 +86,13 @@ export function createBatchDeps(
     },
 
     fix: async (batch: Batch, worktreeDir: string) => {
-      // If quota error occurred previously, fixer uses currentModelRef.model
-      let currentFixer = getFixerForModel(currentModelRef.model);
-      let res = await currentFixer.fix(batch, worktreeDir);
-      
-      if (res.status === 'failed' || res.status === 'timed_out' || isQuotaError(res.finalText)) {
-        if (isQuotaError(res.finalText)) {
-          runlog.append('tirion', 'quota_error', `Quota error encountered for batch ${batch.key}, rotating model`);
-          // Rotate model
-          const modelList = parseModelList(config.NIGHT_CREW_MODELS);
-          const currentIndex = modelList.indexOf(currentModelRef.model);
-          const nextModel = modelList[(currentIndex + 1) % modelList.length];
-          if (nextModel && nextModel !== currentModelRef.model) {
-            currentModelRef.model = nextModel;
-            runlog.append('tirion', 'model_rotated', `Rotated to model ${nextModel}`);
-            
-            const rotatedFixer = getFixerForModel(nextModel);
-            res = await rotatedFixer.fix(batch, worktreeDir);
-          }
-        }
+      // One free model only. On a rate-limit/quota error: no retry, no model switch; the shift stops.
+      const currentFixer = getFixerForModel(currentModelRef.model);
+      const res = await currentFixer.fix(batch, worktreeDir);
+
+      if (isQuotaError(res.finalText)) {
+        currentModelRef.quotaStopped = true;
+        runlog.append('tirion', 'quota_stop', `Rate-limit/quota error on batch ${batch.key}; stopping the shift with no retry`);
       }
 
       runlog.append('fixer', 'fix_result', JSON.stringify({
@@ -197,6 +185,12 @@ export async function runNightShift(
 
   runlog.append('crew', 'shift_started', 'Night shift started');
 
+  if (quotaStoppedToday(config.STATE_DIR, now())) {
+    runlog.append('crew', 'quota_stopped', 'A rate-limit/quota error already stopped today\'s shift; making no model calls until the next UTC day');
+    const stopped: NightShiftStats = { issuesFound: 0, batchesPlanned: 0, batchesAttempted: 0, succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 };
+    return { stats: stopped, batchesAttempted: 0 };
+  }
+
   // a. sweep stale Tirion sessions
   try {
     const swept = await ctx.fixer.sweepStaleSessions();
@@ -210,7 +204,7 @@ export async function runNightShift(
   // Model reference for rotation and fixer map
   const modelList = parseModelList(config.NIGHT_CREW_MODELS);
   const router = createCrewRouter(modelList);
-  const currentModelRef = { model: modelList[0] };
+  const currentModelRef: { model: string; quotaStopped?: boolean } = { model: modelList[0] };
   const fixerMap = new Map<string, TirionFixer>();
   const createdFixers = new Set<TirionFixer>();
 
@@ -347,6 +341,10 @@ export async function runNightShift(
     runlog.append('scout', 'night_plan', scoutRunContent);
   } catch (err: any) {
     runlog.append('scout', 'night_plan_error', err.message);
+    if (isQuotaError(err.message)) {
+      currentModelRef.quotaStopped = true;
+      runlog.append('crew', 'quota_stop', 'Rate-limit/quota error from the scout; stopping the shift with no retry');
+    }
   }
 
   if (dryRun) {
@@ -358,8 +356,26 @@ export async function runNightShift(
   // d. For each batch while now() < until (stop with "out_of_time" when less than 12 minutes remain)
   const untilDate = until || new Date(now().getTime() + 50 * 60 * 1000); // 50 minutes from now matching Actions schedule and job limit
 
+  let firstBatch = true;
   for (const batch of plannedBatches) {
     if (handledKeys.has(batch.key)) continue;
+
+    if (currentModelRef.quotaStopped) {
+      runlog.append('crew', 'quota_stopped', 'Shift stopped after a rate-limit/quota error');
+      break;
+    }
+
+    // Slow pacing for the free tier: wait between batches.
+    if (!firstBatch && config.BATCH_GAP_S > 0) {
+      const gapMs = config.BATCH_GAP_S * 1000;
+      if (untilDate.getTime() - now().getTime() - gapMs < 12 * 60 * 1000) {
+        runlog.append('crew', 'out_of_time', 'No time left for another paced batch, stopping shift');
+        break;
+      }
+      runlog.append('crew', 'pacing_wait', `Waiting ${config.BATCH_GAP_S}s before the next batch`);
+      await sleep(gapMs);
+    }
+    firstBatch = false;
 
     const timeLeftMs = untilDate.getTime() - now().getTime();
     const twelveMinutesMs = 12 * 60 * 1000;
@@ -391,9 +407,16 @@ export async function runNightShift(
 
       const output = await run.output || run.result;
       applyBatchOutcome(ledger, stats, batch.key, output);
+      if (isQuotaError(String((output as any)?.reason ?? ''))) currentModelRef.quotaStopped = true;
     } catch (err: any) {
       applyBatchOutcome(ledger, stats, batch.key, { reason: err.message });
+      if (isQuotaError(err.message)) currentModelRef.quotaStopped = true;
     }
+  }
+
+  if (currentModelRef.quotaStopped) {
+    const file = writeQuotaStop(config.STATE_DIR, now());
+    runlog.append('crew', 'quota_marker', `Wrote ${path.basename(file)}; later runs today make no model calls`);
   }
 
   // e. Always save the ledger, dispose fixers, log "shift_ended" with stats, and return {stats, batchesAttempted}
@@ -408,4 +431,20 @@ export async function runNightShift(
   runlog.append('crew', 'shift_ended', JSON.stringify(stats));
 
   return { stats, batchesAttempted };
+}
+
+/** Marks today (UTC, OpenRouter's quota day) as stopped, so later scheduled runs make no model calls until tomorrow. */
+export function writeQuotaStop(stateDir: string, at: Date = new Date()): string {
+  const file = path.join(stateDir, `quota-stop-${at.toISOString().slice(0, 10)}`);
+  fs.mkdirSync(stateDir, { recursive: true });
+  fs.writeFileSync(file, `${at.toISOString()}\n`);
+  return file;
+}
+
+export function quotaStoppedToday(stateDir: string, at: Date = new Date()): boolean {
+  return fs.existsSync(path.join(stateDir, `quota-stop-${at.toISOString().slice(0, 10)}`));
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }

@@ -3,6 +3,6 @@ schema_version = 1
 enabled = false
 [traces]
 uploads_enabled = false
-[provider_profiles.google.authentication.primary]
+[provider_profiles.openrouter.authentication.primary]
 source = "environment"
-name = "GOOGLE_API_KEY"
+name = "OPENROUTER_API_KEY"

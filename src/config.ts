@@ -5,11 +5,13 @@ export interface NightCrewConfig {
   TARGET_REPO: string;
   TARGET_DIR: string;
   GITHUB_TOKEN: string;
-  GEMINI_API_KEY: string;
+  OPENROUTER_API_KEY: string;
   SONAR_HOST: string;
   NIGHT_CREW_MODELS: string;
   TIRION_BIN: string;
   TIRION_TIMEOUT_S: number;
+  TIRION_MAX_MODEL_REQUESTS: number;
+  BATCH_GAP_S: number;
   TEST_COMMAND: string;
   STATE_DIR: string;
 }
@@ -35,17 +37,19 @@ export function loadConfig(env = process.env): NightCrewConfig {
   const GITHUB_TOKEN = env.GITHUB_TOKEN;
   if (!GITHUB_TOKEN) missing.push('GITHUB_TOKEN');
 
-  const GEMINI_API_KEY = env.GEMINI_API_KEY;
-  if (!GEMINI_API_KEY) missing.push('GEMINI_API_KEY');
+  const OPENROUTER_API_KEY = env.OPENROUTER_API_KEY;
+  if (!OPENROUTER_API_KEY) missing.push('OPENROUTER_API_KEY');
 
   if (missing.length > 0) {
     throw new Error(`Missing required environment variables: ${missing.join(', ')}`);
   }
 
   const SONAR_HOST = env.SONAR_HOST || 'https://sonarcloud.io';
-  const NIGHT_CREW_MODELS = env.NIGHT_CREW_MODELS || 'google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite,google:gemma-4-31b-it';
+  const NIGHT_CREW_MODELS = env.NIGHT_CREW_MODELS || 'openrouter:nvidia/nemotron-3-ultra-550b-a55b:free';
   const TIRION_BIN = env.TIRION_BIN || 'tirion';
   const TIRION_TIMEOUT_S = env.TIRION_TIMEOUT_S !== undefined ? Number(env.TIRION_TIMEOUT_S) : 900;
+  const TIRION_MAX_MODEL_REQUESTS = env.TIRION_MAX_MODEL_REQUESTS !== undefined ? Number(env.TIRION_MAX_MODEL_REQUESTS) : 20;
+  const BATCH_GAP_S = env.BATCH_GAP_S !== undefined ? Number(env.BATCH_GAP_S) : 420;
   const TEST_COMMAND = env.TEST_COMMAND || 'npm test';
   const STATE_DIR = env.STATE_DIR || 'state';
 
@@ -56,11 +60,13 @@ export function loadConfig(env = process.env): NightCrewConfig {
     TARGET_REPO: TARGET_REPO!,
     TARGET_DIR: TARGET_DIR!,
     GITHUB_TOKEN: GITHUB_TOKEN!,
-    GEMINI_API_KEY: GEMINI_API_KEY!,
+    OPENROUTER_API_KEY: OPENROUTER_API_KEY!,
     SONAR_HOST,
     NIGHT_CREW_MODELS,
     TIRION_BIN,
     TIRION_TIMEOUT_S,
+    TIRION_MAX_MODEL_REQUESTS,
+    BATCH_GAP_S,
     TEST_COMMAND,
     STATE_DIR,
   };
@@ -73,6 +79,6 @@ export function redactConfig(config: NightCrewConfig): Record<string, unknown> {
     ...config,
     SONAR_TOKEN: '***',
     GITHUB_TOKEN: '***',
-    GEMINI_API_KEY: '***',
+    OPENROUTER_API_KEY: '***',
   };
 }

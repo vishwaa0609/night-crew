@@ -55,6 +55,7 @@ export async function createContext(config: NightCrewConfig, now: () => Date = (
   const profile = tirionProfile({
     bin: config.TIRION_BIN,
     timeoutS: config.TIRION_TIMEOUT_S,
+    maxModelRequests: config.TIRION_MAX_MODEL_REQUESTS,
     model: tirionModelName(modelList[0]),
     env: tirionEnv(config),
   });
