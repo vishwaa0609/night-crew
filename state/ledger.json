@@ -6,10 +6,12 @@
     "issueKeys": [
       "AaKB5jR3OV2USCWVHLdb"
     ],
-    "status": "failed",
+    "status": "pr_opened",
+    "prNumber": 1,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/1",
     "reason": "app.AgentWorkflowRunner is not a constructor",
-    "attempts": 3,
-    "updatedAt": "2026-12-17T03:26:02.192Z"
+    "attempts": 4,
+    "updatedAt": "2026-12-18T14:39:59.566Z"
   },
   {
     "key": "typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8",
