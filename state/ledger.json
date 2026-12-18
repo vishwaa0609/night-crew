@@ -6,12 +6,12 @@
     "issueKeys": [
       "AaKB5jR3OV2USCWVHLdb"
     ],
-    "status": "failed",
-    "prNumber": 1,
-    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/1",
+    "status": "pr_opened",
+    "prNumber": 2,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/2",
     "reason": "Workflow execution failed",
-    "attempts": 5,
-    "updatedAt": "2026-12-18T14:42:51.124Z"
+    "attempts": 6,
+    "updatedAt": "2026-12-18T14:46:29.661Z"
   },
   {
     "key": "typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8",
