@@ -348,12 +348,22 @@ export async function runNightShift(
   stats.issuesFound = issues.length;
   runlog.append('scout', 'issues_listed', `Found ${issues.length} open issues`);
 
+  // Before the head filter fix, a batch could record another batch's open PR as its own. With retryAll,
+  // every later claimant of a PR number already claimed by an earlier batch is tried again.
+  const wronglyClaimedPr = new Set<string>();
+  const firstClaim = new Map<number, string>();
+  for (const e of [...ledger.list()].sort((a: any, b: any) => String(a.updatedAt).localeCompare(String(b.updatedAt)))) {
+    if (e.status !== 'pr_opened' || typeof e.prNumber !== 'number') continue;
+    if (firstClaim.has(e.prNumber)) wronglyClaimedPr.add(e.key);
+    else firstClaim.set(e.prNumber, e.key);
+  }
+
   const plannedBatches = planBatches(issues, {
     maxBatches,
     skip: (key: string) => {
       const entry = ledger.get(key);
       if (!entry) return false;
-      if (entry.status === 'pr_opened') return true;
+      if (entry.status === 'pr_opened') return !(retryAll && wronglyClaimedPr.has(key));
       if (retryAll) return false;
       if (entry.status === 'rejected') return true;
       if (entry.attempts >= 2) return true;

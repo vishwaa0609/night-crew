@@ -24,19 +24,14 @@ test('GitHubClient createPullRequest and findOpenPullRequestByHead', async () =>
       );
     }
     if (u.pathname.endsWith('/pulls') && init?.method === 'GET') {
-      const head = u.searchParams.get('head');
-      if (head === 'owner:feature-branch') {
-        return new Response(
-          JSON.stringify([
-            {
-              number: 42,
-              html_url: 'https://github.com/org/repo/pull/42',
-            },
-          ]),
-          { status: 200 }
-        );
-      }
-      return new Response(JSON.stringify([]), { status: 200 });
+      // Like GitHub: "owner:branch" filters; a bare branch name is ignored and all open PRs return.
+      const head = u.searchParams.get('head') || '';
+      const all = [
+        { number: 1, html_url: 'https://github.com/org/repo/pull/1', head: { ref: 'older-branch' } },
+        { number: 42, html_url: 'https://github.com/org/repo/pull/42', head: { ref: 'feature-branch' } },
+      ];
+      const list = head.includes(':') ? all.filter((p) => `org:${p.head.ref}` === head) : all;
+      return new Response(JSON.stringify(list), { status: 200 });
     }
     return new Response('Not Found', { status: 404 });
   };
@@ -59,11 +54,12 @@ test('GitHubClient createPullRequest and findOpenPullRequestByHead', async () =>
   assert.equal(pr.number, 42);
   assert.equal(pr.url, 'https://github.com/org/repo/pull/42');
 
-  const found = await client.findOpenPullRequestByHead('owner:feature-branch');
+  const found = await client.findOpenPullRequestByHead('feature-branch');
   assert.ok(found);
   assert.equal(found?.number, 42);
+  assert.ok(requests.some((r) => r.url.includes('head=org%3Afeature-branch')));
 
-  const notFound = await client.findOpenPullRequestByHead('owner:other-branch');
+  const notFound = await client.findOpenPullRequestByHead('other-branch');
   assert.equal(notFound, undefined);
 });
 
