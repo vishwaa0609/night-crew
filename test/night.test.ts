@@ -97,6 +97,26 @@ test("runNightShift covers batch getting PR, review reject, quota error stop, ou
   // Run shift with dryRun first
   const dryRes = await runNightShift(ctx, { dryRun: true });
   assert.strictEqual(dryRes.stats.issuesFound, 2);
+  // retryAll plans batches that were rejected before; without it they are skipped
+  const { planBatches } = await import("../src/crew/batches.js");
+  const allIssues: any[] = [
+    { key: "R-1", rule: "S200", severity: "MAJOR", type: "BUG", message: "retry me", file: "src/r.ts", line: 3 },
+  ];
+  const savedList = ctx.sonar.listOpenIssues;
+  ctx.sonar.listOpenIssues = async () => allIssues;
+  for (const b of planBatches(allIssues, { maxBatches: 20, skip: () => false })) {
+    ledger.upsert({ key: b.key, status: "rejected", reason: "Review rejected: x" } as any);
+  }
+  ledger.save();
+  const skippedRes = await runNightShift(ctx, { dryRun: true });
+  assert.strictEqual(skippedRes.stats.batchesPlanned, 0);
+  const retryRes = await runNightShift(ctx, { dryRun: true, retryAll: true });
+  assert.strictEqual(retryRes.stats.batchesPlanned, 1);
+  ctx.sonar.listOpenIssues = savedList;
+  for (const b of planBatches(allIssues, { maxBatches: 20, skip: () => false })) {
+    ledger.upsert({ key: b.key, status: "failed", reason: "reset for the rest of the test", attempts: 0 } as any);
+  }
+  ledger.save();
 
   // Test createBatchDeps quota error: no retry, no model switch, shift marked stopped
   let fixCount = 0;
@@ -131,6 +151,11 @@ test("runNightShift covers batch getting PR, review reject, quota error stop, ou
   const again = await replayDeps.fix({ key: "ISSUE-9", rule: "S1", file: "a.ts" } as any, "/tmp/wt");
   assert.strictEqual(tirionRuns, 1);
   assert.strictEqual(again.status, "succeeded");
+
+  // A busy provider fails the batch (to retry later) instead of handing it to the reviewer
+  const busyFixer = { fix: async () => ({ status: "failed", finalText: "This model is currently experiencing high demand" }) };
+  const busyDeps = createBatchDeps(ctx, "main", { model: "model-1" }, () => busyFixer as any);
+  await assert.rejects(() => busyDeps.fix({ key: "ISSUE-10", rule: "S1", file: "a.ts" } as any, "/tmp/wt"), /Provider busy/);
 
   // Workflow events: step events are logged, checkpoint noise is not
   const logged: string[] = [];

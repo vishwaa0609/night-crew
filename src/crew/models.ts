@@ -59,3 +59,15 @@ export function tirionProviderProfile(spec: string): string {
 export function quotaDayTimeZone(spec: string): string {
   return spec.startsWith("openrouter:") ? "UTC" : "America/Los_Angeles";
 }
+
+/** A provider that is busy right now (503 / overloaded), as opposed to a spent quota. */
+export function isProviderBusyError(text: string): boolean {
+  if (!text) return false;
+  const upper = text.toUpperCase();
+  return (
+    upper.includes("HIGH DEMAND") ||
+    upper.includes("OVERLOADED") ||
+    upper.includes("UNAVAILABLE") ||
+    upper.includes(" 503")
+  );
+}

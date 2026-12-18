@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { NightCrewContext } from '../context.js';
 import { Batch, planBatches, describeBatch } from './batches.js';
 import { verifyBatch } from './verifier.js';
-import { parseModelList, tirionModelName, tirionProviderProfile, quotaDayTimeZone, isQuotaError, createCrewRouter } from './models.js';
+import { parseModelList, tirionModelName, tirionProviderProfile, quotaDayTimeZone, isQuotaError, isProviderBusyError, createCrewRouter } from './models.js';
 import { createCrewAgents, runCrewAgent } from './agents.js';
 import { createBatchWorkflow, runBatch, BatchWorkflowDeps } from './batch-workflow.js';
 import { TirionFixer, tirionProfile, tirionEnv } from './tirion.js';
@@ -13,6 +13,8 @@ export interface RunNightShiftOptions {
   until?: Date;
   maxBatches?: number;
   dryRun?: boolean;
+  /** Try every batch without an open PR again, including ones that failed or were rejected before. */
+  retryAll?: boolean;
 }
 
 export interface NightShiftStats {
@@ -119,6 +121,12 @@ export function createBatchDeps(
         answer: (res.finalText ?? '').slice(0, 300),
       }));
       fixed.set(batch.key, res);
+      if (!currentModelRef.quotaStopped && res.status !== 'succeeded' && isProviderBusyError(res.finalText)) {
+        // Busy provider (not a spent quota): no retry now. Fail the batch so a later run tries it again,
+        // instead of letting the reviewer reject it for good.
+        runlog.append('fixer', 'provider_busy', JSON.stringify({ batchKey: batch.key }));
+        throw new Error('Provider busy (503/overloaded); batch left for a later run');
+      }
       return res;
     },
 
@@ -201,7 +209,7 @@ export function applyBatchOutcome(ledger: any, stats: NightShiftStats, key: stri
 
 export async function runNightShift(
   ctx: NightCrewContext,
-  { until, maxBatches = 20, dryRun = false }: RunNightShiftOptions = {}
+  { until, maxBatches = 20, dryRun = false, retryAll = false }: RunNightShiftOptions = {}
 ): Promise<{ stats: NightShiftStats; batchesAttempted: number }> {
   const { config, sonar, github, git, ledger, runlog, checkpoints, scoutAgent, now } = ctx;
   const defaultBranch = await git.defaultBranch();
@@ -345,7 +353,9 @@ export async function runNightShift(
     skip: (key: string) => {
       const entry = ledger.get(key);
       if (!entry) return false;
-      if (entry.status === 'pr_opened' || entry.status === 'rejected') return true;
+      if (entry.status === 'pr_opened') return true;
+      if (retryAll) return false;
+      if (entry.status === 'rejected') return true;
       if (entry.attempts >= 2) return true;
       return false;
     },

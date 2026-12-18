@@ -21,6 +21,11 @@ on:
         required: false
         type: boolean
         default: false
+      retry_all:
+        description: 'Retry batches that failed or were rejected before (not ones with a PR)'
+        required: false
+        type: boolean
+        default: false
       morning_report:
         description: 'Morning report'
         required: false
@@ -131,6 +136,9 @@ jobs:
           DRY_ARG=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             DRY_ARG="--dry-run"
+          fi
+          if [ "${{ inputs.retry_all }}" = "true" ]; then
+            DRY_ARG="$DRY_ARG --retry-all"
           fi
           node "$GITHUB_WORKSPACE/dist/cli.js" run --max-batches "${{ inputs.max_batches || '1' }}" $DRY_ARG
           node "$GITHUB_WORKSPACE/dist/cli.js" gates || true

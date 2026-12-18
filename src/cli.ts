@@ -37,6 +37,7 @@ export function parseCliArgs(args: string[]) {
     until: { type: 'string' as const },
     'max-batches': { type: 'string' as const },
     'dry-run': { type: 'boolean' as const },
+    'retry-all': { type: 'boolean' as const },
   };
   const { values, positionals } = parseArgs({ args, options, allowPositionals: true });
 
@@ -70,11 +71,13 @@ async function main() {
       }
       const maxBatches = parsed['max-batches'] ? Number.parseInt(parsed['max-batches'], 10) : undefined;
       const dryRun = parsed['dry-run'] || false;
+      const retryAll = parsed['retry-all'] || false;
 
       const stats = await runNightShift(ctx, {
         until: untilDate,
         maxBatches,
         dryRun,
+        retryAll,
       });
       console.log(JSON.stringify(stats, null, 2));
     } else if (parsed.command === 'gates') {
