@@ -9,7 +9,7 @@ import { RunLog } from './state/runlog.js';
 import { CheckpointStore } from './crew/checkpoints.js';
 import { TirionFixer, tirionProfile, tirionEnv } from './crew/tirion.js';
 import { createCrewAgents } from './crew/agents.js';
-import { createCrewRouter, parseModelList, tirionModelName } from './crew/models.js';
+import { createCrewRouter, parseModelList, tirionModelName, tirionProviderProfile } from './crew/models.js';
 import { createBatchWorkflow } from './crew/batch-workflow.js';
 import { createOmega } from '@future-agi/omega-core';
 
@@ -57,6 +57,7 @@ export async function createContext(config: NightCrewConfig, now: () => Date = (
     timeoutS: config.TIRION_TIMEOUT_S,
     maxModelRequests: config.TIRION_MAX_MODEL_REQUESTS,
     model: tirionModelName(modelList[0]),
+    providerProfile: tirionProviderProfile(modelList[0]),
     env: tirionEnv(config),
   });
 

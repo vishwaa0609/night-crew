@@ -51,6 +51,11 @@ export class Git {
     await this.run(['worktree', 'remove', '--force', dir]);
   }
 
+  /** Moves the branch back to `ref` and keeps every change staged (an agent's own commits become changes again). */
+  async resetSoft(dir: string, ref: string): Promise<void> {
+    await this.run(['reset', '--soft', ref], dir);
+  }
+
   async changedFiles(dir: string): Promise<string[]> {
     const diffRes = await this.exec('git', ['diff', '--name-only', 'HEAD'], { cwd: dir });
     if (diffRes.code !== 0) {

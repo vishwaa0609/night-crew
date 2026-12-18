@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { NightCrewContext } from '../context.js';
 import { Batch, planBatches, describeBatch } from './batches.js';
 import { verifyBatch } from './verifier.js';
-import { parseModelList, tirionModelName, isQuotaError, createCrewRouter } from './models.js';
+import { parseModelList, tirionModelName, tirionProviderProfile, quotaDayTimeZone, isQuotaError, isProviderBusyError, createCrewRouter } from './models.js';
 import { createCrewAgents, runCrewAgent } from './agents.js';
 import { createBatchWorkflow, runBatch, BatchWorkflowDeps } from './batch-workflow.js';
 import { TirionFixer, tirionProfile, tirionEnv } from './tirion.js';
@@ -13,6 +13,8 @@ export interface RunNightShiftOptions {
   until?: Date;
   maxBatches?: number;
   dryRun?: boolean;
+  /** Try every batch without an open PR again, including ones that failed or were rejected before. */
+  retryAll?: boolean;
 }
 
 export interface NightShiftStats {
@@ -119,10 +121,23 @@ export function createBatchDeps(
         answer: (res.finalText ?? '').slice(0, 300),
       }));
       fixed.set(batch.key, res);
+      if (!currentModelRef.quotaStopped && res.status !== 'succeeded' && isProviderBusyError(res.finalText)) {
+        // Busy provider (not a spent quota): no retry now. Fail the batch so a later run tries it again,
+        // instead of letting the reviewer reject it for good.
+        runlog.append('fixer', 'provider_busy', JSON.stringify({ batchKey: batch.key }));
+        throw new Error('Provider busy (503/overloaded); batch left for a later run');
+      }
       return res;
     },
 
     check: async (batch: Batch, worktreeDir: string) => {
+      // Tirion sometimes commits its fix; fold any such commits back into staged changes so the
+      // checks see the whole diff against the base branch.
+      try {
+        await git.resetSoft(worktreeDir, `origin/${defaultBranch}`);
+      } catch (err: any) {
+        runlog.append('verifier', 'reset_error', err.message);
+      }
       const verdict = await verifyBatch({
         batch,
         git,
@@ -194,15 +209,16 @@ export function applyBatchOutcome(ledger: any, stats: NightShiftStats, key: stri
 
 export async function runNightShift(
   ctx: NightCrewContext,
-  { until, maxBatches = 20, dryRun = false }: RunNightShiftOptions = {}
+  { until, maxBatches = 20, dryRun = false, retryAll = false }: RunNightShiftOptions = {}
 ): Promise<{ stats: NightShiftStats; batchesAttempted: number }> {
   const { config, sonar, github, git, ledger, runlog, checkpoints, scoutAgent, now } = ctx;
   const defaultBranch = await git.defaultBranch();
 
   runlog.append('crew', 'shift_started', 'Night shift started');
 
-  if (quotaStoppedToday(config.STATE_DIR, now())) {
-    runlog.append('crew', 'quota_stopped', 'A rate-limit/quota error already stopped today\'s shift; making no model calls until the next UTC day');
+  const quotaTz = quotaDayTimeZone(parseModelList(config.NIGHT_CREW_MODELS)[0]);
+  if (quotaStoppedToday(config.STATE_DIR, now(), quotaTz)) {
+    runlog.append('crew', 'quota_stopped', 'A rate-limit/quota error already stopped today\'s shift; making no model calls until the provider quota resets');
     const stopped: NightShiftStats = { issuesFound: 0, batchesPlanned: 0, batchesAttempted: 0, succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 };
     return { stats: stopped, batchesAttempted: 0 };
   }
@@ -234,6 +250,7 @@ export async function runNightShift(
         bin: config.TIRION_BIN,
         timeoutS: config.TIRION_TIMEOUT_S,
         model: tirionModelName(modelName),
+        providerProfile: tirionProviderProfile(modelName),
         env: tirionEnv(config),
       });
       const safeModelName = modelName.replace(/[^a-zA-Z0-9]/g, '-');
@@ -331,12 +348,24 @@ export async function runNightShift(
   stats.issuesFound = issues.length;
   runlog.append('scout', 'issues_listed', `Found ${issues.length} open issues`);
 
+  // Before the head filter fix, a batch could record another batch's open PR as its own. With retryAll,
+  // every later claimant of a PR number already claimed by an earlier batch is tried again.
+  const wronglyClaimedPr = new Set<string>();
+  const firstClaim = new Map<number, string>();
+  for (const e of [...ledger.list()].sort((a: any, b: any) => String(a.updatedAt).localeCompare(String(b.updatedAt)))) {
+    if (e.status !== 'pr_opened' || typeof e.prNumber !== 'number') continue;
+    if (firstClaim.has(e.prNumber)) wronglyClaimedPr.add(e.key);
+    else firstClaim.set(e.prNumber, e.key);
+  }
+
   const plannedBatches = planBatches(issues, {
     maxBatches,
     skip: (key: string) => {
       const entry = ledger.get(key);
       if (!entry) return false;
-      if (entry.status === 'pr_opened' || entry.status === 'rejected') return true;
+      if (entry.status === 'pr_opened') return !(retryAll && wronglyClaimedPr.has(key));
+      if (retryAll) return false;
+      if (entry.status === 'rejected') return true;
       if (entry.attempts >= 2) return true;
       return false;
     },
@@ -429,7 +458,7 @@ export async function runNightShift(
   }
 
   if (currentModelRef.quotaStopped) {
-    const file = writeQuotaStop(config.STATE_DIR, now());
+    const file = writeQuotaStop(config.STATE_DIR, now(), quotaTz);
     runlog.append('crew', 'quota_marker', `Wrote ${path.basename(file)}; later runs today make no model calls`);
   }
 
@@ -448,15 +477,20 @@ export async function runNightShift(
 }
 
 /** Marks today (UTC, OpenRouter's quota day) as stopped, so later scheduled runs make no model calls until tomorrow. */
-export function writeQuotaStop(stateDir: string, at: Date = new Date()): string {
-  const file = path.join(stateDir, `quota-stop-${at.toISOString().slice(0, 10)}`);
+/** The provider's quota day (YYYY-MM-DD) in its reset time zone. */
+export function quotaDay(at: Date, timeZone = 'UTC'): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(at);
+}
+
+export function writeQuotaStop(stateDir: string, at: Date = new Date(), timeZone = 'UTC'): string {
+  const file = path.join(stateDir, `quota-stop-${quotaDay(at, timeZone)}`);
   fs.mkdirSync(stateDir, { recursive: true });
   fs.writeFileSync(file, `${at.toISOString()}\n`);
   return file;
 }
 
-export function quotaStoppedToday(stateDir: string, at: Date = new Date()): boolean {
-  return fs.existsSync(path.join(stateDir, `quota-stop-${at.toISOString().slice(0, 10)}`));
+export function quotaStoppedToday(stateDir: string, at: Date = new Date(), timeZone = 'UTC'): boolean {
+  return fs.existsSync(path.join(stateDir, `quota-stop-${quotaDay(at, timeZone)}`));
 }
 
 /** Logs the workflow events that show its path: steps starting, finishing or failing, and the run's end. */

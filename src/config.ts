@@ -6,6 +6,7 @@ export interface NightCrewConfig {
   TARGET_DIR: string;
   GITHUB_TOKEN: string;
   OPENROUTER_API_KEY: string;
+  GEMINI_API_KEY: string;
   SONAR_HOST: string;
   NIGHT_CREW_MODELS: string;
   TIRION_BIN: string;
@@ -37,15 +38,21 @@ export function loadConfig(env = process.env): NightCrewConfig {
   const GITHUB_TOKEN = env.GITHUB_TOKEN;
   if (!GITHUB_TOKEN) missing.push('GITHUB_TOKEN');
 
-  const OPENROUTER_API_KEY = env.OPENROUTER_API_KEY;
-  if (!OPENROUTER_API_KEY) missing.push('OPENROUTER_API_KEY');
+  const NIGHT_CREW_MODELS = env.NIGHT_CREW_MODELS || 'google:gemini-3.5-flash-lite';
+  const OPENROUTER_API_KEY = env.OPENROUTER_API_KEY || '';
+  const GEMINI_API_KEY = env.GEMINI_API_KEY || env.GOOGLE_API_KEY || '';
+  // Only the key of the configured model's provider is required.
+  if (NIGHT_CREW_MODELS.trim().startsWith('openrouter:')) {
+    if (!OPENROUTER_API_KEY) missing.push('OPENROUTER_API_KEY');
+  } else if (!GEMINI_API_KEY) {
+    missing.push('GEMINI_API_KEY');
+  }
 
   if (missing.length > 0) {
     throw new Error(`Missing required environment variables: ${missing.join(', ')}`);
   }
 
   const SONAR_HOST = env.SONAR_HOST || 'https://sonarcloud.io';
-  const NIGHT_CREW_MODELS = env.NIGHT_CREW_MODELS || 'openrouter:nvidia/nemotron-3-ultra-550b-a55b:free';
   const TIRION_BIN = env.TIRION_BIN || 'tirion';
   const TIRION_TIMEOUT_S = env.TIRION_TIMEOUT_S !== undefined ? Number(env.TIRION_TIMEOUT_S) : 900;
   const TIRION_MAX_MODEL_REQUESTS = env.TIRION_MAX_MODEL_REQUESTS !== undefined ? Number(env.TIRION_MAX_MODEL_REQUESTS) : 20;
@@ -60,7 +67,8 @@ export function loadConfig(env = process.env): NightCrewConfig {
     TARGET_REPO: TARGET_REPO!,
     TARGET_DIR: TARGET_DIR!,
     GITHUB_TOKEN: GITHUB_TOKEN!,
-    OPENROUTER_API_KEY: OPENROUTER_API_KEY!,
+    OPENROUTER_API_KEY,
+    GEMINI_API_KEY,
     SONAR_HOST,
     NIGHT_CREW_MODELS,
     TIRION_BIN,
@@ -80,5 +88,6 @@ export function redactConfig(config: NightCrewConfig): Record<string, unknown> {
     SONAR_TOKEN: '***',
     GITHUB_TOKEN: '***',
     OPENROUTER_API_KEY: '***',
+    GEMINI_API_KEY: '***',
   };
 }

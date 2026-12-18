@@ -14,3 +14,14 @@ test("quota stop marker holds for the rest of the UTC day only", () => {
   assert.strictEqual(quotaStoppedToday(dir, new Date("2026-12-19T00:00:00Z")), false);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("quota day follows the provider's reset time zone", async () => {
+  const { quotaDay } = await import("../src/crew/night.js");
+  const { quotaDayTimeZone, tirionProviderProfile } = await import("../src/crew/models.js");
+  // 2026-12-19 07:00 UTC is still Dec 18 in Pacific time, when Gemini's quota day ends.
+  const at = new Date("2026-12-19T07:00:00Z");
+  assert.strictEqual(quotaDay(at, quotaDayTimeZone("google:gemini-3.5-flash-lite")), "2026-12-18");
+  assert.strictEqual(quotaDay(at, quotaDayTimeZone("openrouter:x/y:free")), "2026-12-19");
+  assert.strictEqual(tirionProviderProfile("openrouter:x/y:free"), "openrouter");
+  assert.strictEqual(tirionProviderProfile("google:gemini-3.5-flash-lite"), "google");
+});

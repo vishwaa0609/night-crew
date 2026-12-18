@@ -37,6 +37,7 @@ export function parseCliArgs(args: string[]) {
     until: { type: 'string' as const },
     'max-batches': { type: 'string' as const },
     'dry-run': { type: 'boolean' as const },
+    'retry-all': { type: 'boolean' as const },
   };
   const { values, positionals } = parseArgs({ args, options, allowPositionals: true });
 
@@ -70,11 +71,13 @@ async function main() {
       }
       const maxBatches = parsed['max-batches'] ? Number.parseInt(parsed['max-batches'], 10) : undefined;
       const dryRun = parsed['dry-run'] || false;
+      const retryAll = parsed['retry-all'] || false;
 
       const stats = await runNightShift(ctx, {
         until: untilDate,
         maxBatches,
         dryRun,
+        retryAll,
       });
       console.log(JSON.stringify(stats, null, 2));
     } else if (parsed.command === 'gates') {
@@ -100,7 +103,7 @@ async function main() {
         config = loadConfig();
       } catch (err: any) {
         // Report can work with state dir if config is missing or partial, but loadConfig requires vars. Let's try loadConfig or fallback state dir
-        config = { STATE_DIR: process.env.STATE_DIR || 'state', SONAR_PROJECT_KEY: '', SONAR_ORG: '', TARGET_REPO: '', TARGET_DIR: '', GITHUB_TOKEN: '', OPENROUTER_API_KEY: '', SONAR_TOKEN: '' } as any;
+        config = { STATE_DIR: process.env.STATE_DIR || 'state', SONAR_PROJECT_KEY: '', SONAR_ORG: '', TARGET_REPO: '', TARGET_DIR: '', GITHUB_TOKEN: '', OPENROUTER_API_KEY: '', GEMINI_API_KEY: '', SONAR_TOKEN: '' } as any;
       }
       const stateDir = config.STATE_DIR || 'state';
       const ledger = new Ledger(path.join(stateDir, 'ledger.json'));

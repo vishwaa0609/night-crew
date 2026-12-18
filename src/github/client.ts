@@ -124,16 +124,22 @@ export class GitHubClient {
   }
 
   async findOpenPullRequestByHead(head: string): Promise<PullRequestResult | undefined> {
+    // GitHub filters by head only in "owner:branch" form; a bare branch name is ignored and every
+    // open pull request comes back. Match the branch name as well, to be safe.
+    const owner = this.repo.split('/')[0];
     const data = (await this.request('GET', `/repos/${this.repo}/pulls`, undefined, {
       state: 'open',
-      head,
-    })) as Array<{ number: number; html_url?: string; url?: string }>;
+      head: head.includes(':') ? head : `${owner}:${head}`,
+    })) as Array<{ number: number; html_url?: string; url?: string; head?: { ref?: string } }>;
 
-    if (!Array.isArray(data) || data.length === 0) {
+    if (!Array.isArray(data)) {
       return undefined;
     }
-
-    const pr = data[0];
+    const branch = head.includes(':') ? head.split(':')[1] : head;
+    const pr = data.find((p) => p.head?.ref === branch);
+    if (!pr) {
+      return undefined;
+    }
     return {
       number: pr.number,
       url: pr.html_url || pr.url || '',

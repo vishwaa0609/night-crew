@@ -6,12 +6,13 @@ import {
 } from '@future-agi/omega-core';
 import { Batch, describeBatch } from './batches.js';
 
-export function tirionEnv(config: { OPENROUTER_API_KEY: string; SONAR_TOKEN?: string }, env = process.env): Record<string, string> {
+export function tirionEnv(config: { OPENROUTER_API_KEY?: string; GEMINI_API_KEY?: string; SONAR_TOKEN?: string }, env = process.env): Record<string, string> {
   const result: Record<string, string> = {};
   if (env.PATH) result.PATH = env.PATH;
   if (env.HOME) result.HOME = env.HOME;
   if (env.TIRION_HOME) result.TIRION_HOME = env.TIRION_HOME;
   if (config.OPENROUTER_API_KEY) result.OPENROUTER_API_KEY = config.OPENROUTER_API_KEY;
+  if (config.GEMINI_API_KEY) result.GOOGLE_API_KEY = config.GEMINI_API_KEY;
   if (config.SONAR_TOKEN) result.SONAR_TOKEN = config.SONAR_TOKEN;
   return result;
 }
@@ -19,6 +20,7 @@ export interface TirionProfileOptions {
   bin?: string;
   timeoutS?: number;
   model?: string;
+  providerProfile?: string;
   maxModelRequests?: number;
   env: Record<string, string>;
 }
@@ -26,7 +28,8 @@ export interface TirionProfileOptions {
 export function tirionProfile({
   bin = 'tirion',
   timeoutS = 900,
-  model = 'nvidia/nemotron-3-ultra-550b-a55b:free',
+  model = 'gemini-3.5-flash-lite',
+  providerProfile = 'google',
   maxModelRequests = 20,
   env,
 }: TirionProfileOptions) {
@@ -37,7 +40,7 @@ export function tirionProfile({
     command: bin,
     args: [
       '--prompt',
-      'Fix the SonarQube issues described in the task on standard input.',
+      'Fix the SonarQube issues described in the task on standard input. Leave your changes uncommitted: do not run git commit.',
       '--format',
       'result-json',
       '--mode',
@@ -49,7 +52,7 @@ export function tirionProfile({
       '--timeout',
       String(timeoutS),
       '--build-provider-profile',
-      'openrouter',
+      providerProfile,
       '--build-base-model',
       model,
       '--max-model-requests',
