@@ -254,3 +254,9 @@
 {"ts":"2026-12-18T14:46:29.657Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
 {"ts":"2026-12-18T14:46:29.660Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-18T14:46:29.662Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-18T15:08:09.279Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-18T15:08:09.288Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-18T15:08:09.838Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-18T15:08:17.651Z","agent":"scout","event":"night_plan","detail":"Here is the night plan based on the provided batch:\n\n* **Execute Immediately**: Process the single planned batch since the workload is minimal (only 2 issues).\n* **Target File**: Focus exclusively on `src/Elder.ts`.\n* **Address Severity**: Resolve the `MAJOR` severity issues associated with rule `typescript:S7727` to prevent technical debt accumulation.\n* **Risk Management**: With only one file and two issues, the risk of regression is very low, allowing for a straightforward, single-pass implementation.\n* **Verification**: Run the TypeScript compiler and relevant tests on `src/Elder.ts` immediately after the fix to ensure correctness.\n* **Completion**: Conclude the night plan once the file passes validation, requiring no further batch prioritization."}
+{"ts":"2026-12-18T15:08:17.651Z","agent":"crew","event":"shift_ended","detail":"Dry run ended after planning"}
+{"ts":"2026-12-18T15:08:21.594Z","agent":"reporter","event":"report_published","detail":"reports/morning-report-2026-12-18.md"}
