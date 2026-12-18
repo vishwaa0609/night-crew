@@ -52,12 +52,12 @@ jobs:
         run: |
           mkdir -p sonar-data
           if [ "${{ github.event_name }}" == "pull_request" ]; then
-            PR_ARG="&pullRequest=${{ github.event.pull_request.number }}"
+            SCOPE="pullRequest=${{ github.event.pull_request.number }}"
           else
-            PR_ARG=""
+            SCOPE="branch=main"
           fi
-          curl -s -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/qualitygates/project_status?projectKey=vishwaa0609_night-crew&branch=main$PR_ARG" > sonar-data/status.json
-          curl -s -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/issues/search?componentKeys=vishwaa0609_night-crew&resolved=false&ps=50&branch=main" > sonar-data/issues.json
-          curl -s -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/hotspots/search?projectKey=vishwaa0609_night-crew&branch=main&status=TO_REVIEW" > sonar-data/hotspots.json
-          curl -s -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/measures/component?component=vishwaa0609_night-crew&branch=main&metricKeys=new_coverage,new_duplicated_lines_density,new_violations,new_security_hotspots_reviewed,coverage,duplicated_lines_density" > sonar-data/measures.json
+          curl -s -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/qualitygates/project_status?projectKey=vishwaa0609_night-crew&$SCOPE" > sonar-data/status.json
+          curl -s -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/issues/search?componentKeys=vishwaa0609_night-crew&resolved=false&ps=50&$SCOPE" > sonar-data/issues.json
+          curl -s -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/hotspots/search?projectKey=vishwaa0609_night-crew&$SCOPE&status=TO_REVIEW" > sonar-data/hotspots.json
+          curl -s -u "$SONAR_TOKEN:" "https://sonarcloud.io/api/measures/component?component=vishwaa0609_night-crew&$SCOPE&metricKeys=new_coverage,new_duplicated_lines_density,new_violations,new_security_hotspots_reviewed,coverage,duplicated_lines_density" > sonar-data/measures.json
           node scripts/sonar-summary.mjs sonar-data/status.json sonar-data/issues.json sonar-data/hotspots.json sonar-data/measures.json
