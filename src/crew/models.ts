@@ -1,5 +1,5 @@
 // Free-tier OpenRouter only, one model. No rotation: the shift stops on the first rate-limit/quota error.
-export const DEFAULT_MODELS = ["openrouter:z-ai/glm-5.3:free"];
+export const DEFAULT_MODELS = ["openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"];
 
 export function parseModelList(value?: string): string[] {
   if (!value || !value.trim()) {

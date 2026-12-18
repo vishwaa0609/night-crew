@@ -3,7 +3,7 @@ import assert from "node:assert";
 import { DEFAULT_MODELS, parseModelList, createCrewRouter, tirionModelName, isQuotaError } from "../src/crew/models.js";
 
 test("DEFAULT_MODELS has expected models", () => {
-  assert.deepStrictEqual(DEFAULT_MODELS, ["openrouter:z-ai/glm-5.3:free"]);
+  assert.deepStrictEqual(DEFAULT_MODELS, ["openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"]);
 });
 
 test("parseModelList parses comma-separated values", () => {
@@ -13,7 +13,7 @@ test("parseModelList parses comma-separated values", () => {
 });
 
 test("tirionModelName strips provider prefixes", () => {
-  assert.strictEqual(tirionModelName("openrouter:z-ai/glm-5.3:free"), "z-ai/glm-5.3:free");
+  assert.strictEqual(tirionModelName("openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"), "nvidia/nemotron-3-ultra-550b-a55b:free");
   assert.strictEqual(tirionModelName("google:gemini-3.5-flash-lite"), "gemini-3.5-flash-lite");
   assert.strictEqual(tirionModelName("openai:gpt-4"), "openai:gpt-4");
 });

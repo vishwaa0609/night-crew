@@ -34,7 +34,7 @@ test('loadConfig defaults and missing variables', () => {
 
   const config = loadConfig();
   assert.equal(config.SONAR_HOST, 'https://sonarcloud.io');
-  assert.equal(config.NIGHT_CREW_MODELS, 'openrouter:z-ai/glm-5.3:free');
+  assert.equal(config.NIGHT_CREW_MODELS, 'openrouter:nvidia/nemotron-3-ultra-550b-a55b:free');
   assert.equal(config.TIRION_BIN, 'tirion');
   assert.equal(config.TIRION_TIMEOUT_S, 900);
   assert.equal(config.TEST_COMMAND, 'npm test');

@@ -41,7 +41,7 @@ env:
   TARGET_REPO: ${{ vars.TARGET_REPO }}
   TARGET_DIR: ${{ github.workspace }}/target
   STATE_DIR: ${{ github.workspace }}/state
-  NIGHT_CREW_MODELS: openrouter:z-ai/glm-5.3:free
+  NIGHT_CREW_MODELS: openrouter:nvidia/nemotron-3-ultra-550b-a55b:free
   TIRION_MAX_MODEL_REQUESTS: '20'
   BATCH_GAP_S: '420'
   TIRION_HOME: ${{ github.workspace }}/.tirion-home

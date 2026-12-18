@@ -45,7 +45,7 @@ export function loadConfig(env = process.env): NightCrewConfig {
   }
 
   const SONAR_HOST = env.SONAR_HOST || 'https://sonarcloud.io';
-  const NIGHT_CREW_MODELS = env.NIGHT_CREW_MODELS || 'openrouter:z-ai/glm-5.3:free';
+  const NIGHT_CREW_MODELS = env.NIGHT_CREW_MODELS || 'openrouter:nvidia/nemotron-3-ultra-550b-a55b:free';
   const TIRION_BIN = env.TIRION_BIN || 'tirion';
   const TIRION_TIMEOUT_S = env.TIRION_TIMEOUT_S !== undefined ? Number(env.TIRION_TIMEOUT_S) : 900;
   const TIRION_MAX_MODEL_REQUESTS = env.TIRION_MAX_MODEL_REQUESTS !== undefined ? Number(env.TIRION_MAX_MODEL_REQUESTS) : 20;

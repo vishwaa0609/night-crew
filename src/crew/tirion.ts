@@ -26,7 +26,7 @@ export interface TirionProfileOptions {
 export function tirionProfile({
   bin = 'tirion',
   timeoutS = 900,
-  model = 'z-ai/glm-5.3:free',
+  model = 'nvidia/nemotron-3-ultra-550b-a55b:free',
   maxModelRequests = 20,
   env,
 }: TirionProfileOptions) {
