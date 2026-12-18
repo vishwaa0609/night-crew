@@ -84,5 +84,17 @@
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/1",
     "attempts": 1,
     "updatedAt": "2026-12-18T03:32:11.580Z"
+  },
+  {
+    "key": "typescript:S8786:src/utils/normalizePrefix.ts:a81a472d8a42",
+    "rule": "typescript:S8786",
+    "file": "src/utils/normalizePrefix.ts",
+    "issueKeys": [
+      "AaKB5jQAOV2USCWVHLdV"
+    ],
+    "status": "failed",
+    "reason": "Checks failed: [\"No files changed\"]",
+    "attempts": 1,
+    "updatedAt": "2026-12-18T04:30:12.304Z"
   }
 ]
