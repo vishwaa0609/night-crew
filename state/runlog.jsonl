@@ -260,3 +260,45 @@
 {"ts":"2026-12-18T15:08:17.651Z","agent":"scout","event":"night_plan","detail":"Here is the night plan based on the provided batch:\n\n* **Execute Immediately**: Process the single planned batch since the workload is minimal (only 2 issues).\n* **Target File**: Focus exclusively on `src/Elder.ts`.\n* **Address Severity**: Resolve the `MAJOR` severity issues associated with rule `typescript:S7727` to prevent technical debt accumulation.\n* **Risk Management**: With only one file and two issues, the risk of regression is very low, allowing for a straightforward, single-pass implementation.\n* **Verification**: Run the TypeScript compiler and relevant tests on `src/Elder.ts` immediately after the fix to ensure correctness.\n* **Completion**: Conclude the night plan once the file passes validation, requiring no further batch prioritization."}
 {"ts":"2026-12-18T15:08:17.651Z","agent":"crew","event":"shift_ended","detail":"Dry run ended after planning"}
 {"ts":"2026-12-18T15:08:21.594Z","agent":"reporter","event":"report_published","detail":"reports/morning-report-2026-12-18.md"}
+{"ts":"2026-12-18T19:40:25.257Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-18T19:40:25.263Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-18T19:40:25.747Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-18T19:40:27.547Z","agent":"scout","event":"night_plan_error","detail":"Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.."}
+{"ts":"2026-12-18T19:40:27.594Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-18T19:40:27.595Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-18T19:40:27.597Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-18T19:40:27.708Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-18T19:40:27.711Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\"}"}
+{"ts":"2026-12-18T19:40:27.737Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-18T19:40:27.741Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-18T19:40:27.742Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\"}"}
+{"ts":"2026-12-18T19:41:29.755Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":6,\"costUsd\":0.019327,\"answer\":\"I have successfully resolved the two SonarQube `[typescript:S7727]` issues in `src/Elder.ts` by replacing direct `Boolean` function passes in `.filter(...)` with proper type guard arrow functions (`.filter((hook): hook is NonNullable<typeof hook> => Boolean(hook))` and `.filter((shortcode): shortcod\"}"}
+{"ts":"2026-12-18T19:41:29.756Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-18T19:41:29.757Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-18T19:41:29.758Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\"}"}
+{"ts":"2026-12-18T19:41:36.435Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-18T19:41:36.444Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-18T19:41:36.452Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.741Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.741Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.741Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.741Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.741Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.741Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.741Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.742Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.742Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.742Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.742Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.742Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.742Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.742Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.743Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-18T19:41:37.747Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-18T19:41:37.751Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-18T19:41:37.756Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\",\"reason\":\"Review rejected: <reason>\"}"}
+{"ts":"2026-12-18T19:41:37.756Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-18T19:41:37.783Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-18T19:41:37.785Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-18T19:41:37.802Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-18T19:41:37.804Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
