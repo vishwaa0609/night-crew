@@ -45,3 +45,13 @@
 {"ts":"2026-12-18T03:14:05.085Z","agent":"crew","event":"quota_stop","detail":"Rate-limit/quota error from the scout; stopping the shift with no retry"}
 {"ts":"2026-12-18T03:14:05.085Z","agent":"crew","event":"quota_stopped","detail":"Shift stopped after a rate-limit/quota error"}
 {"ts":"2026-12-18T03:14:05.086Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-18T03:31:24.268Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-18T03:31:24.271Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-18T03:31:24.723Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-18T03:31:31.223Z","agent":"scout","event":"night_plan","detail":"- Process the batch for rule `typescript:S7767` in `src/partialHydration/propCompression.ts` first (and only) because it has a MAJOR severity issue (count: 1), indicating a significant code quality concern that should be addressed promptly."}
+{"ts":"2026-12-18T03:31:31.238Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S7767:src/partialHydration/propCompression.ts:922b1122b6ad\"}"}
+{"ts":"2026-12-18T03:31:31.265Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S7767:src/partialHydration/propCompression.ts:922b1122b6ad\"}"}
+{"ts":"2026-12-18T03:31:53.997Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S7767:src/partialHydration/propCompression.ts:922b1122b6ad\",\"status\":\"succeeded\",\"model\":\"openrouter:nvidia/nemotron-3-ultra-550b-a55b:free\",\"toolCalls\":5,\"costUsd\":0,\"answer\":\"Fixed. Changed line 59 in `src/partialHydration/propCompression.ts` from:\\n```typescript\\nnum = ~~(num / length) - 1;\\n```\\nto:\\n```typescript\\nnum = Math.trunc(num / length) - 1;\\n```\\n\\nAlso removed the now-unnecessary `// eslint-disable-next-line no-bitwise` comment. All 237 tests pass.\"}"}
+{"ts":"2026-12-18T03:31:54.011Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S7767:src/partialHydration/propCompression.ts:922b1122b6ad\"}"}
+{"ts":"2026-12-18T03:32:06.946Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"typescript:S7767:src/partialHydration/propCompression.ts:922b1122b6ad\"}"}
+{"ts":"2026-12-18T03:32:11.581Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
