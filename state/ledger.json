@@ -96,5 +96,18 @@
     "reason": "Review rejected: No files changed",
     "attempts": 2,
     "updatedAt": "2026-12-18T14:32:43.229Z"
+  },
+  {
+    "key": "githubactions:S7637:.github/workflows/node.js.yml:77d8ba645be8",
+    "rule": "githubactions:S7637",
+    "file": ".github/workflows/node.js.yml",
+    "issueKeys": [
+      "AaKB5jS4OV2USCWVHLdk",
+      "AaKB5jS4OV2USCWVHLdl"
+    ],
+    "status": "rejected",
+    "reason": "Review rejected: The automatic fix failed because the Tirion session encountered a provider error (\"This model is currently experiencing high demand\"), resulting in no files being changed.",
+    "attempts": 1,
+    "updatedAt": "2026-12-18T14:35:25.304Z"
   }
 ]
