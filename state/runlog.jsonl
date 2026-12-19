@@ -427,3 +427,6 @@
 {"ts":"2026-12-19T02:47:47.348Z","agent":"verifier","event":"gate_passed","detail":"PR 2"}
 {"ts":"2026-12-19T02:47:47.932Z","agent":"verifier","event":"gate_passed","detail":"PR 1"}
 {"ts":"2026-12-19T02:47:49.356Z","agent":"verifier","event":"gate_failed","detail":"PR 3: new_reliability_rating = 3 (needs <= 1); PR closed, batch requeued"}
+{"ts":"2026-12-19T03:30:53.236Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-19T03:30:53.242Z","agent":"crew","event":"quota_stopped","detail":"A rate-limit/quota error already stopped today's shift; making no model calls until the provider quota resets"}
+{"ts":"2026-12-19T03:30:56.544Z","agent":"reporter","event":"report_published","detail":"reports/morning-report-2026-12-19.md"}
