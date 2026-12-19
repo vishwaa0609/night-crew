@@ -10,8 +10,9 @@
     "prNumber": 2,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/2",
     "reason": "Workflow execution failed",
+    "gate": "OK",
     "attempts": 6,
-    "updatedAt": "2026-12-18T14:46:29.661Z"
+    "updatedAt": "2026-12-19T02:47:47.348Z"
   },
   {
     "key": "typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8",
@@ -32,10 +33,10 @@
     "issueKeys": [
       "AaKB5jRfOV2USCWVHLdX"
     ],
-    "status": "failed",
-    "reason": "app.AgentWorkflowRunner is not a constructor",
-    "attempts": 2,
-    "updatedAt": "2026-12-17T03:26:02.195Z"
+    "status": "rejected",
+    "reason": "Review rejected: Tirion failed to fix the issue due to a provider quota error (RESOURCE_EXHAUSTED).",
+    "attempts": 3,
+    "updatedAt": "2026-12-19T02:47:45.533Z"
   },
   {
     "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",
@@ -84,8 +85,9 @@
     "status": "pr_opened",
     "prNumber": 1,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/1",
+    "gate": "OK",
     "attempts": 1,
-    "updatedAt": "2026-12-18T03:32:11.580Z"
+    "updatedAt": "2026-12-19T02:47:47.932Z"
   },
   {
     "key": "typescript:S8786:src/utils/normalizePrefix.ts:a81a472d8a42",
@@ -146,10 +148,12 @@
       "AaKB5jRfOV2USCWVHLda",
       "AaKB5jRfOV2USCWVHLdW"
     ],
-    "status": "pr_opened",
+    "status": "failed",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
+    "reason": "Quality gate failed on PR 3: new_reliability_rating = 3 (needs <= 1)",
+    "gate": "ERROR",
     "attempts": 1,
-    "updatedAt": "2026-12-18T22:31:28.397Z"
+    "updatedAt": "2026-12-19T02:47:49.356Z"
   }
 ]
