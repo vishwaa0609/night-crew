@@ -132,10 +132,9 @@ test("runNightShift covers batch getting PR, review reject, quota error stop, ou
   };
   const getFixerForModel = () => fixer as any;
   const deps = createBatchDeps(ctx, "main", currentModelRef, getFixerForModel);
-  const fixRes = await deps.fix({ key: "ISSUE-1", rule: "S101", file: "src/bar.ts" }, "/tmp/wt");
+  await assert.rejects(() => deps.fix({ key: "ISSUE-1", rule: "S101", file: "src/bar.ts" }, "/tmp/wt"), /quota/);
   assert.strictEqual(currentModelRef.model, "model-1");
   assert.strictEqual(currentModelRef.quotaStopped, true);
-  assert.strictEqual(fixRes.status, "failed");
   assert.strictEqual(fixCount, 1);
 
   // Test out of time condition
