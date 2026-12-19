@@ -625,3 +625,49 @@
 {"ts":"2026-12-19T14:30:25.236Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
 {"ts":"2026-12-19T14:30:25.239Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-19T14:30:25.240Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-19T15:55:31.745Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-19T15:55:31.753Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-19T15:55:32.257Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-19T15:55:33.756Z","agent":"scout","event":"night_plan","detail":"* **Priority Order:** Process the single planned batch immediately since there is only one item in the queue.\n* **Batch Details:** Tackle `src/Elder.ts` addressing rule `typescript:S7727`.\n* **Severity & Impact:** The issue is classified as `MAJOR` severity, making it a high-value fix for code quality and maintainability.\n* **Scope:** Low complexity workload consisting of just 2 issues in a single file, ensuring a fast and safe execution.\n* **Execution:** Run the automated fix or manual remediation for `typescript:S7727` on `src/Elder.ts`.\n* **Verification:** Run TypeScript compilation and relevant tests on `src/Elder.ts` to confirm no regressions are introduced before closing the night plan."}
+{"ts":"2026-12-19T15:55:33.763Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-19T15:55:33.763Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-19T15:55:33.766Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T15:55:33.770Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-19T15:55:33.773Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\"}"}
+{"ts":"2026-12-19T15:55:33.839Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T15:55:33.842Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-19T15:55:33.843Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\"}"}
+{"ts":"2026-12-19T15:56:00.629Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":9,\"costUsd\":0.013912,\"answer\":\"I have successfully resolved the two SonarQube [typescript:S7727] issues in `src/Elder.ts` at lines 177 and 215 by replacing direct function passing to `.filter(...)` with explicit predicate callbacks `filter(Boolean)`. All tests passed successfully, and the change has been committed.\"}"}
+{"ts":"2026-12-19T15:56:00.629Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T15:56:00.632Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-19T15:56:00.633Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\"}"}
+{"ts":"2026-12-19T15:56:08.012Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T15:56:08.016Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-19T15:56:08.021Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.123Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.123Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.123Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.123Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.123Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.123Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.123Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.123Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.123Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.124Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T15:56:09.125Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T15:56:09.128Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-19T15:56:09.129Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"typescript:S7727:src/Elder.ts:b1e270a141ff\",\"reason\":\"Review rejected: The fix replaces direct function passing with `filter(Boolean)`, which does not correctly resolve rule `typescript:S7727` for arbitrary functions (or might change behavior/type checking if the original functions were not simple truthy checks). Specifically, rule `typescript:S7727` requires wrapping functions passed to `.filter(...)` in an arrow function (e.g. `x => fn(x)`) rather than passing built-ins like `Boolean` incorrectly or changing the predicate semantics.\"}"}
+{"ts":"2026-12-19T15:56:09.130Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T15:56:09.132Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-19T15:56:09.132Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T15:56:09.137Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-19T15:56:09.140Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
