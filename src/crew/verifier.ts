@@ -59,6 +59,17 @@ export async function verifyBatch({
     reasons.push(`Failed to get diff stats: ${err.message}`);
   }
 
+  // 3b. A change that only moves whitespace or line breaks fixes nothing (Sonar then counts the
+  // untouched issue as new code). Reject it before the tests and the reviewer.
+  try {
+    if (await git.onlyWhitespaceChanged(worktreeDir)) {
+      reasons.push('Only whitespace or line breaks changed; the flagged code is unchanged');
+      return { ok: false, reasons };
+    }
+  } catch (err: any) {
+    reasons.push(`Failed to check for a whitespace-only diff: ${err.message}`);
+  }
+
   // 4. Run test command if specified
   if (testCommand && testCommand.trim().length > 0) {
     const parts = testCommand.trim().split(/\s+/);

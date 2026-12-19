@@ -35,6 +35,7 @@ test('Git module with fake exec', async () => {
   const stats = await git.diffStats('/work');
   assert.deepStrictEqual(stats, { files: 1, added: 10, removed: 5 });
 
+  assert.strictEqual(await git.onlyWhitespaceChanged('/work'), false);
   await git.resetSoft('/work', 'origin/main');
   assert.ok(calls.some((c) => c.args.join(' ') === 'reset --soft origin/main' && c.cwd === '/work'));
 

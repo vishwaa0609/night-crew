@@ -97,7 +97,7 @@ test("runNightShift covers batch getting PR, review reject, quota error stop, ou
   // Run shift with dryRun first
   const dryRes = await runNightShift(ctx, { dryRun: true });
   assert.strictEqual(dryRes.stats.issuesFound, 2);
-  // retryAll plans batches that were rejected before; without it they are skipped
+  // A batch out of attempts is skipped; retryAll plans it again
   const { planBatches } = await import("../src/crew/batches.js");
   const allIssues: any[] = [
     { key: "R-1", rule: "S200", severity: "MAJOR", type: "BUG", message: "retry me", file: "src/r.ts", line: 3 },
@@ -105,7 +105,7 @@ test("runNightShift covers batch getting PR, review reject, quota error stop, ou
   const savedList = ctx.sonar.listOpenIssues;
   ctx.sonar.listOpenIssues = async () => allIssues;
   for (const b of planBatches(allIssues, { maxBatches: 20, skip: () => false })) {
-    ledger.upsert({ key: b.key, status: "rejected", reason: "Review rejected: x" } as any);
+    ledger.upsert({ key: b.key, status: "rejected", reason: "Review rejected: x", attempts: 3 } as any);
   }
   ledger.save();
   const skippedRes = await runNightShift(ctx, { dryRun: true });

@@ -9,6 +9,9 @@ import { createBatchWorkflow, runBatch, BatchWorkflowDeps } from './batch-workfl
 import { TirionFixer, tirionProfile, tirionEnv } from './tirion.js';
 import { createOmega } from '@future-agi/omega-core';
 
+/** Attempts per batch across shifts before the crew leaves it alone. */
+export const MAX_BATCH_ATTEMPTS = 3;
+
 export interface RunNightShiftOptions {
   until?: Date;
   maxBatches?: number;
@@ -334,7 +337,7 @@ export async function runNightShift(
     }
   }
 
-  // c. Scout: sonar.listOpenIssues, planBatches skipping ledger keys that are pr_opened or rejected or have attempts >= 2
+  // c. Scout: sonar.listOpenIssues, planBatches skipping ledger keys that have a PR or MAX_BATCH_ATTEMPTS attempts
   let issues: any[] = [];
   try {
     issues = await sonar.listOpenIssues({
@@ -365,8 +368,9 @@ export async function runNightShift(
       if (!entry) return false;
       if (entry.status === 'pr_opened') return !(retryAll && wronglyClaimedPr.has(key));
       if (retryAll) return false;
-      if (entry.status === 'rejected') return true;
-      if (entry.attempts >= 2) return true;
+      // Failed and rejected batches get another try (Tirion's next attempt often differs), up to
+      // MAX_BATCH_ATTEMPTS in total, so the crew doesn't run out of work after a few bad tries.
+      if (entry.attempts >= MAX_BATCH_ATTEMPTS) return true;
       return false;
     },
   });

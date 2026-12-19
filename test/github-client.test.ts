@@ -145,3 +145,16 @@ test('GitHubClient addLabels, commentOnIssue, createIssue and error without toke
     return true;
   });
 });
+
+test('GitHubClient closePullRequest sends state closed', async () => {
+  const seen: any[] = [];
+  const fakeFetch: typeof fetch = async (url: any, init: any) => {
+    seen.push({ method: init?.method, url: String(url), body: init?.body ? JSON.parse(init.body) : undefined });
+    return new Response(JSON.stringify({ number: 7, state: 'closed' }), { status: 200 });
+  };
+  const client = new GitHubClient({ token: 't', repo: 'org/repo', fetchImpl: fakeFetch, retryDelayMs: 0 });
+  await client.closePullRequest(7);
+  assert.equal(seen[0].method, 'PATCH');
+  assert.ok(seen[0].url.endsWith('/repos/org/repo/pulls/7'));
+  assert.deepEqual(seen[0].body, { state: 'closed' });
+});
