@@ -51,7 +51,7 @@ export function linkDependencies(targetDir: string, worktreeDir: string): void {
 export function createBatchDeps(
   ctx: NightCrewContext,
   defaultBranch: string,
-  currentModelRef: { model: string; quotaStopped?: boolean },
+  currentModelRef: { model: string; quotaStopped?: boolean; perMinuteOnly?: boolean },
   getFixerForModel: (modelName: string) => TirionFixer
 ): BatchWorkflowDeps {
   const { config, git, github, runlog, fixer } = ctx;
@@ -112,6 +112,7 @@ export function createBatchDeps(
 
       if (isQuotaError(res.finalText)) {
         currentModelRef.quotaStopped = true;
+        if (isPerMinuteLimit(res.finalText)) currentModelRef.perMinuteOnly = true;
         runlog.append('tirion', 'quota_stop', `Rate-limit/quota error on batch ${batch.key}; stopping the shift with no retry`);
       }
 
@@ -122,8 +123,13 @@ export function createBatchDeps(
         toolCalls: res.toolCalls,
         costUsd: res.costUsd,
         answer: (res.finalText ?? '').slice(0, 300),
+        error: tirionError(res.finalText),
       }));
       fixed.set(batch.key, res);
+      if (currentModelRef.quotaStopped) {
+        // Spent quota: the reviewer must not spend another request, and the batch is not the fixer's fault.
+        throw new Error('Rate-limit/quota error; shift stopped, batch left for a later run');
+      }
       if (!currentModelRef.quotaStopped && res.status !== 'succeeded' && isProviderBusyError(res.finalText)) {
         // Busy provider (not a spent quota): no retry now. Fail the batch so a later run tries it again,
         // instead of letting the reviewer reject it for good.
@@ -239,7 +245,7 @@ export async function runNightShift(
   // Model reference for rotation and fixer map
   const modelList = parseModelList(config.NIGHT_CREW_MODELS);
   const router = createCrewRouter(modelList);
-  const currentModelRef: { model: string; quotaStopped?: boolean } = { model: modelList[0] };
+  const currentModelRef: { model: string; quotaStopped?: boolean; perMinuteOnly?: boolean } = { model: modelList[0] };
   const fixerMap = new Map<string, TirionFixer>();
   const createdFixers = new Set<TirionFixer>();
 
@@ -461,7 +467,11 @@ export async function runNightShift(
     }
   }
 
-  if (currentModelRef.quotaStopped) {
+  if (currentModelRef.quotaStopped && currentModelRef.perMinuteOnly) {
+    // A per-minute limit: this shift stopped with no retry, but the daily quota is not spent, so the
+    // next scheduled run (over an hour later) may try again.
+    runlog.append('crew', 'quota_per_minute', 'Per-minute rate limit hit; shift stopped, no daily stop marker');
+  } else if (currentModelRef.quotaStopped) {
     const file = writeQuotaStop(config.STATE_DIR, now(), quotaTz);
     runlog.append('crew', 'quota_marker', `Wrote ${path.basename(file)}; later runs today make no model calls`);
   }
@@ -504,6 +514,26 @@ export function logWorkflowEvent(runlog: { append(agent: string, event: string, 
   const step = ev.stepId ?? ev.nodeId ?? ev.step?.id ?? ev.node?.id;
   const error = ev.error?.message ?? (typeof ev.error === 'string' ? ev.error : undefined);
   runlog.append('crew', 'workflow_event', JSON.stringify({ kind, step, superstep: ev.superstep, attempt: ev.attempt, status: ev.step?.status ?? ev.status, error }));
+}
+
+/** The provider error Tirion reported in its result JSON, if any (full text, for the runlog). */
+export function tirionError(finalText: string | undefined): string | undefined {
+  if (!finalText) return undefined;
+  const start = finalText.indexOf('{');
+  if (start < 0) return undefined;
+  try {
+    const parsed = JSON.parse(finalText.slice(start));
+    return typeof parsed?.error === 'string' ? parsed.error.slice(0, 1500) : undefined;
+  } catch {
+    const m = /"error"\s*:\s*"([^"]{0,1500})/.exec(finalText);
+    return m ? m[1] : undefined;
+  }
+}
+
+/** True when a quota error names only a per-minute limit (Gemini quota ids say PerMinute). */
+export function isPerMinuteLimit(text: string | undefined): boolean {
+  if (!text) return false;
+  return /PerMinute/i.test(text) && !/PerDay/i.test(text);
 }
 
 function sleep(ms: number): Promise<void> {

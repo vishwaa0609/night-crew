@@ -25,3 +25,20 @@ test("quota day follows the provider's reset time zone", async () => {
   assert.strictEqual(tirionProviderProfile("openrouter:x/y:free"), "openrouter");
   assert.strictEqual(tirionProviderProfile("google:gemini-3.5-flash-lite"), "google");
 });
+
+test("tirionError pulls the provider error out of Tirion's result JSON", async () => {
+  const { tirionError } = await import("../src/crew/night.js");
+  const json = JSON.stringify({ outcome: { status: "failed" }, error: "Google rejected request (RESOURCE_EXHAUSTED): quotaId GenerateRequestsPerDay" });
+  assert.ok(tirionError(json)?.includes("GenerateRequestsPerDay"));
+  assert.strictEqual(tirionError("plain text"), undefined);
+  assert.strictEqual(tirionError(undefined), undefined);
+  assert.ok(tirionError('{"error":"cut off here')?.includes("cut off"));
+});
+
+test("isPerMinuteLimit tells a per-minute limit from a daily one", async () => {
+  const { isPerMinuteLimit } = await import("../src/crew/night.js");
+  assert.strictEqual(isPerMinuteLimit("RESOURCE_EXHAUSTED quotaId: GenerateContentInputTokensPerModelPerMinute-FreeTier"), true);
+  assert.strictEqual(isPerMinuteLimit("RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier"), false);
+  assert.strictEqual(isPerMinuteLimit("RESOURCE_EXHAUSTED"), false);
+  assert.strictEqual(isPerMinuteLimit(undefined), false);
+});
