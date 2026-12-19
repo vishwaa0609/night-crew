@@ -46,10 +46,12 @@
       "AaKB5jSrOV2USCWVHLde",
       "AaKB5jSrOV2USCWVHLdf"
     ],
-    "status": "failed",
+    "status": "pr_opened",
+    "prNumber": 4,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/4",
     "reason": "app.AgentWorkflowRunner is not a constructor",
-    "attempts": 2,
-    "updatedAt": "2026-12-17T03:26:02.255Z"
+    "attempts": 3,
+    "updatedAt": "2026-12-19T08:33:15.601Z"
   },
   {
     "key": "githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735",

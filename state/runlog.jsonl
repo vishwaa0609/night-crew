@@ -430,3 +430,42 @@
 {"ts":"2026-12-19T03:30:53.236Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
 {"ts":"2026-12-19T03:30:53.242Z","agent":"crew","event":"quota_stopped","detail":"A rate-limit/quota error already stopped today's shift; making no model calls until the provider quota resets"}
 {"ts":"2026-12-19T03:30:56.544Z","agent":"reporter","event":"report_published","detail":"reports/morning-report-2026-12-19.md"}
+{"ts":"2026-12-19T08:32:51.245Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-19T08:32:51.251Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-19T08:32:51.932Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-19T08:32:52.689Z","agent":"scout","event":"night_plan","detail":"* **Batch 1:** `typescript:S2871` in `src/partialHydration/propCompression.ts` (2 issues, CRITICAL severity).\n* **Execution Priority:** Scheduled first as the sole and highest-priority batch of the night.\n* **Risk Mitigation:** Immediate addressing of the CRITICAL severity prevents potential security vulnerabilities or critical runtime failures in the hydration logic.\n* **Scope Control:** The small issue count (2) ensures a quick, low-risk deployment that can be easily verified and tested before the morning shift."}
+{"ts":"2026-12-19T08:32:52.694Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-19T08:32:52.695Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-19T08:32:52.696Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T08:32:52.699Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-19T08:32:52.701Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440\"}"}
+{"ts":"2026-12-19T08:32:52.721Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T08:32:52.722Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-19T08:32:52.722Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440\"}"}
+{"ts":"2026-12-19T08:33:05.884Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":5,\"costUsd\":0.010497,\"answer\":\"I have successfully resolved the two SonarQube issues in `src/partialHydration/propCompression.ts` (lines 8 and 36) by providing explicit compare functions using `String.localeCompare` for alphabetical sorting. All tests passed successfully.\"}"}
+{"ts":"2026-12-19T08:33:05.884Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T08:33:05.885Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-19T08:33:05.886Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440\"}"}
+{"ts":"2026-12-19T08:33:11.342Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T08:33:11.344Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-19T08:33:11.348Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.998Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:11.999Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-19T08:33:12.000Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T08:33:12.001Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-19T08:33:12.002Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440\"}"}
+{"ts":"2026-12-19T08:33:15.596Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T08:33:15.598Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-19T08:33:15.598Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-19T08:33:15.600Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-19T08:33:15.601Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-19T08:33:17.072Z","agent":"verifier","event":"gate_error","detail":"PR 4: Sonar API error: status 404 at /api/qualitygates/project_status"}
