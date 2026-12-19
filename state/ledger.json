@@ -129,9 +129,9 @@
       "AaKB5jRfOV2USCWVHLdZ"
     ],
     "status": "rejected",
-    "reason": "Review rejected: <reason>",
-    "attempts": 1,
-    "updatedAt": "2026-12-18T19:41:37.803Z"
+    "reason": "Review rejected: No files changed",
+    "attempts": 2,
+    "updatedAt": "2026-12-19T14:30:25.240Z"
   },
   {
     "key": "typescript:S8786:src/partialHydration/partialHydration.ts:724a6a4c41aa",
