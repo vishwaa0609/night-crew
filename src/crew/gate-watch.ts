@@ -47,7 +47,10 @@ export async function watchQualityGates(ctx: {
         ctx.runlog.append('verifier', 'gate_pending', `PR ${prNumber}: ${gate.status}`);
       }
     } catch (err: any) {
-      ctx.runlog.append('verifier', 'gate_error', `PR ${prNumber}: ${err?.message ?? err}`);
+      const message = String(err?.message ?? err);
+      // Sonar answers 404 until it has analysed a new PR; that is "not yet", not a failure.
+      const event = /\b404\b/.test(message) ? 'gate_pending' : 'gate_error';
+      ctx.runlog.append('verifier', event, `PR ${prNumber}: ${message}`);
     }
   }
 }
