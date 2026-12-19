@@ -73,10 +73,12 @@
     "issueKeys": [
       "AaKB5jSuOV2USCWVHLdi"
     ],
-    "status": "rejected",
+    "status": "pr_opened",
+    "prNumber": 5,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/5",
     "reason": "Review rejected: No files changed",
-    "attempts": 1,
-    "updatedAt": "2026-12-17T03:36:21.300Z"
+    "attempts": 2,
+    "updatedAt": "2026-12-19T11:17:05.205Z"
   },
   {
     "key": "typescript:S7767:src/partialHydration/propCompression.ts:922b1122b6ad",
