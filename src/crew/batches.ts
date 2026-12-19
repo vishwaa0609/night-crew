@@ -35,6 +35,8 @@ export function planBatches(
     const file = issue.file;
     const rule = issue.rule;
     if (!file || !rule) continue;
+    // The crew's token has no `workflow` scope, so GitHub refuses pushes that touch workflow files.
+    if (isWorkflowFile(file)) continue;
     const groupKey = `${file}::${rule}`;
     let list = groups.get(groupKey);
     if (!list) {
@@ -97,4 +99,8 @@ export function describeBatch(batch: Batch): string {
 
   return `Fix exactly these SonarQube issues in that one file with the smallest safe change, not to touch other files, not to change behaviour, to run the project's tests if they exist.
 ${issueLines}`;
+}
+
+export function isWorkflowFile(file: string): boolean {
+  return file.startsWith('.github/workflows/');
 }
