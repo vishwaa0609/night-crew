@@ -50,8 +50,9 @@
     "prNumber": 4,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/4",
     "reason": "app.AgentWorkflowRunner is not a constructor",
+    "gate": "OK",
     "attempts": 3,
-    "updatedAt": "2026-12-19T08:33:15.601Z"
+    "updatedAt": "2026-12-19T10:00:52.782Z"
   },
   {
     "key": "githubactions:S6505:.github/workflows/node.js.yml:30a5091b6735",
@@ -60,10 +61,10 @@
     "issueKeys": [
       "AaKB5jS4OV2USCWVHLdj"
     ],
-    "status": "rejected",
-    "reason": "Review rejected: Automated checks failed due to a Jest configuration error (Preset ts-jest not found) triggered by the changes.",
-    "attempts": 1,
-    "updatedAt": "2026-12-17T03:26:24.902Z"
+    "status": "failed",
+    "reason": "Workflow execution failed",
+    "attempts": 2,
+    "updatedAt": "2026-12-19T10:00:50.258Z"
   },
   {
     "key": "typescript:S1764:src/esbuild/esbuildPluginSvelte.ts:cc56d8a7b9e4",
