@@ -48,3 +48,12 @@ test('describeBatch produces correct description text', () => {
   assert.match(desc, /Fix exactly these SonarQube issues/);
   assert.match(desc, /- \[ruleA\] line 15: Fix typo/);
 });
+
+test('planBatches leaves out workflow files the token cannot push', () => {
+  const issues: SonarIssue[] = [
+    { key: 'w1', rule: 'githubactions:S6505', severity: 'MAJOR', type: 'VULN', message: 'm', file: '.github/workflows/node.js.yml', line: 3 },
+    { key: 's1', rule: 'ruleA', severity: 'MINOR', type: 'BUG', message: 'm', file: 'src/a.ts', line: 1 },
+  ];
+  const batches = planBatches(issues);
+  assert.deepStrictEqual(batches.map((b) => b.file), ['src/a.ts']);
+});
