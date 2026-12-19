@@ -59,7 +59,7 @@ test('a failing gate closes the PR with the reason and requeues the batch', asyn
 });
 
 test('a pending gate or an API error changes nothing', async () => {
-  const t = makeCtx({ 4: { status: 'NONE', conditions: [] }, 5: new Error('404') }, [
+  const t = makeCtx({ 4: { status: 'NONE', conditions: [] }, 5: new Error('500 Internal Server Error') }, [
     { key: 'd', prNumber: 4, status: 'pr_opened' },
     { key: 'e', prNumber: 5, status: 'pr_opened' },
   ]);
@@ -68,4 +68,14 @@ test('a pending gate or an API error changes nothing', async () => {
   assert.deepStrictEqual(t.updates, []);
   assert.ok(t.events.some((e) => e.startsWith('gate_pending')));
   assert.ok(t.events.some((e) => e.startsWith('gate_error')));
+});
+
+test('a 404 right after the PR opens counts as pending, not an error', async () => {
+  const t = makeCtx({ 6: new Error('Sonar API 404 Not Found') }, [
+    { key: 'f', prNumber: 6, status: 'pr_opened' },
+  ]);
+  await watchQualityGates(t.ctx as any);
+  assert.deepStrictEqual(t.updates, []);
+  assert.ok(t.events.some((e) => e.startsWith('gate_pending')));
+  assert.ok(!t.events.some((e) => e.startsWith('gate_error')));
 });
