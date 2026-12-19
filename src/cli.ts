@@ -93,8 +93,12 @@ async function main() {
         ledger: ctx.ledger,
         sonar: ctx.sonar,
         runlog: ctx.runlog,
+        projectKey: config.SONAR_PROJECT_KEY,
         commentOnPr: async (prNumber: number, comment: string) => {
           await ctx.github.commentOnIssue(prNumber, comment);
+        },
+        closePr: async (prNumber: number) => {
+          await ctx.github.closePullRequest(prNumber);
         },
       });
     } else if (parsed.command === 'report') {

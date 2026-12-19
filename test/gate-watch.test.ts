@@ -2,28 +2,70 @@ import test from 'node:test';
 import assert from 'node:assert';
 import { watchQualityGates } from '../src/crew/gate-watch.js';
 
-test('watchQualityGates comments on and updates PRs', async () => {
-  const ledgerEntries: any[] = [{ key: '1', prNumber: 123, status: 'pr_opened' }];
-  const commented: number[] = [];
-  const updated: any[] = [];
-  
+function makeCtx(gates: Record<number, any>, entries: any[]) {
+  const comments: [number, string][] = [];
+  const closed: number[] = [];
+  const updates: any[] = [];
+  const events: string[] = [];
+  const asked: any[] = [];
   const ctx = {
-    ledger: {
-      list: () => ledgerEntries,
-      upsert: (e: any) => updated.push(e),
-    },
+    ledger: { list: () => entries, upsert: (e: any) => updates.push(e) },
     sonar: {
-      qualityGate: async () => ({ status: 'OK', conditions: [] }),
+      qualityGate: async (q: any) => {
+        asked.push(q);
+        const g = gates[Number(q.pullRequest)];
+        if (g instanceof Error) throw g;
+        return g;
+      },
     } as any,
-    runlog: {
-      append: () => {},
-    } as any,
-    commentOnPr: async (n: number) => { commented.push(n); },
+    runlog: { append: (_a: string, e: string, d: string) => events.push(`${e} ${d}`) } as any,
+    projectKey: 'owner_target',
+    commentOnPr: async (n: number, c: string) => { comments.push([n, c]); },
+    closePr: async (n: number) => { closed.push(n); },
   };
+  return { ctx, comments, closed, updates, events, asked };
+}
 
-  await watchQualityGates(ctx as any);
+test('a passing gate is noted on the PR and recorded once', async () => {
+  const t = makeCtx({ 1: { status: 'OK', conditions: [] } }, [
+    { key: 'a', prNumber: 1, status: 'pr_opened' },
+    { key: 'b', prNumber: 2, status: 'pr_opened', gate: 'OK' },
+  ]);
+  await watchQualityGates(t.ctx as any);
+  assert.deepStrictEqual(t.asked, [{ projectKey: 'owner_target', pullRequest: '1' }]);
+  assert.strictEqual(t.comments.length, 1);
+  assert.deepStrictEqual(t.closed, []);
+  assert.deepStrictEqual(t.updates, [{ key: 'a', gate: 'OK' }]);
+});
 
-  assert.strictEqual(commented.includes(123), true);
-  assert.strictEqual(updated.length, 1);
-  assert.strictEqual(updated[0].gate, 'OK');
+test('a failing gate closes the PR with the reason and requeues the batch', async () => {
+  const t = makeCtx(
+    {
+      3: {
+        status: 'ERROR',
+        conditions: [
+          { status: 'ERROR', metricKey: 'new_reliability_rating', actualValue: '3', comparator: 'GT', errorThreshold: '1' },
+          { status: 'OK', metricKey: 'new_coverage' },
+        ],
+      },
+    },
+    [{ key: 'c', prNumber: 3, status: 'pr_opened' }]
+  );
+  await watchQualityGates(t.ctx as any);
+  assert.deepStrictEqual(t.closed, [3]);
+  assert.ok(t.comments[0][1].includes('new_reliability_rating = 3'));
+  assert.strictEqual(t.updates[0].status, 'failed');
+  assert.strictEqual(t.updates[0].gate, 'ERROR');
+});
+
+test('a pending gate or an API error changes nothing', async () => {
+  const t = makeCtx({ 4: { status: 'NONE', conditions: [] }, 5: new Error('404') }, [
+    { key: 'd', prNumber: 4, status: 'pr_opened' },
+    { key: 'e', prNumber: 5, status: 'pr_opened' },
+  ]);
+  await watchQualityGates(t.ctx as any);
+  assert.deepStrictEqual(t.closed, []);
+  assert.deepStrictEqual(t.updates, []);
+  assert.ok(t.events.some((e) => e.startsWith('gate_pending')));
+  assert.ok(t.events.some((e) => e.startsWith('gate_error')));
 });

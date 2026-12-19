@@ -146,6 +146,10 @@ export class GitHubClient {
     };
   }
 
+  async closePullRequest(number: number): Promise<void> {
+    await this.request('PATCH', `/repos/${this.repo}/pulls/${number}`, { state: 'closed' });
+  }
+
   async addLabels(number: number, labels: string[]): Promise<void> {
     await this.request('POST', `/repos/${this.repo}/issues/${number}/labels`, {
       labels,

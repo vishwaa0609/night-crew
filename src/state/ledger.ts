@@ -14,6 +14,8 @@ export interface LedgerEntry {
   prNumber?: number;
   prUrl?: string;
   reason?: string;
+  /** The PR's SonarQube quality gate once known: OK or ERROR. */
+  gate?: string;
   attempts: number;
   updatedAt: string;
 }
@@ -102,6 +104,7 @@ export class Ledger {
       prNumber: partial.prNumber !== undefined ? partial.prNumber : existing?.prNumber,
       prUrl: partial.prUrl !== undefined ? partial.prUrl : existing?.prUrl,
       reason: partial.reason !== undefined ? partial.reason : existing?.reason,
+      gate: partial.gate !== undefined ? partial.gate : existing?.gate,
       attempts,
       updatedAt: nowIso,
     };

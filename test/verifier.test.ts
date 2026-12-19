@@ -19,6 +19,9 @@ test('verifyBatch succeeds when all checks pass', async () => {
     async diffStats() {
       return { files: 1, added: 10, removed: 2 };
     },
+    async onlyWhitespaceChanged() {
+      return false;
+    },
   } as unknown as Git;
 
   const fakeExec: Exec = async () => {
@@ -133,4 +136,18 @@ test('verifyBatch rejects when test command fails', async () => {
 
   assert.strictEqual(verdict.ok, false);
   assert.strictEqual(verdict.reasons.some((r) => r.includes('Test command failed with exit code 1')), true);
+});
+
+test('verifyBatch rejects a whitespace-only change before running tests', async () => {
+  let ranTests = false;
+  const fakeGit = {
+    async changedFiles() { return ['src/target.ts']; },
+    async diffStats() { return { files: 1, added: 2, removed: 2 }; },
+    async onlyWhitespaceChanged() { return true; },
+  } as unknown as Git;
+  const fakeExec: Exec = async () => { ranTests = true; return { code: 0, stdout: '', stderr: '' }; };
+  const verdict = await verifyBatch({ batch, git: fakeGit, worktreeDir: '/work', exec: fakeExec, testCommand: 'npm test' });
+  assert.strictEqual(verdict.ok, false);
+  assert.ok(verdict.reasons[0].includes('Only whitespace'));
+  assert.strictEqual(ranTests, false);
 });

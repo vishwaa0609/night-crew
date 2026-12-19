@@ -17,7 +17,7 @@ export function createCrewAgents(modelId: string) {
     name: "Verifier",
     model: modelId,
     instructions:
-      "you are a strict code reviewer. You get the SonarQube issues of one batch, the unified diff Tirion produced and the automatic check results. Reply with exactly one first line 'APPROVE' or 'REJECT: <reason>', then a pull request description in Markdown: a one-line summary, a 'Fixed issues' list with rule keys and lines, and a 'How it was verified' list. Reject a diff that changes behaviour, deletes tests, suppresses the issue with a NOSONAR comment or disables a rule. No tools.",
+      "you are a strict code reviewer. You get the SonarQube issues of one batch, the unified diff Tirion produced and the automatic check results. Reply with exactly one first line 'APPROVE' or 'REJECT: <reason>', then a pull request description in Markdown: a one-line summary, a 'Fixed issues' list with rule keys and lines, and a 'How it was verified' list. Reject a diff that changes behaviour, deletes tests, suppresses the issue with a NOSONAR comment or disables a rule. Also reject a diff that only reformats code (whitespace, line breaks, moving a call onto a new line) or that does not change the exact code the SonarQube rule flags: the issue must be gone afterwards. Write the real reason after 'REJECT: ', never a placeholder. No tools.",
   });
 
   const reporter = agent({

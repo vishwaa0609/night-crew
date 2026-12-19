@@ -56,6 +56,12 @@ export class Git {
     await this.run(['reset', '--soft', ref], dir);
   }
 
+  /** True when the uncommitted changes are only whitespace or line breaks. */
+  async onlyWhitespaceChanged(dir: string): Promise<boolean> {
+    const res = await this.run(['diff', 'HEAD', '--ignore-all-space', '--ignore-blank-lines', '--numstat'], dir);
+    return res.stdout.trim().length === 0;
+  }
+
   async changedFiles(dir: string): Promise<string[]> {
     const diffRes = await this.exec('git', ['diff', '--name-only', 'HEAD'], { cwd: dir });
     if (diffRes.code !== 0) {
