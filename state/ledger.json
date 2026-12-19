@@ -77,8 +77,9 @@
     "prNumber": 5,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/5",
     "reason": "Review rejected: No files changed",
+    "gate": "OK",
     "attempts": 2,
-    "updatedAt": "2026-12-19T11:17:05.205Z"
+    "updatedAt": "2026-12-19T13:17:37.494Z"
   },
   {
     "key": "typescript:S7767:src/partialHydration/propCompression.ts:922b1122b6ad",
@@ -102,9 +103,9 @@
       "AaKB5jQAOV2USCWVHLdV"
     ],
     "status": "rejected",
-    "reason": "Review rejected: No files changed",
-    "attempts": 2,
-    "updatedAt": "2026-12-18T14:32:43.229Z"
+    "reason": "Review rejected: The Tirion fix modified non-flagged code (`trimmed[0] === '/'` string checks) instead of fixing the regular expression issue (`typescript:S8786`) on line 5 of `src/utils/normalizePrefix.ts`.",
+    "attempts": 3,
+    "updatedAt": "2026-12-19T13:17:35.275Z"
   },
   {
     "key": "githubactions:S7637:.github/workflows/node.js.yml:77d8ba645be8",
