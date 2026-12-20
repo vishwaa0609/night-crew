@@ -2,6 +2,7 @@ import { Batch } from './batches.js';
 import { Git } from '../git.js';
 import { Exec } from '../git.js';
 import path from 'node:path';
+import { jestUncoveredLines } from './coverage.js';
 
 export interface Verdict {
   ok: boolean;
@@ -14,7 +15,9 @@ export async function verifyBatch({
   worktreeDir,
   exec,
   testCommand,
-  maxChangedLines = 80,
+  maxChangedLines = 150,
+  coverage = '',
+  measureCoverage = jestUncoveredLines,
 }: {
   batch: Batch;
   git: Git;
@@ -22,6 +25,9 @@ export async function verifyBatch({
   exec: Exec;
   testCommand: string;
   maxChangedLines?: number;
+  /** 'jest': every changed line of the batch file that holds code must be run by a test. */
+  coverage?: string;
+  measureCoverage?: typeof jestUncoveredLines;
 }): Promise<Verdict> {
   const reasons: string[] = [];
 
@@ -43,7 +49,7 @@ export async function verifyBatch({
   const normalizedBatchFile = path.normalize(batch.file);
   for (const file of changedFiles) {
     const normalizedFile = path.normalize(file);
-    if (normalizedFile !== normalizedBatchFile) {
+    if (normalizedFile !== normalizedBatchFile && !isTestFile(normalizedFile)) {
       reasons.push(`Changed file ${file} is not batch file ${batch.file}`);
     }
   }
@@ -94,8 +100,33 @@ export async function verifyBatch({
     }
   }
 
+  // 5. Tests passing proves little when no test runs the changed code (a fix once crashed on a line
+  // no test reached). Require a test to run every changed line of the flagged file.
+  if (reasons.length === 0 && coverage === 'jest') {
+    try {
+      const changedLines = await git.changedLines(worktreeDir, batch.file);
+      if (changedLines.length > 0) {
+        const result = await measureCoverage({ exec, worktreeDir, file: batch.file, changedLines });
+        if ('error' in result) {
+          reasons.push(`Could not measure test coverage of the change: ${result.error}`);
+        } else if (result.uncovered.length > 0) {
+          reasons.push(
+            `No test runs changed line(s) ${result.uncovered.join(', ')} of ${batch.file}; add a test that covers them`
+          );
+        }
+      }
+    } catch (err: any) {
+      reasons.push(`Could not measure test coverage of the change: ${err.message}`);
+    }
+  }
+
   return {
     ok: reasons.length === 0,
     reasons,
   };
+}
+
+/** Test files the fixer may add or change next to the flagged file. */
+export function isTestFile(file: string): boolean {
+  return /(^|[\\/])(__tests__|tests?)[\\/]/.test(file) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(file);
 }

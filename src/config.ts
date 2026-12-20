@@ -15,6 +15,7 @@ export interface NightCrewConfig {
   BATCH_GAP_S: number;
   REVIEW_GAP_S?: number;
   TEST_COMMAND: string;
+  TEST_COVERAGE?: string;
   STATE_DIR: string;
 }
 
@@ -61,6 +62,7 @@ export function loadConfig(env = process.env): NightCrewConfig {
   // Pause between Tirion's fix and the reviewer so one batch stays under the free tier's tokens-per-minute limit.
   const REVIEW_GAP_S = env.REVIEW_GAP_S !== undefined ? Number(env.REVIEW_GAP_S) : 65;
   const TEST_COMMAND = env.TEST_COMMAND || 'npm test';
+  const TEST_COVERAGE = env.TEST_COVERAGE || '';
   const STATE_DIR = env.STATE_DIR || 'state';
 
   const config: NightCrewConfig = {
@@ -80,6 +82,7 @@ export function loadConfig(env = process.env): NightCrewConfig {
     BATCH_GAP_S,
     REVIEW_GAP_S,
     TEST_COMMAND,
+    TEST_COVERAGE,
     STATE_DIR,
   };
 

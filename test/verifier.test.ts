@@ -151,3 +151,48 @@ test('verifyBatch rejects a whitespace-only change before running tests', async 
   assert.ok(verdict.reasons[0].includes('Only whitespace'));
   assert.strictEqual(ranTests, false);
 });
+
+function gitWith(changed: string[], lines: number[] = [17]) {
+  return {
+    async changedFiles() { return changed; },
+    async diffStats() { return { files: changed.length, added: 3, removed: 1 }; },
+    async onlyWhitespaceChanged() { return false; },
+    async changedLines() { return lines; },
+  } as unknown as Git;
+}
+const passExec: Exec = async () => ({ code: 0, stdout: 'ok', stderr: '' });
+
+test('verifyBatch rejects a fix when no test runs its changed lines', async () => {
+  const verdict = await verifyBatch({
+    batch, git: gitWith(['src/target.ts']), worktreeDir: '/work', exec: passExec, testCommand: 'npx jest',
+    coverage: 'jest', measureCoverage: async () => ({ uncovered: [17] }),
+  });
+  assert.strictEqual(verdict.ok, false);
+  assert.ok(verdict.reasons[0].includes('No test runs changed line(s) 17 of src/target.ts'));
+});
+
+test('verifyBatch accepts a covered fix that also adds a test file', async () => {
+  const verdict = await verifyBatch({
+    batch, git: gitWith(['src/target.ts', 'src/__tests__/target.spec.ts']), worktreeDir: '/work', exec: passExec,
+    testCommand: 'npx jest', coverage: 'jest', measureCoverage: async () => ({ uncovered: [] }),
+  });
+  assert.deepStrictEqual(verdict.reasons, []);
+});
+
+test('verifyBatch rejects when coverage cannot be measured', async () => {
+  const errored = await verifyBatch({
+    batch, git: gitWith(['src/target.ts']), worktreeDir: '/work', exec: passExec, testCommand: 'npx jest',
+    coverage: 'jest', measureCoverage: async () => ({ error: 'no report' }),
+  });
+  assert.ok(errored.reasons[0].includes('Could not measure test coverage of the change: no report'));
+  const thrown = await verifyBatch({
+    batch, git: gitWith(['src/target.ts']), worktreeDir: '/work', exec: passExec, testCommand: 'npx jest',
+    coverage: 'jest', measureCoverage: async () => { throw new Error('boom'); },
+  });
+  assert.ok(thrown.reasons[0].includes('boom'));
+  const noLines = await verifyBatch({
+    batch, git: gitWith(['src/target.ts'], []), worktreeDir: '/work', exec: passExec, testCommand: 'npx jest',
+    coverage: 'jest', measureCoverage: async () => { throw new Error('not called'); },
+  });
+  assert.strictEqual(noLines.ok, true);
+});

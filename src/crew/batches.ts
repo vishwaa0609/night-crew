@@ -97,7 +97,7 @@ export function describeBatch(batch: Batch): string {
     })
     .join('\n');
 
-  return `Fix exactly these SonarQube issues in that one file with the smallest safe change, not to touch other files, not to change behaviour, to run the project's tests if they exist.
+  return `Fix exactly these SonarQube issues in ${batch.file} with the smallest safe change. Do not change behaviour. Touch no other source file; you may add or edit a test file. If no existing test runs the lines you change, add a small test that does. Run the project's tests.
 ${issueLines}`;
 }
 
