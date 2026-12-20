@@ -133,10 +133,13 @@ export function createBatchDeps(
       // One free model only. On a rate-limit/quota error: no retry, no model switch; the shift stops.
       const currentFixer = getFixerForModel(currentModelRef.model);
       const res = await currentFixer.fix(batch, worktreeDir);
+      // Judge rate limits on Tirion's error message only: its full result JSON holds token counts and
+      // other numbers that can contain "429" by chance.
+      const errText = fixErrorText(res.finalText);
 
-      if (isQuotaError(res.finalText)) {
+      if (isQuotaError(errText)) {
         currentModelRef.quotaStopped = true;
-        if (isPerMinuteLimit(res.finalText)) currentModelRef.perMinuteOnly = true;
+        if (isPerMinuteLimit(errText)) currentModelRef.perMinuteOnly = true;
         runlog.append('tirion', 'quota_stop', `Rate-limit/quota error on batch ${batch.key}; stopping the shift with no retry`);
       }
 
@@ -161,7 +164,7 @@ export function createBatchDeps(
         // Spent quota: the reviewer must not spend another request, and the batch is not the fixer's fault.
         throw new Error('Rate-limit/quota error; shift stopped, batch left for a later run');
       }
-      if (!currentModelRef.quotaStopped && res.status !== 'succeeded' && isProviderBusyError(res.finalText)) {
+      if (!currentModelRef.quotaStopped && res.status !== 'succeeded' && isProviderBusyError(errText)) {
         // Busy provider (not a spent quota): no retry now. Fail the batch so a later run tries it again,
         // instead of letting the reviewer reject it for good.
         runlog.append('fixer', 'provider_busy', JSON.stringify({ batchKey: batch.key }));
@@ -553,6 +556,13 @@ export function logWorkflowEvent(runlog: { append(agent: string, event: string, 
 }
 
 /** The provider error Tirion reported in its result JSON, if any (full text, for the runlog). */
+/** The error part of a fixer result: Tirion's error field for a result JSON, else the plain text. */
+export function fixErrorText(finalText: string | undefined): string {
+  if (!finalText) return '';
+  if (finalText.includes('"schema_version"')) return tirionError(finalText) ?? '';
+  return finalText;
+}
+
 export function tirionError(finalText: string | undefined): string | undefined {
   if (!finalText) return undefined;
   const start = finalText.indexOf('{');
