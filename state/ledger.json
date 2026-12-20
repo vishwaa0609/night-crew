@@ -159,12 +159,12 @@
       "AaKB5jRfOV2USCWVHLda",
       "AaKB5jRfOV2USCWVHLdW"
     ],
-    "status": "failed",
+    "status": "fixing",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
     "reason": "app.AgentWorkflowRunner is not a constructor",
     "gate": "ERROR",
-    "attempts": 1,
-    "updatedAt": "2026-12-20T09:20:41.194Z"
+    "attempts": 2,
+    "updatedAt": "2026-12-20T09:28:24.094Z"
   }
 ]
