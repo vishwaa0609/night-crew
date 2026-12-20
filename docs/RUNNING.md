@@ -18,12 +18,12 @@ Configure the following repository variables:
 
 ## Triggering a Run by Hand
 You can trigger the Night Shift workflow manually from the GitHub Actions tab using `workflow_dispatch`:
-- `max_batches`: Maximum number of batches to process (default: `6`).
+- `max_batches`: Maximum number of batches to process (default: `1`; one batch per run keeps inside the free quota).
 - `dry_run`: Run without pushing commits or opening pull requests (boolean, default: `false`).
 
 ## Run Logs and Morning Report
 - **Run Log**: `state/runlog.jsonl` records all execution steps and outcomes.
-- **Morning Report**: `state/report.md` is generated on runs starting at or after 01:30 UTC.
+- **Morning Report**: generated on the 03:00 UTC run (or a dispatch with `morning_report`), saved to `state/reports/` and posted as an issue on the target repo.
 - **Timeline**: `state/timeline.txt` tracks timeline progress across runs.
 - **Artifacts**: Each workflow run uploads `runlog.jsonl`, `report.md`, and `timeline.txt` as artifacts named `night-shift-<run_id>`.
 
