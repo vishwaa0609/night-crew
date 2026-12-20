@@ -21,10 +21,10 @@
     "issueKeys": [
       "AaKB5jSuOV2USCWVHLdh"
     ],
-    "status": "pr_opened",
+    "status": "failed",
     "prNumber": 6,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/6",
-    "reason": "app.AgentWorkflowRunner is not a constructor",
+    "reason": "PR 6 closed by hand: sha256 with outputLength throws on Node 22 (untested code path)",
     "attempts": 4,
     "updatedAt": "2026-12-20T04:43:48.089Z"
   },
