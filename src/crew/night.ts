@@ -152,7 +152,7 @@ export function createBatchDeps(
       fixed.set(batch.key, res);
       if (!currentModelRef.quotaStopped) {
         try {
-          await git.savePatch(worktreeDir, patchFile(batch));
+          await git.savePatch(worktreeDir, patchFile(batch), `origin/${defaultBranch}`);
         } catch (err: any) {
           runlog.append('fixer', 'patch_error', err.message);
         }

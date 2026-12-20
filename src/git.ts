@@ -69,10 +69,13 @@ export class Git {
     return parseAddedLines(res.stdout);
   }
 
-  /** Stage everything and write the change against HEAD as a binary-safe patch file. */
-  async savePatch(dir: string, patchFile: string): Promise<void> {
+  /**
+   * Stage everything and write the change against `base` as a binary-safe patch file. Diff against the
+   * base branch, not HEAD: Tirion sometimes commits its fix, and then HEAD already contains it.
+   */
+  async savePatch(dir: string, patchFile: string, base = 'HEAD'): Promise<void> {
     await this.run(['add', '-A'], dir);
-    const res = await this.run(['diff', '--cached', '--binary', 'HEAD'], dir);
+    const res = await this.run(['diff', '--cached', '--binary', base], dir);
     fs.mkdirSync(path.dirname(patchFile), { recursive: true });
     fs.writeFileSync(patchFile, res.stdout, 'utf-8');
   }
