@@ -63,6 +63,52 @@ export function createBatchDeps(
   const fixed = new Map<string, any>();
   const reviewPaced = new Set<string>();
 
+  const patchFile = (batch: Batch) => path.join(stateDir, 'patches', `${batch.key.replace(/[^a-zA-Z0-9_-]/g, '_')}.patch`);
+
+  const freshWorktree = async (batch: Batch) => {
+    // safe batch key hash or sanitised name
+    const safeKey = batch.key.replace(/[^a-zA-Z0-9_-]/g, '_');
+    const worktreeDir = path.join(worktreesDir, safeKey);
+    
+    // branch name: night-crew/<rule>-<short key hash>
+    const parts = batch.key.split(':');
+    const rule = parts[0] || 'rule';
+    const shortHash = parts[parts.length - 1] || 'hash';
+    const branch = `night-crew/${rule}-${shortHash}`;
+
+    fs.mkdirSync(path.dirname(worktreeDir), { recursive: true });
+
+    // Clean existing worktree if any
+    try {
+      await git.removeWorktree(worktreeDir);
+    } catch {
+      // ignore if not active
+    }
+
+    // remove directory if it still exists
+    if (fs.existsSync(worktreeDir)) {
+      fs.rmSync(worktreeDir, { recursive: true, force: true });
+    }
+
+    await git.createWorktree(branch, worktreeDir, `origin/${defaultBranch}`);
+    linkDependencies(config.TARGET_DIR, worktreeDir);
+    return { worktreeDir, branch };
+  };
+
+  // After a pulled plug, a resumed run is on a new machine: the worktree is gone but the saved patch
+  // of Tirion's fix is in the state. Rebuild the worktree and re-apply it instead of fixing again.
+  const restoreIfMissing = async (batch: Batch, worktreeDir: string) => {
+    if (fs.existsSync(path.join(worktreeDir, '.git'))) return;
+    const fresh = await freshWorktree(batch);
+    const patch = patchFile(batch);
+    if (fs.existsSync(patch) && fs.statSync(patch).size > 0) {
+      await git.applyPatch(fresh.worktreeDir, patch);
+      runlog.append('fixer', 'worktree_restored', JSON.stringify({ batchKey: batch.key, patch: path.basename(patch) }));
+    } else {
+      runlog.append('fixer', 'worktree_restored', JSON.stringify({ batchKey: batch.key, patch: null }));
+    }
+  };
+
   return {
     prepare: async (batch: Batch) => {
       const already = prepared.get(batch.key);
@@ -70,33 +116,10 @@ export function createBatchDeps(
         runlog.append('fixer', 'prepare_reused', JSON.stringify({ batchKey: batch.key }));
         return already;
       }
-      // safe batch key hash or sanitised name
-      const safeKey = batch.key.replace(/[^a-zA-Z0-9_-]/g, '_');
-      const worktreeDir = path.join(worktreesDir, safeKey);
-      
-      // branch name: night-crew/<rule>-<short key hash>
-      const parts = batch.key.split(':');
-      const rule = parts[0] || 'rule';
-      const shortHash = parts[parts.length - 1] || 'hash';
-      const branch = `night-crew/${rule}-${shortHash}`;
-
-      fs.mkdirSync(path.dirname(worktreeDir), { recursive: true });
-
-      // Clean existing worktree if any
-      try {
-        await git.removeWorktree(worktreeDir);
-      } catch {
-        // ignore if not active
-      }
-
-      // remove directory if it still exists
-      if (fs.existsSync(worktreeDir)) {
-        fs.rmSync(worktreeDir, { recursive: true, force: true });
-      }
-
-      await git.createWorktree(branch, worktreeDir, `origin/${defaultBranch}`);
-      linkDependencies(config.TARGET_DIR, worktreeDir);
-
+      const { worktreeDir, branch } = await freshWorktree(batch);
+      // Keep the batch (with its issues) beside the patch, so a resumed run on a new machine has it.
+      fs.mkdirSync(path.dirname(patchFile(batch)), { recursive: true });
+      fs.writeFileSync(patchFile(batch).replace(/\.patch$/, '.batch.json'), JSON.stringify(batch), 'utf-8');
       prepared.set(batch.key, { worktreeDir, branch });
       return { worktreeDir, branch };
     },
@@ -127,6 +150,13 @@ export function createBatchDeps(
         error: tirionError(res.finalText),
       }));
       fixed.set(batch.key, res);
+      if (!currentModelRef.quotaStopped) {
+        try {
+          await git.savePatch(worktreeDir, patchFile(batch));
+        } catch (err: any) {
+          runlog.append('fixer', 'patch_error', err.message);
+        }
+      }
       if (currentModelRef.quotaStopped) {
         // Spent quota: the reviewer must not spend another request, and the batch is not the fixer's fault.
         throw new Error('Rate-limit/quota error; shift stopped, batch left for a later run');
@@ -141,6 +171,7 @@ export function createBatchDeps(
     },
 
     check: async (batch: Batch, worktreeDir: string) => {
+      await restoreIfMissing(batch, worktreeDir);
       // Tirion sometimes commits its fix; fold any such commits back into staged changes so the
       // checks see the whole diff against the base branch.
       try {
@@ -161,6 +192,7 @@ export function createBatchDeps(
     },
 
     publish: async (batch: Batch, worktreeDir: string, branch: string, prBody: string) => {
+      await restoreIfMissing(batch, worktreeDir);
       // commit all, push, open PR (reusing existing open PR for same head)
       await git.commitAll(worktreeDir, `fix(${batch.file}): fix ${batch.rule} [night-crew]`);
       await git.push(worktreeDir, branch);
@@ -322,12 +354,10 @@ export async function runNightShift(
     {
       handledKeys.add(threadId);
       // Find batch or construct dummy batch from entry
-      const batch: Batch = {
-        key: threadId,
-        rule: entry?.rule || 'unknown',
-        file: entry?.file || 'unknown',
-        issues: [],
-      };
+      const savedBatch = path.join(config.STATE_DIR, 'patches', `${threadId.replace(/[^a-zA-Z0-9_-]/g, '_')}.batch.json`);
+      const batch: Batch = fs.existsSync(savedBatch)
+        ? JSON.parse(fs.readFileSync(savedBatch, 'utf-8'))
+        : { key: threadId, rule: entry?.rule || 'unknown', file: entry?.file || 'unknown', issues: [] };
       runlog.append('crew', 'resumed', `Resuming thread ${threadId}`);
       ledger.upsert({ key: threadId, status: 'fixing' });
 
@@ -339,9 +369,7 @@ export async function runNightShift(
           workflow,
           batch,
           store: checkpoints,
-          log: (ev: any) => {
-            runlog.append('crew', 'workflow_event', JSON.stringify(ev));
-          },
+          log: (ev: any) => logWorkflowEvent(runlog, ev),
         });
         const output = runFailure(run) || (await run.output) || run.result;
         applyBatchOutcome(ledger, stats, threadId, output);
