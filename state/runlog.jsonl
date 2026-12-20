@@ -1065,3 +1065,37 @@
 {"ts":"2026-12-20T09:59:43.238Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.failed\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"failed\",\"error\":\"Provider busy (503/overloaded); batch left for a later run\"}"}
 {"ts":"2026-12-20T09:59:43.252Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.failed\",\"error\":\"Provider busy (503/overloaded); batch left for a later run\"}"}
 {"ts":"2026-12-20T09:59:43.253Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":0,\"failed\":1,\"prsOpened\":0}"}
+{"ts":"2026-12-20T10:03:02.762Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-20T10:03:02.769Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-20T10:03:03.449Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-20T10:03:04.613Z","agent":"scout","event":"night_plan","detail":"Here is the night plan for the scheduled batch:\n\n* **Single Batch Execution:** Process the entire workload in one go, as the list contains only a single planned batch (`typescript:S9383` in `src/Elder.ts`).\n* **Priority Handling:** Tackle this batch first (and exclusively) because its severity is rated as **MAJOR**, addressing potential code quality or maintainability risks.\n* **Scope Efficiency:** Focus solely on the `src/Elder.ts` file to quickly resolve both reported issues without context-switching.\n* **Risk Mitigation:** Verify TypeScript compilation post-fix to ensure the refactoring introduces no regression in type safety."}
+{"ts":"2026-12-20T10:03:04.618Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-20T10:03:04.619Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-20T10:03:04.621Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T10:03:04.623Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-20T10:03:04.626Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
+{"ts":"2026-12-20T10:03:04.676Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T10:03:04.678Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-20T10:03:04.679Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
+{"ts":"2026-12-20T10:03:16.664Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\",\"status\":\"failed\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":14,\"costUsd\":0.01891,\"answer\":\"{\\\"schema_version\\\":1,\\\"session_id\\\":\\\"sess_7d51316726c5ed98\\\",\\\"outcome\\\":{\\\"status\\\":\\\"incomplete\\\",\\\"reason\\\":\\\"tool\\\"},\\\"exit_code\\\":1,\\\"exit_classification\\\":\\\"incomplete\\\",\\\"turn_ids\\\":[\\\"turn-1\\\"],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"incomplete\\\":{\\\"reason\\\":\\\"tool\\\",\\\"had_tool_successes\\\":true},\\\"tools\\\":{\\\"calls\\\":14,\\\"successes\\\":8,\\\"error\"}"}
+{"ts":"2026-12-20T10:03:16.680Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T10:03:16.776Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-20T10:03:16.777Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
+{"ts":"2026-12-20T10:03:16.794Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T10:03:16.797Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-20T10:03:16.804Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T10:03:17.556Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T10:03:17.557Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T10:03:17.557Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T10:03:17.557Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T10:03:17.557Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T10:03:17.557Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T10:03:17.558Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T10:03:17.559Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T10:03:17.562Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-20T10:03:17.565Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\",\"reason\":\"Review rejected: no files were changed by the agent to fix the promises issue.\"}"}
+{"ts":"2026-12-20T10:03:17.565Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T10:03:17.567Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-20T10:03:17.568Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T10:03:17.573Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-20T10:03:17.575Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
