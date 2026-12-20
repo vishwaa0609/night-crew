@@ -154,6 +154,7 @@ export function createBatchDeps(
         worktreeDir,
         exec: ctx.exec,
         testCommand: config.TEST_COMMAND,
+        coverage: config.TEST_COVERAGE ?? '',
       });
       await paceBeforeReview(config.REVIEW_GAP_S ?? 0, verdict.ok, batch.key, reviewPaced, runlog, sleep);
       return verdict;

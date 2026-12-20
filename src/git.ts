@@ -62,6 +62,12 @@ export class Git {
     return res.stdout.trim().length === 0;
   }
 
+  /** Line numbers (in the new file) that the working-tree diff adds or changes in one file. */
+  async changedLines(dir: string, file: string): Promise<number[]> {
+    const res = await this.run(['diff', '-U0', 'HEAD', '--', file], dir);
+    return parseAddedLines(res.stdout);
+  }
+
   async changedFiles(dir: string): Promise<string[]> {
     const diffRes = await this.exec('git', ['diff', '--name-only', 'HEAD'], { cwd: dir });
     if (diffRes.code !== 0) {
@@ -140,4 +146,15 @@ export class Git {
     }
     return res;
   }
+}
+
+/** Parse `git diff -U0` hunks ("@@ -a,b +c,d @@") into the new-side line numbers they add. */
+export function parseAddedLines(diff: string): number[] {
+  const lines: number[] = [];
+  for (const m of diff.matchAll(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm)) {
+    const start = Number(m[1]);
+    const count = m[2] === undefined ? 1 : Number(m[2]);
+    for (let i = 0; i < count; i++) lines.push(start + i);
+  }
+  return lines;
 }

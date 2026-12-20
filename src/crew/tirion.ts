@@ -40,7 +40,7 @@ export function tirionProfile({
     command: bin,
     args: [
       '--prompt',
-      'Fix the SonarQube issues described in the task on standard input. Leave your changes uncommitted: do not run git commit.',
+      'Fix the SonarQube issues described in the task on standard input. Change only the flagged file, plus test files. Every line you change must be run by a test: if no existing test runs it, add a small test next to the existing tests that does. Run the tests before you finish. Leave your changes uncommitted: do not run git commit.',
       '--format',
       'result-json',
       '--mode',
