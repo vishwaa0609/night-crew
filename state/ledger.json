@@ -162,9 +162,9 @@
     "status": "failed",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
-    "reason": "Quality gate failed on PR 3: new_reliability_rating = 3 (needs <= 1)",
+    "reason": "Workflow execution failed",
     "gate": "ERROR",
-    "attempts": 1,
-    "updatedAt": "2026-12-19T02:47:49.356Z"
+    "attempts": 2,
+    "updatedAt": "2026-12-20T08:39:01.875Z"
   }
 ]
