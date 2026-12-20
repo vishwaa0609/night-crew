@@ -209,8 +209,8 @@ export function applyBatchOutcome(ledger: any, stats: NightShiftStats, key: stri
       reason,
     });
     stats.rejected++;
-  } else if (isQuotaError(reason)) {
-    // A spent quota is not the batch's fault: give the attempt back so a later run tries it again.
+  } else if (isQuotaError(reason) || isProviderBusyError(reason)) {
+    // A spent quota or a busy provider is not the batch's fault: give the attempt back so a later run tries it again.
     const attempts = Math.max(0, (ledger.get?.(key)?.attempts ?? 1) - 1);
     ledger.upsert({ key, status: 'failed', reason, attempts });
     stats.failed++;
@@ -343,7 +343,7 @@ export async function runNightShift(
             runlog.append('crew', 'workflow_event', JSON.stringify(ev));
           },
         });
-        const output = (await run.output) || run.result || runFailure(run);
+        const output = runFailure(run) || (await run.output) || run.result;
         applyBatchOutcome(ledger, stats, threadId, output);
       } catch (err: any) {
         applyBatchOutcome(ledger, stats, threadId, { reason: err.message });
@@ -466,7 +466,7 @@ export async function runNightShift(
         log: (ev: any) => logWorkflowEvent(runlog, ev),
       });
 
-      const output = (await run.output) || run.result || runFailure(run);
+      const output = runFailure(run) || (await run.output) || run.result;
       applyBatchOutcome(ledger, stats, batch.key, output);
       if (isQuotaError(String((output as any)?.reason ?? ''))) currentModelRef.quotaStopped = true;
     } catch (err: any) {
@@ -558,7 +558,10 @@ export async function paceBeforeReview(
 
 // A failed workflow run has no output; keep its error so the ledger and quota guard see the real cause.
 export function runFailure(run: any): { reason: string } | undefined {
-  return run?.error ? { reason: String(run.error?.message ?? run.error) } : undefined;
+  if (run?.error) return { reason: String(run.error?.message ?? run.error) };
+  if (run?.status !== 'failed') return undefined;
+  const failedStep = [...(run.steps ?? [])].reverse().find((s: any) => s?.error);
+  return { reason: String(failedStep?.error ?? run.statusReason ?? 'Workflow execution failed') };
 }
 
 export function isPerMinuteLimit(text: string | undefined): boolean {
