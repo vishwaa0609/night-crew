@@ -42,7 +42,7 @@ export function isQuotaError(text: string): boolean {
     upper.includes("RATE_LIMIT") ||
     upper.includes("RATE-LIMIT") ||
     upper.includes("TOO MANY REQUESTS") ||
-    upper.includes("429")
+    /\b429\b/.test(upper)
   );
 }
 

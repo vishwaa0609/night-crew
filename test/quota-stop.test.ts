@@ -44,3 +44,15 @@ test("isPerMinuteLimit tells a per-minute limit from a daily one", async () => {
   assert.strictEqual(isPerMinuteLimit("RESOURCE_EXHAUSTED"), false);
   assert.strictEqual(isPerMinuteLimit(undefined), false);
 });
+
+test("a Tirion result whose numbers contain 429 is not a quota error", async () => {
+  const { fixErrorText } = await import("../src/crew/night.js");
+  const { isQuotaError } = await import("../src/crew/models.js");
+  const stepLimit = JSON.stringify({ schema_version: 1, outcome: { status: "incomplete", reason: "step_limit" }, usage: { input_tokens: 142987 } });
+  assert.strictEqual(isQuotaError(fixErrorText(stepLimit)), false);
+  const limited = JSON.stringify({ schema_version: 1, error: "Google rejected request (RESOURCE_EXHAUSTED): tokens per minute" });
+  assert.strictEqual(isQuotaError(fixErrorText(limited)), true);
+  assert.strictEqual(isQuotaError(fixErrorText("Rate limit exceeded (429)")), true);
+  assert.strictEqual(fixErrorText(undefined), "");
+  assert.strictEqual(isQuotaError("costUsd 0.1429"), false);
+});
