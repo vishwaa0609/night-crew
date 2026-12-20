@@ -39,6 +39,8 @@ test("isPerMinuteLimit tells a per-minute limit from a daily one", async () => {
   const { isPerMinuteLimit } = await import("../src/crew/night.js");
   assert.strictEqual(isPerMinuteLimit("RESOURCE_EXHAUSTED quotaId: GenerateContentInputTokensPerModelPerMinute-FreeTier"), true);
   assert.strictEqual(isPerMinuteLimit("RESOURCE_EXHAUSTED quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier"), false);
+  assert.strictEqual(isPerMinuteLimit("Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier."), true);
+  assert.strictEqual(isPerMinuteLimit("Generate content requests per day limit exceeded on Free Tier"), false);
   assert.strictEqual(isPerMinuteLimit("RESOURCE_EXHAUSTED"), false);
   assert.strictEqual(isPerMinuteLimit(undefined), false);
 });

@@ -533,7 +533,8 @@ export function tirionError(finalText: string | undefined): string | undefined {
 /** True when a quota error names only a per-minute limit (Gemini quota ids say PerMinute). */
 export function isPerMinuteLimit(text: string | undefined): boolean {
   if (!text) return false;
-  return /PerMinute/i.test(text) && !/PerDay/i.test(text);
+  // Google writes it either as a quota id ("...PerMinute-FreeTier") or in words ("tokens per minute limit").
+  return /per[\s_-]?minute/i.test(text) && !/per[\s_-]?day/i.test(text);
 }
 
 function sleep(ms: number): Promise<void> {
