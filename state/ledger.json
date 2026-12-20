@@ -159,12 +159,12 @@
       "AaKB5jRfOV2USCWVHLda",
       "AaKB5jRfOV2USCWVHLdW"
     ],
-    "status": "fixing",
+    "status": "rejected",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
-    "reason": "app.AgentWorkflowRunner is not a constructor",
+    "reason": "Review rejected: Failed to get changed files: Git command 'git diff --name-only HEAD' failed with code 1:",
     "gate": "ERROR",
     "attempts": 2,
-    "updatedAt": "2026-12-20T09:28:24.094Z"
+    "updatedAt": "2026-12-20T09:30:32.919Z"
   }
 ]
