@@ -285,7 +285,8 @@ test("pull the plug: a resumed check on a new machine rebuilds the worktree from
     exec: execFileExec,
   };
   const batch: any = { key: "r1:a.ts:abc123", rule: "r1", file: "a.ts", issues: [] };
-  const fixer = { fix: async (_b: any, wt: string) => { fs.writeFileSync(path.join(wt, "a.ts"), "export const a = 2;\n"); return { status: "succeeded", finalText: "done" }; } };
+  // Like Tirion sometimes does, the fixer commits its change: the patch must still hold it.
+  const fixer = { fix: async (_b: any, wt: string) => { fs.writeFileSync(path.join(wt, "a.ts"), "export const a = 2;\n"); sh(wt, "commit", "-qam", "tirion fix"); return { status: "succeeded", finalText: "done" }; } };
 
   // Machine 1: prepare + fix, then the plug is pulled (worktree lost, state kept).
   const deps1 = createBatchDeps(ctx, "main", { model: "m" }, () => fixer as any);
