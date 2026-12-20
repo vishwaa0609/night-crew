@@ -143,8 +143,8 @@
     ],
     "status": "failed",
     "reason": "Workflow execution failed",
-    "attempts": 2,
-    "updatedAt": "2026-12-19T19:31:17.894Z"
+    "attempts": 3,
+    "updatedAt": "2026-12-20T04:21:22.545Z"
   },
   {
     "key": "typescript:S9383:src/Elder.ts:7411b75ba9f5",
