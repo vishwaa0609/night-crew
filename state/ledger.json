@@ -143,7 +143,7 @@
     ],
     "status": "failed",
     "reason": "Workflow execution failed",
-    "attempts": 3,
+    "attempts": 1,
     "updatedAt": "2026-12-20T04:21:22.545Z"
   },
   {
