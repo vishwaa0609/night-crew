@@ -64,6 +64,7 @@ env:
   NIGHT_CREW_MODELS: google:gemini-3.5-flash-lite
   TIRION_MAX_MODEL_REQUESTS: '12'
   BATCH_GAP_S: '420'
+  REVIEW_GAP_S: '65'
   TIRION_HOME: ${{ github.workspace }}/.tirion-home
   TEST_COMMAND: ${{ vars.TEST_COMMAND || 'npm test' }}
 

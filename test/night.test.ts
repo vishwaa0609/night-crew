@@ -203,3 +203,24 @@ linkTest('linkDependencies does nothing when the target has no node_modules', ()
   linkDependencies(path2.join(root, 'target'), path2.join(root, 'wt'));
   assert2.equal(fs2.existsSync(path2.join(root, 'wt', 'node_modules')), false);
 });
+
+test("runFailure keeps a failed run's error, and a quota failure gives the attempt back", async () => {
+  const { runFailure } = await import("../src/crew/night.js");
+  const { Ledger } = await import("../src/state/ledger.js");
+  assert.deepStrictEqual(runFailure({ status: "failed", error: "429 RESOURCE_EXHAUSTED tokens per minute" }), {
+    reason: "429 RESOURCE_EXHAUSTED tokens per minute",
+  });
+  assert.strictEqual(runFailure({ status: "succeeded" }), undefined);
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nc-quota-attempt-"));
+  const ledger = new Ledger(path.join(dir, "ledger.json"));
+  ledger.upsert({ key: "k", status: "fixing" });
+  const stats: any = { succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 };
+  applyBatchOutcome(ledger, stats, "k", { reason: "Model provider failed: 429 RESOURCE_EXHAUSTED" });
+  assert.strictEqual(ledger.get("k")!.status, "failed");
+  assert.strictEqual(ledger.get("k")!.attempts, 0);
+  applyBatchOutcome(ledger, stats, "k", { reason: "tests failed" });
+  assert.strictEqual(ledger.get("k")!.attempts, 0);
+  assert.strictEqual(stats.failed, 2);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

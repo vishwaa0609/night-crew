@@ -61,6 +61,7 @@ export function createBatchDeps(
   // worktree is prepared once and Tirion fixes it once: a replay must not wipe the fix or spend more requests.
   const prepared = new Map<string, { worktreeDir: string; branch: string }>();
   const fixed = new Map<string, any>();
+  const reviewPaced = new Set<string>();
 
   return {
     prepare: async (batch: Batch) => {
@@ -154,6 +155,12 @@ export function createBatchDeps(
         exec: ctx.exec,
         testCommand: config.TEST_COMMAND,
       });
+      const reviewGapS = config.REVIEW_GAP_S ?? 0;
+      if (verdict.ok && reviewGapS > 0 && !reviewPaced.has(batch.key)) {
+        reviewPaced.add(batch.key);
+        runlog.append('crew', 'pacing_wait', `Waiting ${reviewGapS}s before the reviewer (tokens-per-minute limit)`);
+        await sleep(reviewGapS * 1000);
+      }
       return verdict;
     },
 
@@ -206,6 +213,11 @@ export function applyBatchOutcome(ledger: any, stats: NightShiftStats, key: stri
       reason,
     });
     stats.rejected++;
+  } else if (isQuotaError(reason)) {
+    // A spent quota is not the batch's fault: give the attempt back so a later run tries it again.
+    const attempts = Math.max(0, (ledger.get?.(key)?.attempts ?? 1) - 1);
+    ledger.upsert({ key, status: 'failed', reason, attempts });
+    stats.failed++;
   } else {
     ledger.upsert({
       key,
@@ -335,7 +347,7 @@ export async function runNightShift(
             runlog.append('crew', 'workflow_event', JSON.stringify(ev));
           },
         });
-        const output = await run.output || run.result;
+        const output = (await run.output) || run.result || runFailure(run);
         applyBatchOutcome(ledger, stats, threadId, output);
       } catch (err: any) {
         applyBatchOutcome(ledger, stats, threadId, { reason: err.message });
@@ -458,7 +470,7 @@ export async function runNightShift(
         log: (ev: any) => logWorkflowEvent(runlog, ev),
       });
 
-      const output = await run.output || run.result;
+      const output = (await run.output) || run.result || runFailure(run);
       applyBatchOutcome(ledger, stats, batch.key, output);
       if (isQuotaError(String((output as any)?.reason ?? ''))) currentModelRef.quotaStopped = true;
     } catch (err: any) {
@@ -531,6 +543,11 @@ export function tirionError(finalText: string | undefined): string | undefined {
 }
 
 /** True when a quota error names only a per-minute limit (Gemini quota ids say PerMinute). */
+// A failed workflow run has no output; keep its error so the ledger and quota guard see the real cause.
+export function runFailure(run: any): { reason: string } | undefined {
+  return run?.error ? { reason: String(run.error?.message ?? run.error) } : undefined;
+}
+
 export function isPerMinuteLimit(text: string | undefined): boolean {
   if (!text) return false;
   // Google writes it either as a quota id ("...PerMinute-FreeTier") or in words ("tokens per minute limit").
