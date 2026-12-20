@@ -1,82 +1,92 @@
 # Night Crew
 
-A crew of Omega agents that clears SonarQube issues overnight, with Tirion writing every fix and SonarQube Cloud deciding what ships.
+A crew of agents that clears SonarQube issues while you sleep. **Tirion** writes every fix, **Omega** runs the crew as a checkpointed workflow, and **SonarQube Cloud** decides what ships.
+
+It runs unattended on GitHub Actions, six times a night, against a real open-source fork ([vishwaa0609/elderjs](https://github.com/vishwaa0609/elderjs)), and leaves you small pull requests plus a Morning Report.
 
 ## What you wake up to
 
-Pull requests that each fix one small batch of issues and passed the tests and the quality gate, plus a Morning Report issue.
+- **Small pull requests**, one Sonar issue batch each, that passed the project's tests, a test-coverage check on the changed lines, an independent reviewer agent, and the SonarQube quality gate on the PR itself.
+- **A Morning Report** issue on the target repo: a TL;DR written by the Reporter agent, then a table of every PR with its gate result, every rejected fix with the reason, the numbers, and a timeline. The facts come from the ledger and run log, not from the model, so they can't be invented.
+- **Nothing bad merged.** Every PR is for a human to review. A PR whose quality gate fails is closed with the reason, and its issue goes back in the queue.
 
 ## The crew
 
-| Agent | Job | Omega Feature Used |
-| --- | --- | --- |
-| **Scout** | Pulls open issues for the target project from the SonarQube Cloud Web API and groups them into small, low-risk batches (one file and one rule family per batch, at most 5 issues). Skips anything already in the ledger. Ranks by severity, then by how safe the fix is. | agents |
-| **Fixer** | For each batch, creates a fresh git worktree on a new branch and hands Tirion a precise task: the issues, rule keys, file, lines and messages. Tirion runs headless with `--format result-json` and a timeout, supervised by Omega's `SubagentSupervisor` so a runaway run is cancelled and every run is recorded. | SubagentSupervisor with FileSubagentSessionStore |
-| **Verifier** | Independent check, never trusts the Fixer. Rejects the batch unless: the diff only touches the batch's file(s), the diff is under a size limit, the project's tests pass, and the issues are gone. Then it pushes the branch, opens a draft PR, waits for the SonarQube Cloud quality gate on that PR, and only marks the PR ready if the gate passes. | modelRouter fallback, runAgent |
-| **Reporter** | At the end of the night writes the Morning Report: what was fixed, what was rejected and why, quality gate results, cost, and a timeline. Posts it as a GitHub issue and saves it to `reports/`. | defineWorkflow with checkpoints in SQLite |
+| Step | Who | What it does | Omega feature |
+| --- | --- | --- | --- |
+| **Scout** | code | Pulls open issues from the SonarQube Cloud Web API and groups them into small batches (one file, one rule family, at most 5 issues), ranked by severity. Skips anything the ledger already finished or tried 3 times. | ledger + run log |
+| **Prepare** | code | Fresh git worktree on a new branch for the batch. | `toolStep` |
+| **Fixer** | **Tirion** | Runs headless (`--format result-json`) with the exact issues, rule keys, lines and messages. Told to touch only the flagged file, add a test if no test runs the changed lines, and run the tests. Supervised by Omega so a stuck run is cancelled and every run is recorded. | `SubagentSupervisor` + `FileSubagentSessionStore` |
+| **Checks** | code | Rejects the fix unless: only the batch's file (plus test files) changed, the diff is small and not whitespace-only, the project's tests pass, and **every changed line that holds code is run by a test** (Jest coverage). | `toolStep` |
+| **Verifier** | agent | Reads the issues, the diff and the check results and approves or rejects with a reason. It never trusts the Fixer's own report. | `agentStep`, `runAgent`, `modelRouter` |
+| **Publish** | code | Pushes the branch and opens the PR, once per batch (ledger idempotency). | `toolStep` |
+| **Gate Watcher** | code | Reads the SonarQube quality gate on each crew PR. Fails → closes the PR with the reason and requeues the issue. | ledger |
+| **Reporter** | agent | Writes the top of the Morning Report from a JSON of facts; code renders the tables. | `runAgent` |
 
-## How Tirion, SonarQube and Omega work together
+The whole batch (prepare → fix → check → review → publish) is one Omega `defineWorkflow`, checkpointed to SQLite after every step.
 
 ```mermaid
 flowchart TD
-    A[SonarQube issues] --> B[Scout]
-    B --> C[Batch Workflow]
+    A[SonarQube Cloud issues] --> B[Scout: plan small batches]
+    B --> C{{Omega batch workflow, checkpointed}}
     C --> D[Prepare worktree]
-    D --> E[Tirion fix with Vortex checks]
-    E --> F[Tests & diff checks]
-    F --> G[Verifier review]
-    G --> H[Pull Request]
-    H --> I[SonarQube PR analysis & Quality Gate]
-    I --> J[Gate Watcher]
-    J --> K[Morning Report]
+    D --> E[Tirion fixes + adds tests]
+    E --> F[Checks: scope, tests, coverage of changed lines]
+    F --> G[Verifier agent]
+    G --> H[Pull request]
+    H --> I[SonarQube PR analysis + quality gate]
+    I --> J[Gate Watcher: close + requeue on fail]
+    J --> K[Reporter agent: Morning Report]
 ```
 
-## Built with Tirion
+## Why a real team could leave it running
 
-The code in this repository was written by Tirion running headless (`tirion --prompt ... --format result-json`) from the build specs in `docs/`. Commits note the model used.
-
-## Why you can leave it running
-
-- **Crash-safe checkpoints & resume**: Workflows checkpoint to SQLite so interrupted runs resume safely.
-- **Ledger idempotency**: Prevents duplicate PRs across runs or restarts.
-- **Stale-session sweep**: Automatically cleans up stale Tirion sessions or locks.
-- **Model fallback on quota errors**: Seamlessly falls back through model router configurations.
-- **Strict verifier**: Rejects behaviour changes, strict diff boundaries, NOSONAR suppressions, and deleted tests.
-- **Small batches only**: Fixes narrow, low-risk slices.
-- **Never pushes to main**: Works exclusively on feature branches.
-- **Time guard per run**: Enforces time limits per execution cycle.
+- **Pull-the-plug safe.** Kill a run mid-batch and the next run resumes the same batch from its Omega checkpoint (`app.resumeWorkflow`). Tirion's fix is saved as a patch on the `crew-state` branch, so the worktree is rebuilt and Tirion is **not** run again. Stale Tirion sessions are swept at start.
+- **Never duplicates work.** A ledger records every batch, attempt and PR. A batch gets at most 3 attempts; a run that fails because of the provider (busy or rate limit) gives its attempt back.
+- **Respects free-tier quotas.** One model, no retries anywhere (Omega retry off, Tirion provider retries set to 0, Tirion capped at 12 requests per batch), a 65-second pause before the reviewer, and the shift **stops on the first quota error**. A daily-quota error writes a marker so later runs that day make no calls at all. A per-minute limit stops only that run.
+- **SonarQube is the final judge.** Tests passing is not enough: a fix must pass the quality gate on its own PR.
+- **Small, reviewable PRs only.** Never pushes to the default branch. Skips files it can't safely change (for example `.github/workflows`).
+- **Everything is logged.** `state/runlog.jsonl` (every step and Omega event), `state/timeline.txt`, `state/ledger.json`, checkpoints and reports live on the `crew-state` branch, and each run uploads them as an artifact.
 
 ## The pull-the-plug test
 
-What happens step by step when a run is killed mid-batch:
-1. The execution process is terminated unexpectedly.
-2. State and checkpoints are safely persisted in SQLite (`state/checkpoints.sqlite`) and transaction records (`state/ledger.json`).
-3. Upon restart or resume (`night-crew resume`), the workflow detects any stale Tirion session locks/processes, cleans them up, and resumes exactly from the last saved checkpoint without duplicating pull requests or reprocessing completed batches.
+1. Start a shift and cancel the GitHub Actions run while Tirion or the checks are running.
+2. The "Save state" step still runs and pushes the checkpoint, ledger and Tirion's patch to `crew-state`.
+3. Start the next run. The run log shows `night_crew.resume` for the same batch, then `worktree_restored`, and the workflow continues from the last finished step instead of starting over. No duplicate PR is opened.
+
+This is covered by tests too (`test/batch-workflow.test.ts` kills a run mid-workflow and resumes it; `test/night.test.ts` restores a worktree from a saved patch in a real git repo).
+
+## Built with Tirion
+
+The crew's core code was written by Tirion running headless from the build specs in [`docs/SPEC.md`](docs/SPEC.md). Small plumbing fixes (workflow YAML, wiring) are labelled as such in their commits. At run time Tirion is the only thing that edits the target repo.
+
+## Evidence
+
+- Crew PRs on elderjs that passed the SonarQube quality gate: [#4](https://github.com/vishwaa0609/elderjs/pull/4) (S2871), [#5](https://github.com/vishwaa0609/elderjs/pull/5) (S1764), [#7](https://github.com/vishwaa0609/elderjs/pull/7) (S8786, with tests).
+- A PR the gate caught and the crew closed by itself: [#3](https://github.com/vishwaa0609/elderjs/pull/3).
+- Morning Report written by the Reporter agent: [elderjs issue 8](https://github.com/vishwaa0609/elderjs/issues/8).
+- Run logs: the [`crew-state` branch](https://github.com/vishwaa0609/night-crew/tree/crew-state/state) and the [Night Shift runs](https://github.com/vishwaa0609/night-crew/actions/workflows/night-shift.yml).
 
 ## Run it
 
-### Quick start (local)
-Set the required environment variables (see `src/config.ts`):
+### On GitHub Actions (how it runs every night)
+
+See [docs/RUNNING.md](docs/RUNNING.md) for secrets and variables. The `Night Shift` workflow runs on a schedule (00:30 to 08:30 IST) and can be started by hand with `max_batches`, `dry_run` and `morning_report`.
+
+### Locally
+
 ```bash
-export SONAR_TOKEN=...
-export SONAR_ORG=...
-export SONAR_PROJECT_KEY=...
-export TARGET_REPO=...
-export TARGET_DIR=...
-export GITHUB_TOKEN=...
+export SONAR_TOKEN=... SONAR_ORG=... SONAR_PROJECT_KEY=...
+export TARGET_REPO=owner/repo TARGET_DIR=/path/to/clone GITHUB_TOKEN=...
 export GEMINI_API_KEY=...   # or OPENROUTER_API_KEY with NIGHT_CREW_MODELS=openrouter:<model>:free
+npm ci && npm run build
+node dist/cli.js run --dry-run   # one shift without pushing
+node dist/cli.js report          # write the Morning Report
 ```
-
-Then install, build, and run in dry-run mode:
-```bash
-npm ci && npm run build && node dist/cli.js run --dry-run
-```
-
-For automated running overnight via GitHub Actions, see [docs/RUNNING.md](docs/RUNNING.md).
 
 ## Quality
 
-- Unit tests with Node's test runner and c8 coverage.
+- 76 unit tests (Node test runner, c8 coverage), run in CI on every PR.
 - SonarQube Cloud quality gate on main: [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=vishwaa0609_night-crew&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=vishwaa0609_night-crew)
 
 ## License
