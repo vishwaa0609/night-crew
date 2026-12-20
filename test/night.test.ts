@@ -239,3 +239,19 @@ test("paceBeforeReview waits once per batch, only after passing checks", async (
   assert.deepStrictEqual(waits, [65000]);
   assert.deepStrictEqual(events, ["pacing_wait"]);
 });
+
+test("runFailure reads a failed run's step error, and a busy provider gives the attempt back", async () => {
+  const { runFailure } = await import("../src/crew/night.js");
+  const { Ledger } = await import("../src/state/ledger.js");
+  assert.deepStrictEqual(runFailure({ status: "failed", steps: [{ error: "first" }, { error: "503 UNAVAILABLE high demand" }] }), {
+    reason: "503 UNAVAILABLE high demand",
+  });
+  assert.deepStrictEqual(runFailure({ status: "failed", steps: [], statusReason: "stopped" }), { reason: "stopped" });
+  assert.deepStrictEqual(runFailure({ status: "failed" }), { reason: "Workflow execution failed" });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nc-busy-"));
+  const ledger = new Ledger(path.join(dir, "ledger.json"));
+  ledger.upsert({ key: "b", status: "fixing" });
+  applyBatchOutcome(ledger, { succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 } as any, "b", { reason: "503 This model is currently experiencing high demand" });
+  assert.strictEqual(ledger.get("b")!.attempts, 0);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
