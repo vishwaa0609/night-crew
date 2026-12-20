@@ -1099,3 +1099,40 @@
 {"ts":"2026-12-20T10:03:17.568Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
 {"ts":"2026-12-20T10:03:17.573Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-20T10:03:17.575Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-20T11:16:33.165Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-20T11:16:33.173Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-20T11:16:33.658Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-20T11:16:38.150Z","agent":"scout","event":"night_plan","detail":"* **Batch 1:** `typescript:S9383` in `src/Elder.ts` (MAJOR severity, 2 issues).\n* **Rationale:** This is the only planned batch in the queue, making it the top and immediate priority.\n* **Execution:** Address both issues directly within `src/Elder.ts` to ensure clean code standards are met.\n* **Verification:** Run type-checking and tests on `src/Elder.ts` after the fix."}
+{"ts":"2026-12-20T11:16:38.158Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-20T11:16:38.160Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-20T11:16:38.163Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T11:16:38.167Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-20T11:16:38.171Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
+{"ts":"2026-12-20T11:16:38.197Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T11:16:38.201Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-20T11:16:38.202Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
+{"ts":"2026-12-20T11:16:56.955Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":9,\"costUsd\":0.017275,\"answer\":\"I have fixed the SonarQube `typescript:S9383` issues in `src/Elder.ts` by prefixing the unawaited `plugins(this)` promise call at line 110 with the `void` operator. (Line 247 was already part of an `.then()` chain and did not trigger the promise unhandled rejection rule). \\n\\nI then ran the test suite\"}"}
+{"ts":"2026-12-20T11:16:56.965Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T11:16:56.967Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-20T11:16:56.968Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
+{"ts":"2026-12-20T11:17:10.641Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-20T11:18:15.694Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T11:18:15.709Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-20T11:18:15.715Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.589Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.589Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.589Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.590Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.590Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.590Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.590Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.590Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.590Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T11:18:16.591Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T11:18:16.594Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-20T11:18:16.596Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\",\"reason\":\"Review rejected: The diff was not provided or incomplete, and only one issue out of two was addressed (line 110 was fixed, but line 247 was not or not properly addressed).\"}"}
+{"ts":"2026-12-20T11:18:16.596Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T11:18:16.598Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-20T11:18:16.599Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T11:18:16.603Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-20T11:18:16.606Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}

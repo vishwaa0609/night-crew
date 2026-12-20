@@ -162,9 +162,9 @@
     "status": "rejected",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
-    "reason": "Review rejected: no files were changed by the agent to fix the promises issue.",
+    "reason": "Review rejected: The diff was not provided or incomplete, and only one issue out of two was addressed (line 110 was fixed, but line 247 was not or not properly addressed).",
     "gate": "ERROR",
-    "attempts": 2,
-    "updatedAt": "2026-12-20T10:03:17.575Z"
+    "attempts": 3,
+    "updatedAt": "2026-12-20T11:18:16.605Z"
   }
 ]
