@@ -159,12 +159,12 @@
       "AaKB5jRfOV2USCWVHLda",
       "AaKB5jRfOV2USCWVHLdW"
     ],
-    "status": "failed",
+    "status": "fixing",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
     "reason": "503 provider busy at review (attempt given back)",
     "gate": "ERROR",
-    "attempts": 1,
-    "updatedAt": "2026-12-20T08:39:01.875Z"
+    "attempts": 2,
+    "updatedAt": "2026-12-20T09:18:47.068Z"
   }
 ]
