@@ -224,3 +224,18 @@ test("runFailure keeps a failed run's error, and a quota failure gives the attem
   assert.strictEqual(stats.failed, 2);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("paceBeforeReview waits once per batch, only after passing checks", async () => {
+  const { paceBeforeReview } = await import("../src/crew/night.js");
+  const waits: number[] = [];
+  const events: string[] = [];
+  const runlog = { append: (_a: string, e: string) => { events.push(e); } };
+  const wait = async (ms: number) => { waits.push(ms); };
+  const paced = new Set<string>();
+  assert.strictEqual(await paceBeforeReview(65, false, "a", paced, runlog, wait), false);
+  assert.strictEqual(await paceBeforeReview(0, true, "a", paced, runlog, wait), false);
+  assert.strictEqual(await paceBeforeReview(65, true, "a", paced, runlog, wait), true);
+  assert.strictEqual(await paceBeforeReview(65, true, "a", paced, runlog, wait), false);
+  assert.deepStrictEqual(waits, [65000]);
+  assert.deepStrictEqual(events, ["pacing_wait"]);
+});

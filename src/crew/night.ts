@@ -155,12 +155,7 @@ export function createBatchDeps(
         exec: ctx.exec,
         testCommand: config.TEST_COMMAND,
       });
-      const reviewGapS = config.REVIEW_GAP_S ?? 0;
-      if (verdict.ok && reviewGapS > 0 && !reviewPaced.has(batch.key)) {
-        reviewPaced.add(batch.key);
-        runlog.append('crew', 'pacing_wait', `Waiting ${reviewGapS}s before the reviewer (tokens-per-minute limit)`);
-        await sleep(reviewGapS * 1000);
-      }
+      await paceBeforeReview(config.REVIEW_GAP_S ?? 0, verdict.ok, batch.key, reviewPaced, runlog, sleep);
       return verdict;
     },
 
@@ -543,6 +538,23 @@ export function tirionError(finalText: string | undefined): string | undefined {
 }
 
 /** True when a quota error names only a per-minute limit (Gemini quota ids say PerMinute). */
+// Wait once per batch between passing checks and the reviewer, so Tirion's tokens and the reviewer's
+// don't land in the same minute of the free tier's tokens-per-minute limit.
+export async function paceBeforeReview(
+  gapS: number,
+  checksPassed: boolean,
+  key: string,
+  paced: Set<string>,
+  runlog: { append: (agent: string, event: string, detail: string) => void },
+  wait: (ms: number) => Promise<void>
+): Promise<boolean> {
+  if (!checksPassed || gapS <= 0 || paced.has(key)) return false;
+  paced.add(key);
+  runlog.append('crew', 'pacing_wait', `Waiting ${gapS}s before the reviewer (tokens-per-minute limit)`);
+  await wait(gapS * 1000);
+  return true;
+}
+
 // A failed workflow run has no output; keep its error so the ledger and quota guard see the real cause.
 export function runFailure(run: any): { reason: string } | undefined {
   return run?.error ? { reason: String(run.error?.message ?? run.error) } : undefined;
