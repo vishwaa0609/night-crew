@@ -849,3 +849,10 @@
 {"ts":"2026-12-20T05:42:15.884Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-20T05:42:15.887Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
 {"ts":"2026-12-20T05:42:17.922Z","agent":"verifier","event":"gate_pending","detail":"PR 7: NONE"}
+{"ts":"2026-12-20T05:50:31.024Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-20T05:50:31.031Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-20T05:50:31.362Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-20T05:50:32.166Z","agent":"scout","event":"night_plan","detail":"* No batches were provided in the input list, so there are no rules or files to process.\n* Verify the input data source to ensure planned batches were correctly generated.\n* Await a populated list of batches containing rule definitions, file paths, issue counts, and severity levels.\n* Once provided, batches will be prioritized by severity (Critical/High to Low) and issue density."}
+{"ts":"2026-12-20T05:50:32.167Z","agent":"crew","event":"shift_ended","detail":"Dry run ended after planning"}
+{"ts":"2026-12-20T05:50:34.620Z","agent":"verifier","event":"gate_passed","detail":"PR 7"}
+{"ts":"2026-12-20T05:50:37.843Z","agent":"reporter","event":"report_published","detail":"{\"path\":\"reports/morning-report-2026-12-20.md\",\"byAgent\":true,\"issueUrl\":\"https://github.com/vishwaa0609/elderjs/issues/8\"}"}

@@ -147,8 +147,9 @@
     "prNumber": 7,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/7",
     "reason": "Review rejected: Tirion reported a failure/incomplete execution or checks were not run properly via tool calls in this turn.",
+    "gate": "OK",
     "attempts": 3,
-    "updatedAt": "2026-12-20T05:42:15.886Z"
+    "updatedAt": "2026-12-20T05:50:34.620Z"
   },
   {
     "key": "typescript:S9383:src/Elder.ts:7411b75ba9f5",
