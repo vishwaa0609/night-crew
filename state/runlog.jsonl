@@ -763,3 +763,43 @@
 {"ts":"2026-12-20T04:35:46.659Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
 {"ts":"2026-12-20T04:35:46.664Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-20T04:35:46.666Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-20T04:42:17.884Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-20T04:42:17.894Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-20T04:42:18.240Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-20T04:42:19.473Z","agent":"scout","event":"night_plan","detail":"* **Priority Focus:** Address the single CRITICAL issue (`typescript:S4790`) first in `src/esbuild/esbuildPluginSvelte.ts` to mitigate high-severity risks immediately.\n* **Execution Order:** Process the sole planned batch right at the start of the night window.\n* **Risk Mitigation:** Since severity is critical, manually verify the fix after application to ensure no regression in the Svelte esbuild plugin.\n* **Simplicity:** With only one batch in the queue, the night plan execution is straightforward and rapid.\n* **Completion:** Wrap up the maintenance window early once the critical Svelte integration fix is successfully committed and tested."}
+{"ts":"2026-12-20T04:42:19.478Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-20T04:42:19.479Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-20T04:42:19.480Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T04:42:19.484Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-20T04:42:19.487Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8\"}"}
+{"ts":"2026-12-20T04:42:19.513Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T04:42:19.514Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-20T04:42:19.515Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8\"}"}
+{"ts":"2026-12-20T04:42:32.419Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":7,\"costUsd\":0.01132,\"answer\":\"I have successfully resolved the SonarQube issue ([typescript:S4790]) by replacing the weak `md5` hash algorithm with `sha256` in `src/esbuild/esbuildPluginSvelte.ts`. \\n\\n- **Changes made**: Updated `crypto.createHash('md5')` to `crypto.createHash('sha256', { outputLength: 16 })` in `src/esbuild/esbu\"}"}
+{"ts":"2026-12-20T04:42:32.419Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T04:42:32.421Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-20T04:42:32.421Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8\"}"}
+{"ts":"2026-12-20T04:42:38.718Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-20T04:43:43.766Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T04:43:43.768Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-20T04:43:43.772Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.450Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.450Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.450Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.451Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.451Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.451Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.451Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.451Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.451Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.451Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.451Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-20T04:43:44.452Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T04:43:44.454Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-20T04:43:44.455Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"typescript:S4790:src/esbuild/esbuildPluginSvelte.ts:7bf2c1b243e8\"}"}
+{"ts":"2026-12-20T04:43:48.083Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T04:43:48.085Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-20T04:43:48.085Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-20T04:43:48.088Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-20T04:43:48.090Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-20T04:43:49.502Z","agent":"verifier","event":"gate_pending","detail":"PR 6: Sonar API error: status 404 at /api/qualitygates/project_status"}

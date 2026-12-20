@@ -21,10 +21,12 @@
     "issueKeys": [
       "AaKB5jSuOV2USCWVHLdh"
     ],
-    "status": "failed",
+    "status": "pr_opened",
+    "prNumber": 6,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/6",
     "reason": "app.AgentWorkflowRunner is not a constructor",
-    "attempts": 3,
-    "updatedAt": "2026-12-17T03:26:02.194Z"
+    "attempts": 4,
+    "updatedAt": "2026-12-20T04:43:48.089Z"
   },
   {
     "key": "typescript:S7059:src/Elder.ts:a510f3048ff5",
