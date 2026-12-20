@@ -141,10 +141,10 @@
       "AaKB5jSSOV2USCWVHLdc",
       "AaKB5jSSOV2USCWVHLdd"
     ],
-    "status": "failed",
-    "reason": "Workflow execution failed",
-    "attempts": 1,
-    "updatedAt": "2026-12-20T04:21:22.545Z"
+    "status": "rejected",
+    "reason": "Review rejected: Tirion reported a failure/incomplete execution or checks were not run properly via tool calls in this turn.",
+    "attempts": 2,
+    "updatedAt": "2026-12-20T04:35:46.665Z"
   },
   {
     "key": "typescript:S9383:src/Elder.ts:7411b75ba9f5",
