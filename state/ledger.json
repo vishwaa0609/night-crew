@@ -159,12 +159,12 @@
       "AaKB5jRfOV2USCWVHLda",
       "AaKB5jRfOV2USCWVHLdW"
     ],
-    "status": "rejected",
+    "status": "failed",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
-    "reason": "Review rejected: Failed to get changed files: Git command 'git diff --name-only HEAD' failed with code 1:",
+    "reason": "pull-the-plug test 2: worktree lost on resume (fixed)",
     "gate": "ERROR",
-    "attempts": 2,
+    "attempts": 1,
     "updatedAt": "2026-12-20T09:30:32.919Z"
   }
 ]
