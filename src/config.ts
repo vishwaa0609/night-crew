@@ -13,6 +13,7 @@ export interface NightCrewConfig {
   TIRION_TIMEOUT_S: number;
   TIRION_MAX_MODEL_REQUESTS: number;
   BATCH_GAP_S: number;
+  REVIEW_GAP_S?: number;
   TEST_COMMAND: string;
   STATE_DIR: string;
 }
@@ -57,6 +58,8 @@ export function loadConfig(env = process.env): NightCrewConfig {
   const TIRION_TIMEOUT_S = env.TIRION_TIMEOUT_S !== undefined ? Number(env.TIRION_TIMEOUT_S) : 900;
   const TIRION_MAX_MODEL_REQUESTS = env.TIRION_MAX_MODEL_REQUESTS !== undefined ? Number(env.TIRION_MAX_MODEL_REQUESTS) : 20;
   const BATCH_GAP_S = env.BATCH_GAP_S !== undefined ? Number(env.BATCH_GAP_S) : 420;
+  // Pause between Tirion's fix and the reviewer so one batch stays under the free tier's tokens-per-minute limit.
+  const REVIEW_GAP_S = env.REVIEW_GAP_S !== undefined ? Number(env.REVIEW_GAP_S) : 65;
   const TEST_COMMAND = env.TEST_COMMAND || 'npm test';
   const STATE_DIR = env.STATE_DIR || 'state';
 
@@ -75,6 +78,7 @@ export function loadConfig(env = process.env): NightCrewConfig {
     TIRION_TIMEOUT_S,
     TIRION_MAX_MODEL_REQUESTS,
     BATCH_GAP_S,
+    REVIEW_GAP_S,
     TEST_COMMAND,
     STATE_DIR,
   };
