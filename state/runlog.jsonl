@@ -1136,3 +1136,8 @@
 {"ts":"2026-12-20T11:18:16.599Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
 {"ts":"2026-12-20T11:18:16.603Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-20T11:18:16.606Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-20T13:22:20.683Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-20T13:22:20.691Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-20T13:22:21.422Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-20T13:22:22.396Z","agent":"scout","event":"night_plan","detail":"* **No batches to process:** The provided JSON list is empty, so there is no night plan to generate.\n* **Review configurations:** Use this time to verify rule definitions and file path patterns for future runs.\n* **System check:** Ensure target repositories and file systems are accessible for the next scheduled batch.\n* **Monitoring:** Keep logging enabled to catch any unexpected environment changes before the next job."}
+{"ts":"2026-12-20T13:22:22.397Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
