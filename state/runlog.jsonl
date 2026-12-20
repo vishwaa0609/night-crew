@@ -897,3 +897,9 @@
 {"ts":"2026-12-20T09:19:04.613Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
 {"ts":"2026-12-20T09:19:04.613Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
 {"ts":"2026-12-20T09:19:19.284Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-20T09:20:41.182Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-20T09:20:41.188Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-20T09:20:41.193Z","agent":"crew","event":"resumed","detail":"Resuming thread typescript:S9383:src/Elder.ts:7411b75ba9f5"}
+{"ts":"2026-12-20T09:20:41.689Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-20T09:20:42.850Z","agent":"scout","event":"night_plan","detail":"* **Priority 1: `src/Elder.ts` (Rule: `typescript:S9383`)** – This is the sole planned batch for the night.\n* **Severity Consideration:** Classified as **MAJOR**, addressing this ensures potential bugs or maintenance hurdles in `Elder.ts` are mitigated first.\n* **Scope:** Low complexity with only **2 issues**, allowing for a quick, targeted fix and verification cycle.\n* **Execution:** Apply the fix directly to `src/Elder.ts`, run the associated TypeScript checks/tests, and wrap up the session."}
+{"ts":"2026-12-20T09:20:42.850Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":0,\"failed\":1,\"prsOpened\":0}"}
