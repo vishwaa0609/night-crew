@@ -159,12 +159,12 @@
       "AaKB5jRfOV2USCWVHLda",
       "AaKB5jRfOV2USCWVHLdW"
     ],
-    "status": "failed",
+    "status": "fixing",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
     "reason": "pull-the-plug test 2: worktree lost on resume (fixed)",
     "gate": "ERROR",
-    "attempts": 1,
-    "updatedAt": "2026-12-20T09:30:32.919Z"
+    "attempts": 2,
+    "updatedAt": "2026-12-20T09:37:58.415Z"
   }
 ]
