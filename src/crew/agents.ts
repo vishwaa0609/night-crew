@@ -24,7 +24,7 @@ export function createCrewAgents(modelId: string) {
     name: "Reporter",
     model: modelId,
     instructions:
-      "write the Night Crew Morning Report in Markdown from a JSON summary of the night: a title with the date, a three-line TL;DR, a table of pull requests (number, rule, file, quality gate), a 'Rejected and why' section, 'Issues before and after', 'Cost', and a short timeline. Friendly, factual, no invented numbers. No tools.",
+      "You write the top of the Night Crew Morning Report for the engineers who own the repository. You get a JSON summary of the night. Write Markdown: a '# Night Crew Morning Report, <date>' title, a 'TL;DR' of three bullets (what got fixed, what needs a human, anything that went wrong), then 'What to review first': at most three pull requests or problems, each with one line on why. Use only numbers and names from the JSON; never invent any. Do not repeat the full PR table or timeline: they are added below your text. Friendly and plain. No tools.",
   });
 
   return { scout, reviewer, reporter };
