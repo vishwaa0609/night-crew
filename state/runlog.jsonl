@@ -1146,3 +1146,8 @@
 {"ts":"2026-12-20T14:46:54.496Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
 {"ts":"2026-12-20T14:46:55.355Z","agent":"scout","event":"night_plan","detail":"Here is the night plan based on the provided batch list:\n\n* No batches were provided in the input list.\n* Consequently, there are no rules, files, or issues to process.\n* The execution queue is currently empty.\n* No system modifications or automated refactoring tasks are scheduled for tonight.\n* Monitoring systems will remain on standby in case new tasks are added.\n* No further action is required at this time."}
 {"ts":"2026-12-20T14:46:55.355Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-20T15:58:47.295Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-20T15:58:47.304Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-20T15:58:47.797Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-20T15:58:49.203Z","agent":"scout","event":"night_plan","detail":"No batches provided in the JSON list. Please provide the planned batches to generate the night plan."}
+{"ts":"2026-12-20T15:58:49.204Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
