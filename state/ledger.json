@@ -162,9 +162,9 @@
     "status": "failed",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
-    "reason": "Workflow execution failed",
+    "reason": "503 provider busy at review (attempt given back)",
     "gate": "ERROR",
-    "attempts": 2,
+    "attempts": 1,
     "updatedAt": "2026-12-20T08:39:01.875Z"
   }
 ]
