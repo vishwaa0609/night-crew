@@ -114,3 +114,46 @@ test("batch workflow execution with reject path", async () => {
   store.close();
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+test("pull the plug: a run killed after the fix resumes from its checkpoint without fixing again", async () => {
+  const model = scriptedModel({
+    turns: ["APPROVE\n# Summary\nResumed.\n## Fixed issues\n- S9\n## How it was verified\nTests."],
+  });
+  const router = modelRouter({ id: "test-router", providers: [model], fallbackOnError: true });
+  const agents = createCrewAgents("test-router");
+  const calls: string[] = [];
+  const deps = {
+    prepare: async () => { calls.push("prepare"); return { worktreeDir: "/tmp/wt", branch: "b" }; },
+    fix: async () => { calls.push("fix"); return { success: true }; },
+    check: async () => { calls.push("check"); return { ok: true, diff: "d" }; },
+    publish: async () => { calls.push("publish"); return { number: 7, url: "https://x/pull/7" }; },
+    log: () => {},
+  };
+  const wf = createBatchWorkflow(deps, agents.reviewer);
+  const app = createOmega({ providers: [router], tools: wf.tools });
+  const batch = { key: "plug-1", rule: "S9", file: "src/x.ts" };
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "wf-plug-"));
+  const store = new CheckpointStore(path.join(tmpDir, "cp.db"));
+
+  // First run: the runner dies as the checks start, after the fix step was checkpointed.
+  await assert.rejects(
+    runBatch({
+      app, workflow: wf, batch, store,
+      log: (ev: any) => {
+        if (ev?.kind === "workflow.step.started" && (ev?.nodeId ?? ev?.step?.nodeId) === "check") throw new Error("plug pulled");
+      },
+    })
+  ).catch(() => {});
+  assert.ok(store.latest("plug-1"), "a checkpoint survives the kill");
+  assert.deepStrictEqual(calls, ["prepare", "fix"]);
+
+  // Second run: resumes, does not prepare or fix again, finishes and publishes.
+  const events: string[] = [];
+  const run = await runBatch({ app, workflow: wf, batch, store, log: (ev: any) => events.push(ev?.kind) });
+  assert.strictEqual(run.status, "succeeded");
+  assert.ok(events.includes("night_crew.resume"));
+  assert.deepStrictEqual(calls, ["prepare", "fix", "check", "publish"]);
+  assert.strictEqual(store.threads().length, 0);
+  store.close();
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});

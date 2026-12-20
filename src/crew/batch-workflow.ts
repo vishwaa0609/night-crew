@@ -178,12 +178,9 @@ export async function runBatch({
   let run;
 
   if (latestCheckpoint && latestCheckpoint.status !== "finished" && latestCheckpoint.status !== "succeeded") {
-    // Resume
-    const runner = new app.AgentWorkflowRunner({
-      runtime: app.runtime,
-      onEvent,
-    });
-    run = await runner.resume(workflow.workflow || workflow, { input }, { checkpoint: latestCheckpoint });
+    // Resume from the last checkpoint: steps that already finished (prepare, fix, ...) are not run again.
+    log({ kind: "night_crew.resume", checkpointId: latestCheckpoint.id });
+    run = await app.resumeWorkflow(workflow, input, { checkpoint: latestCheckpoint, onEvent });
   } else {
     run = await app.runWorkflow(workflow, input, { onEvent });
   }
