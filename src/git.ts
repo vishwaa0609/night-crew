@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
@@ -66,6 +67,19 @@ export class Git {
   async changedLines(dir: string, file: string): Promise<number[]> {
     const res = await this.run(['diff', '-U0', 'HEAD', '--', file], dir);
     return parseAddedLines(res.stdout);
+  }
+
+  /** Stage everything and write the change against HEAD as a binary-safe patch file. */
+  async savePatch(dir: string, patchFile: string): Promise<void> {
+    await this.run(['add', '-A'], dir);
+    const res = await this.run(['diff', '--cached', '--binary', 'HEAD'], dir);
+    fs.mkdirSync(path.dirname(patchFile), { recursive: true });
+    fs.writeFileSync(patchFile, res.stdout, 'utf-8');
+  }
+
+  /** Apply a patch written by savePatch to a fresh worktree, staged. */
+  async applyPatch(dir: string, patchFile: string): Promise<void> {
+    await this.run(['apply', '--index', patchFile], dir);
   }
 
   async changedFiles(dir: string): Promise<string[]> {

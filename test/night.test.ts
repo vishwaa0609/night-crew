@@ -255,3 +255,50 @@ test("runFailure reads a failed run's step error, and a busy provider gives the 
   assert.strictEqual(ledger.get("b")!.attempts, 0);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("pull the plug: a resumed check on a new machine rebuilds the worktree from the saved patch", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { Git, execFileExec } = await import("../src/git.js");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nc-restore-"));
+  const origin = path.join(tmp, "origin");
+  const target = path.join(tmp, "target");
+  const sh = (cwd: string, ...args: string[]) => execFileSync("git", args, { cwd, stdio: "pipe" }).toString();
+  fs.mkdirSync(origin);
+  sh(origin, "init", "-q", "-b", "main");
+  sh(origin, "config", "user.email", "t@t");
+  sh(origin, "config", "user.name", "t");
+  fs.writeFileSync(path.join(origin, "a.ts"), "export const a = 1;\n");
+  sh(origin, "add", "-A");
+  sh(origin, "commit", "-qm", "init");
+  sh(tmp, "clone", "-q", origin, target);
+  sh(target, "config", "user.email", "t@t");
+  sh(target, "config", "user.name", "t");
+
+  const stateDir = path.join(tmp, "state");
+  const events: string[] = [];
+  const git = new Git(execFileExec, target);
+  const ctx: any = {
+    config: { STATE_DIR: stateDir, TARGET_DIR: target, TEST_COMMAND: "", REVIEW_GAP_S: 0 },
+    git,
+    github: {},
+    runlog: { append: (_a: string, e: string) => events.push(e) },
+    exec: execFileExec,
+  };
+  const batch: any = { key: "r1:a.ts:abc123", rule: "r1", file: "a.ts", issues: [] };
+  const fixer = { fix: async (_b: any, wt: string) => { fs.writeFileSync(path.join(wt, "a.ts"), "export const a = 2;\n"); return { status: "succeeded", finalText: "done" }; } };
+
+  // Machine 1: prepare + fix, then the plug is pulled (worktree lost, state kept).
+  const deps1 = createBatchDeps(ctx, "main", { model: "m" }, () => fixer as any);
+  const { worktreeDir } = await deps1.prepare(batch);
+  await deps1.fix(batch, worktreeDir);
+  sh(target, "worktree", "remove", "--force", worktreeDir);
+  assert.ok(!fs.existsSync(worktreeDir));
+
+  // Machine 2: the resumed check restores the fix from the patch and verifies it.
+  const deps2 = createBatchDeps(ctx, "main", { model: "m" }, () => { throw new Error("must not fix again"); });
+  const verdict: any = await deps2.check(batch, worktreeDir);
+  assert.strictEqual(verdict.ok, true, JSON.stringify(verdict));
+  assert.strictEqual(fs.readFileSync(path.join(worktreeDir, "a.ts"), "utf-8"), "export const a = 2;\n");
+  assert.ok(events.includes("worktree_restored"));
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
