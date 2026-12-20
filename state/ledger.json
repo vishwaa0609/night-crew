@@ -162,7 +162,7 @@
     "status": "failed",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
-    "reason": "Rate-limit/quota error; shift stopped, batch left for a later run",
+    "reason": "false quota stop (fixed)",
     "gate": "ERROR",
     "attempts": 1,
     "updatedAt": "2026-12-20T09:56:42.417Z"
