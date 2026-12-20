@@ -3,9 +3,11 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { loadConfig } from './config.js';
 import { createContext } from './context.js';
-import { runNightShift } from './crew/night.js';
+import { runNightShift, quotaStoppedToday } from './crew/night.js';
 import { watchQualityGates } from './crew/gate-watch.js';
-import { writeMorningReport, summarizeNight, fallbackReport } from './crew/report.js';
+import { publishMorningReport } from './crew/morning.js';
+import { createCrewAgents, runCrewAgent } from './crew/agents.js';
+import { quotaDayTimeZone } from './crew/models.js';
 import { Ledger } from './state/ledger.js';
 import { RunLog, formatTimeline } from './state/runlog.js';
 import path from 'node:path';
@@ -102,56 +104,33 @@ async function main() {
         },
       });
     } else if (parsed.command === 'report') {
-      let config;
-      try {
-        config = loadConfig();
-      } catch (err: any) {
-        // Report can work with state dir if config is missing or partial, but loadConfig requires vars. Let's try loadConfig or fallback state dir
-        config = { STATE_DIR: process.env.STATE_DIR || 'state', SONAR_PROJECT_KEY: '', SONAR_ORG: '', TARGET_REPO: '', TARGET_DIR: '', GITHUB_TOKEN: '', OPENROUTER_API_KEY: '', GEMINI_API_KEY: '', SONAR_TOKEN: '' } as any;
-      }
-      const stateDir = config.STATE_DIR || 'state';
-      const ledger = new Ledger(path.join(stateDir, 'ledger.json'));
-      const runlog = new RunLog(path.join(stateDir, 'runlog.jsonl'));
-      ledger.load();
-      const entries = ledger.list();
-      const runlogEntries = runlog.read();
-
-      // issues before = first "issues_listed" count of the day from runlog
-      let issuesBefore = 0;
-      const issuesListedEvent = runlogEntries.find((e) => e.event === 'issues_listed');
-      if (issuesListedEvent && issuesListedEvent.detail) {
-        const m = issuesListedEvent.detail.match(/\d+/);
-        if (m) issuesBefore = Number.parseInt(m[0], 10);
-      }
-      let issuesAfter = issuesBefore; // fallback
-
-      const summary = summarizeNight(entries, runlogEntries, issuesBefore, issuesAfter);
-      
-      let configReal: any = {};
-      try {
-        configReal = loadConfig();
-      } catch {
-        // ignore
-      }
-
-      const reporterFn = async (sum: any) => fallbackReport(sum);
-      const ctx = {
-        reporter: reporterFn,
-        writeFile: async (p: string, content: string) => {
-          fs.mkdirSync(path.dirname(p), { recursive: true });
-          fs.writeFileSync(p, content, 'utf-8');
-        },
-        createIssue: async (title: string, body: string, labels: string[]) => {
-          // if github token available
-          if (configReal.GITHUB_TOKEN) {
-            // write issue via github client if needed
+      const config = loadConfig();
+      const ctx = await createContext(config);
+      const quotaTz = quotaDayTimeZone(config.NIGHT_CREW_MODELS.split(',')[0]);
+      const spent = quotaStoppedToday(config.STATE_DIR, new Date(), quotaTz);
+      const agents = createCrewAgents(ctx.router.id);
+      const result = await publishMorningReport({
+        ledgerEntries: ctx.ledger.list(),
+        runlogEntries: ctx.runlog.read(),
+        now: new Date(),
+        reporter: spent ? null : (factsJson) => runCrewAgent(ctx, agents.reporter, factsJson),
+        writeFile: (relPath, content) => {
+          for (const base of [process.cwd(), config.STATE_DIR]) {
+            const p = path.join(base, relPath);
+            fs.mkdirSync(path.dirname(p), { recursive: true });
+            fs.writeFileSync(p, content, 'utf-8');
           }
         },
-        runlog,
-      };
-
-      await writeMorningReport(ctx as any, summary);
-      console.log('Morning report written successfully.');
+        createIssue: async (title, body, labels) => {
+          try {
+            return await ctx.github.createIssue({ title, body, labels });
+          } catch {
+            return await ctx.github.createIssue({ title, body, labels: [] });
+          }
+        },
+        log: (event, detail) => ctx.runlog.append('reporter', event, detail),
+      });
+      console.log(`Morning report: ${result.path} (${result.byAgent ? 'Reporter agent' : 'facts only'})${result.issueUrl ? `, ${result.issueUrl}` : ''}`);
     } else if (parsed.command === 'log') {
       const stateDir = process.env.STATE_DIR || 'state';
       const runlog = new RunLog(path.join(stateDir, 'runlog.jsonl'));
