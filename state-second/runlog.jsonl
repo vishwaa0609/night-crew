@@ -90,3 +90,4 @@
 {"ts":"2026-12-21T10:24:44.580Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
 {"ts":"2026-12-21T10:24:44.581Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":6,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-21T10:24:47.051Z","agent":"verifier","event":"gate_passed","detail":"PR 1"}
+{"ts":"2026-12-21T10:58:49.920Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
