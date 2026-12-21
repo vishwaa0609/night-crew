@@ -25,8 +25,8 @@
     "prNumber": 6,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/6",
     "reason": "Review rejected: No test runs changed line(s) 17 of src/esbuild/esbuildPluginSvelte.ts; add a test that covers them",
-    "attempts": 5,
-    "updatedAt": "2026-12-21T04:55:32.340Z"
+    "attempts": 6,
+    "updatedAt": "2026-12-21T05:02:43.937Z"
   },
   {
     "key": "typescript:S7059:src/Elder.ts:a510f3048ff5",
