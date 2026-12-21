@@ -1,0 +1,15 @@
+[
+  {
+    "key": "typescript:S6671:src/validation/Validator.ts:707abd52d7fb",
+    "rule": "typescript:S6671",
+    "file": "src/validation/Validator.ts",
+    "issueKeys": [
+      "AaKYR7F1hXtqBrkfzocx"
+    ],
+    "status": "pr_opened",
+    "prNumber": 1,
+    "prUrl": "https://github.com/vishwaa0609/class-validator/pull/1",
+    "attempts": 1,
+    "updatedAt": "2026-12-21T11:39:36.305Z"
+  }
+]

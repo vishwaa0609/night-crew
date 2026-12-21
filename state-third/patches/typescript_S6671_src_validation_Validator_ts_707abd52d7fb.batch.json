@@ -1,0 +1,1 @@
+{"key":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb","rule":"typescript:S6671","file":"src/validation/Validator.ts","issues":[{"key":"AaKYR7F1hXtqBrkfzocx","rule":"typescript:S6671","severity":"MAJOR","type":"CODE_SMELL","message":"Expected the Promise rejection reason to be an Error.","file":"src/validation/Validator.ts","line":54,"effort":"5min"}]}

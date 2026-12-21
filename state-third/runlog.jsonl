@@ -1,0 +1,46 @@
+{"ts":"2026-12-21T11:37:42.415Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-21T11:37:42.421Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T11:37:42.860Z","agent":"scout","event":"issues_listed","detail":"Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)"}
+{"ts":"2026-12-21T11:37:43.900Z","agent":"scout","event":"night_plan","detail":"* **Execute batch immediately:** Address the single MAJOR issue in `src/validation/Validator.ts` (rule `typescript:S6671`).\n* **Low volume, high impact:** With only 1 issue in the queue, the entire batch can be resolved in a single, quick pass.\n* **Risk mitigation:** Fixing this MAJOR severity issue first prevents potential runtime or type-checking errors in the validation logic.\n* **Streamlined verification:** Run targeted TypeScript compilation and tests on `src/validation/Validator.ts` immediately after the fix to ensure correctness.\n* **Rapid completion:** The night plan requires no prioritization sequencing since only one batch is scheduled."}
+{"ts":"2026-12-21T11:37:43.904Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-21T11:37:43.905Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-21T11:37:43.907Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T11:37:43.912Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-21T11:37:43.915Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S6671:src/validation/Validator.ts:707abd52d7fb\"}"}
+{"ts":"2026-12-21T11:37:43.937Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T11:37:43.941Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-21T11:37:43.942Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S6671:src/validation/Validator.ts:707abd52d7fb\"}"}
+{"ts":"2026-12-21T11:38:15.270Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S6671:src/validation/Validator.ts:707abd52d7fb\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":8,\"costUsd\":0.016633,\"answer\":\"I have resolved the SonarQube [typescript:S6671] issue in `src/validation/Validator.ts` by ensuring `validateOrReject` rejects with an `Error` instance containing the validation errors as a property rather than rejecting with a bare array. I also updated the test suite in `test/functional/reject-val\"}"}
+{"ts":"2026-12-21T11:38:15.280Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T11:38:15.283Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-21T11:38:15.284Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S6671:src/validation/Validator.ts:707abd52d7fb\"}"}
+{"ts":"2026-12-21T11:38:26.511Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-21T11:39:31.547Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T11:39:31.551Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-21T11:39:31.555Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.398Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.398Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.398Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.398Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.398Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.399Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T11:39:32.400Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T11:39:32.404Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-21T11:39:32.405Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"typescript:S6671:src/validation/Validator.ts:707abd52d7fb\"}"}
+{"ts":"2026-12-21T11:39:36.288Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T11:39:36.292Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-21T11:39:36.293Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T11:39:36.303Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-21T11:39:36.306Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":51,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-21T11:39:37.629Z","agent":"verifier","event":"gate_pending","detail":"PR 1: Sonar API error: status 404 at /api/qualitygates/project_status"}
