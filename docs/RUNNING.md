@@ -15,6 +15,9 @@ Configure the following repository variables:
 - `SONAR_ORG`: SonarQube organization name.
 - `SONAR_PROJECT_KEY` (or repository variable `TARGET_SONAR_PROJECT_KEY` as referenced in workflow env): SonarQube project key.
 - `TARGET_REPO`: Full name of the target repository (e.g., `owner/repo`).
+- Optional second target, run right after the first in the same workflow run (one at a time, sharing the model key and its daily quota stop; its state lives in `state-second/` on the `crew-state` branch). It defaults to `vishwaa0609/class-transformer` and is skipped while that repo or its SonarQube project is missing. Override with:
+  - `TARGET2_REPO`, `TARGET2_SONAR_PROJECT_KEY`
+  - `TARGET2_INSTALL_COMMAND` (default `npm ci --legacy-peer-deps`), `TARGET2_TEST_COMMAND` (default `npx jest`), `TARGET2_TYPECHECK_COMMAND` (default `npx tsc --noEmit -p tsconfig.prod.cjs.json`)
 
 ## Triggering a Run by Hand
 You can trigger the Night Shift workflow manually from the GitHub Actions tab using `workflow_dispatch`:
@@ -25,7 +28,7 @@ You can trigger the Night Shift workflow manually from the GitHub Actions tab us
 - **Run Log**: `state/runlog.jsonl` records all execution steps and outcomes.
 - **Morning Report**: generated on the 03:00 UTC run (or a dispatch with `morning_report`), saved to `state/reports/` and posted as an issue on the target repo.
 - **Timeline**: `state/timeline.txt` tracks timeline progress across runs.
-- **Artifacts**: Each workflow run uploads `runlog.jsonl`, `report.md`, and `timeline.txt` as artifacts named `night-shift-<run_id>`.
+- **Artifacts**: Each workflow run uploads `runlog.jsonl`, `report.md`, and `timeline.txt` as artifacts named `night-shift-<run_id>-<target>`.
 
 ## Pull-the-Plug Test & Resiliency
 Night Crew is designed to be resilient against interruptions and crashes:
