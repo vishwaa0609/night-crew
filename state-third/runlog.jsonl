@@ -100,3 +100,5 @@
 {"ts":"2026-12-21T13:45:29.583Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-21T13:45:29.584Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":51,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
 {"ts":"2026-12-21T13:45:31.552Z","agent":"verifier","event":"gate_pending","detail":"PR 2: Sonar API error: status 404 at /api/qualitygates/project_status"}
+{"ts":"2026-12-21T14:04:57.611Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-21T14:05:01.078Z","agent":"verifier","event":"gate_failed","detail":"PR 2: new_reliability_rating = 3 (needs <= 1); PR closed, batch requeued"}
