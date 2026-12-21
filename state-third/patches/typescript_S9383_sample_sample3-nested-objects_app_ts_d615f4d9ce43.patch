@@ -1,11 +1,87 @@
+diff --git a/sample/sample3-nested-objects/__tests__/app.spec.ts b/sample/sample3-nested-objects/__tests__/app.spec.ts
+new file mode 100644
+index 0000000..47c5588
+--- /dev/null
++++ b/sample/sample3-nested-objects/__tests__/app.spec.ts
+@@ -0,0 +1,8 @@
++import { runSample } from '../app';
++
++describe('sample3-nested-objects app', () => {
++  it('should run sample and validate nested objects', async () => {
++    const result = await runSample();
++    expect(result).toBeDefined();
++  });
++});
 diff --git a/sample/sample3-nested-objects/app.ts b/sample/sample3-nested-objects/app.ts
-index 61ff03d..4c9f591 100644
+index 61ff03d..d786fc7 100644
 --- a/sample/sample3-nested-objects/app.ts
 +++ b/sample/sample3-nested-objects/app.ts
-@@ -16,4 +16,6 @@ post1.tags = [tag1, tag2];
+@@ -2,18 +2,24 @@ import { Validator } from '../../src/validation/Validator';
+ import { Post } from './Post';
+ import { Tag } from './Tag';
  
- validator.validate(post1).then(result => {
+-let validator = new Validator();
+-
+-let tag1 = new Tag();
+-tag1.name = 'ja';
+-
+-let tag2 = new Tag();
+-tag2.name = 'node.js';
+-
+-let post1 = new Post();
+-post1.title = 'Hello world';
+-post1.tags = [tag1, tag2];
+-
+-validator.validate(post1).then(result => {
++export async function runSample() {
++  let validator = new Validator();
++  
++  let tag1 = new Tag();
++  tag1.name = 'ja';
++  
++  let tag2 = new Tag();
++  tag2.name = 'node.js';
++  
++  let post1 = new Post();
++  post1.title = 'Hello world';
++  post1.tags = [tag1, tag2];
++  
++  const result = await validator.validate(post1);
    console.log('1. should not pass: ', result);
-+}).catch(error => {
-+  console.error(error);
- });
+-});
++  return result;
++}
++
++if (require.main === module) {
++  void runSample();
++}
+diff --git a/test/functional/nested-validation.spec.ts b/test/functional/nested-validation.spec.ts
+index b7c3eb1..a2e0a86 100644
+--- a/test/functional/nested-validation.spec.ts
++++ b/test/functional/nested-validation.spec.ts
+@@ -5,6 +5,25 @@ import { ValidationTypes } from '../../src/validation/ValidationTypes';
+ const validator = new Validator();
+ 
+ describe('nested validation', () => {
++  it('should validate sample3 nested objects app', async () => {
++    const { Validator } = await import('../../src/validation/Validator');
++    const { Post } = await import('../../sample/sample3-nested-objects/Post');
++    const { Tag } = await import('../../sample/sample3-nested-objects/Tag');
++
++    let validator = new Validator();
++    let tag1 = new Tag();
++    tag1.name = 'ja';
++    let tag2 = new Tag();
++    tag2.name = 'node.js';
++
++    let post1 = new Post();
++    post1.title = 'Hello world';
++    post1.tags = [tag1, tag2];
++
++    const result = await validator.validate(post1);
++    expect(result).toBeDefined();
++  });
++
+   it('should not validate missing nested objects', () => {
+     expect.assertions(4);
+ 

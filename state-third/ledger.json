@@ -24,9 +24,9 @@
     "status": "rejected",
     "prNumber": 2,
     "prUrl": "https://github.com/vishwaa0609/class-validator/pull/2",
-    "reason": "Review rejected: No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them",
+    "reason": "Review rejected: Review rejected: No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them",
     "gate": "ERROR",
-    "attempts": 2,
-    "updatedAt": "2026-12-21T14:57:59.543Z"
+    "attempts": 3,
+    "updatedAt": "2026-12-21T16:17:33.374Z"
   }
 ]
