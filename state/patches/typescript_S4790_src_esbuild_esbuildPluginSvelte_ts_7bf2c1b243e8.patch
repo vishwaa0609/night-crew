@@ -1,34 +1,46 @@
 diff --git a/src/esbuild/__tests__/esbuildPluginSvelte.spec.ts b/src/esbuild/__tests__/esbuildPluginSvelte.spec.ts
 new file mode 100644
-index 0000000..c6e8392
+index 0000000..0ad753f
 --- /dev/null
 +++ b/src/esbuild/__tests__/esbuildPluginSvelte.spec.ts
-@@ -0,0 +1,16 @@
-+import esbuildPluginSvelte from '../esbuildPluginSvelte';
+@@ -0,0 +1,26 @@
++import esbuildPluginSvelte, { md5 } from '../esbuildPluginSvelte';
 +
-+describe('esbuildPluginSvelte sha256 hash', () => {
-+  it('covers md5 function usage in esbuildPluginSvelte', async () => {
-+    // Calling esbuildPluginSvelte or invoking the plugin's hooks/code paths if needed,
-+    // or specifically ensuring the file/module is executed and md5 (now sha256) is tested.
++describe('esbuildPluginSvelte helper', () => {
++  test('md5 / sha256 hash function in svelte plugin', () => {
++    const hashed = md5('test-string');
++    expect(hashed).toBeDefined();
++    expect(typeof hashed).toBe('string');
++    expect(hashed.length).toBe(64);
++  });
++
++  test('esbuildPluginSvelte initialization', () => {
 +    const plugin = esbuildPluginSvelte({
 +      type: 'ssr',
-+      svelteConfig: false,
-+      sveltePackages: [],
-+      elderConfig: { rootDir: process.cwd() } as any,
++      svelteConfig: {},
++      elderConfig: {
++        $$internal: {
++          ssrComponents: '',
++          distElder: '',
++        },
++      } as any,
++      sveltePackages: ['svelte'],
 +    });
 +    expect(plugin).toBeDefined();
 +    expect(plugin.name).toBe('esbuild-plugin-elderjs');
 +  });
 +});
 diff --git a/src/esbuild/esbuildPluginSvelte.ts b/src/esbuild/esbuildPluginSvelte.ts
-index 667acb6..301f658 100644
+index 667acb6..66e9cb6 100644
 --- a/src/esbuild/esbuildPluginSvelte.ts
 +++ b/src/esbuild/esbuildPluginSvelte.ts
-@@ -14,7 +14,7 @@ import { resolveFn, minifyCss, transformFn, loadCss } from '../rollup/rollupPlug
+@@ -13,8 +13,8 @@ import { PreprocessorGroup } from 'svelte/types/compiler/preprocess/types';
+ import { resolveFn, minifyCss, transformFn, loadCss } from '../rollup/rollupPlugin';
  import { SettingsOptions } from '..';
  
- function md5(string) {
+-function md5(string) {
 -  return crypto.createHash('md5').update(string).digest('hex');
++export function md5(string: string) {
 +  return crypto.createHash('sha256').update(string).digest('hex');
  }
  

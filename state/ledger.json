@@ -21,12 +21,12 @@
     "issueKeys": [
       "AaKB5jSuOV2USCWVHLdh"
     ],
-    "status": "rejected",
-    "prNumber": 6,
-    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/6",
+    "status": "pr_opened",
+    "prNumber": 10,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/10",
     "reason": "Review rejected: No test runs changed line(s) 17 of src/esbuild/esbuildPluginSvelte.ts; add a test that covers them",
-    "attempts": 6,
-    "updatedAt": "2026-12-21T05:02:43.937Z"
+    "attempts": 7,
+    "updatedAt": "2026-12-21T05:09:51.462Z"
   },
   {
     "key": "typescript:S7059:src/Elder.ts:a510f3048ff5",
