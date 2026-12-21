@@ -6,6 +6,11 @@ export interface MorningFacts {
   windowStart: string;
   windowEnd: string;
   runs: number;
+  /** Shifts started by the schedule (unattended), and by hand (tests). Older log lines count as scheduled. */
+  scheduledRuns?: number;
+  manualRuns?: number;
+  /** Crew PRs still open (all time): Sonar's issue count only drops once they are merged. */
+  openCrewPrs?: number;
   /** Shifts that found no batch to try (every issue has a PR or is resting). */
   idleRuns?: number;
   issuesAtStart?: number;
@@ -88,6 +93,15 @@ export function collectMorningFacts(
 ): MorningFacts {
   const start = new Date(now.getTime() - hours * 3600 * 1000);
   const inWindow = (ts: string | undefined) => !!ts && new Date(ts) >= start && new Date(ts) <= now;
+  // Tag each event with what started its shift; rate-limit stops in runs started by hand (tests)
+  // are not the night's and are left out.
+  let trigger = 'schedule';
+  const manualTs = new Set<string>();
+  for (const e of runlog) {
+    if (e.event === 'shift_started') trigger = /\((workflow_dispatch|local)\)/.test(e.detail) ? 'manual' : 'schedule';
+    if (trigger === 'manual') manualTs.add(`${e.ts}|${e.event}`);
+  }
+  const isManual = (e: RunLogEntry) => manualTs.has(`${e.ts}|${e.event}`);
   const log = runlog.filter((e) => inWindow(e.ts));
   const entries = ledger.filter((e) => inWindow(e.updatedAt));
 
@@ -100,6 +114,9 @@ export function collectMorningFacts(
     windowStart: start.toISOString(),
     windowEnd: now.toISOString(),
     runs: log.filter((e) => e.event === 'shift_started').length,
+    scheduledRuns: log.filter((e) => e.event === 'shift_started' && !isManual(e)).length,
+    manualRuns: log.filter((e) => e.event === 'shift_started' && isManual(e)).length,
+    openCrewPrs: ledger.filter((e) => e.status === 'pr_opened' && e.prNumber).length,
     idleRuns: log.filter((e) => e.event === 'queue_empty').length,
     issuesAtStart: listed[0],
     issuesAtEnd: listed.at(-1),
@@ -113,14 +130,14 @@ export function collectMorningFacts(
       .filter((e) => e.status === 'failed')
       .map((e) => ({ rule: e.rule, file: e.file, reason: short(e.reason) })),
     quotaStops: log
-      .filter((e) => e.event === 'quota_stop' || e.event === 'quota_per_minute' || e.event === 'quota_marker')
+      .filter((e) => (e.event === 'quota_stop' || e.event === 'quota_per_minute' || e.event === 'quota_marker') && !isManual(e))
       .map((e) => `${e.ts.slice(11, 16)} UTC ${short(e.detail, 120)}`),
     tirion: {
       runs: fixes.length,
       toolCalls: fixes.reduce((n, f) => n + (Number(f.toolCalls) || 0), 0),
       costUsd: Math.round(costUsd * 10000) / 10000,
     },
-    timeline: log.filter((e) => TIMELINE_EVENTS.has(e.event)).slice(-40).map(timelineLine),
+    timeline: log.filter((e) => TIMELINE_EVENTS.has(e.event)).slice(-25).map(timelineLine),
   };
 }
 
@@ -135,7 +152,11 @@ function listOr(items: { rule: string; file: string; reason: string }[], empty: 
 
 /** The factual part of the report, built by code so the numbers are always right. */
 export function renderFacts(f: MorningFacts): string {
-  const out: string[] = [`## Pull requests (${f.prs.length})`];
+  const out: string[] = [];
+  if (f.runs > 0 && f.idleRuns === f.runs) {
+    out.push('> The crew had nothing to do in this window: every open issue already has a PR or is resting after 3 tries.', '');
+  }
+  out.push(`## Pull requests (${f.prs.length})`);
   if (f.prs.length === 0) {
     out.push('No pull requests opened in this window.');
   } else {
@@ -150,10 +171,10 @@ export function renderFacts(f: MorningFacts): string {
   out.push(
     '',
     '## Numbers',
-    `- Shifts run: ${f.runs}${f.idleRuns ? ` (${f.idleRuns} had nothing to try: every issue has a PR or is resting)` : ''}`,
-    `- Open Sonar issues: ${f.issuesAtStart ?? '?'} at the start, ${f.issuesAtEnd ?? '?'} at the end`,
+    `- Shifts run: ${f.runs}${f.manualRuns ? ` (${f.scheduledRuns} scheduled, ${f.manualRuns} started by hand for testing)` : ''}${f.idleRuns ? `; ${f.idleRuns} had nothing to try (every issue has a PR or is resting)` : ''}`,
+    `- Open Sonar issues: ${f.issuesAtStart ?? '?'} at the start, ${f.issuesAtEnd ?? '?'} at the end. The count only drops when a crew PR is merged${f.openCrewPrs ? `; ${f.openCrewPrs} crew PR(s) are waiting for review` : ''}.`,
     `- Tirion: ${f.tirion.runs} fixes attempted, ${f.tirion.toolCalls} tool calls, $${f.tirion.costUsd.toFixed(4)} at list price (free tier)`,
-    `- Rate-limit stops: ${f.quotaStops.length ? f.quotaStops.join('; ') : 'none'}`
+    `- Rate-limit stops in scheduled runs: ${f.quotaStops.length ? f.quotaStops.join('; ') : 'none'}`
   );
   out.push('', '## Timeline', '```', ...(f.timeline.length ? f.timeline : ['(no activity)']), '```');
   return out.join('\n');

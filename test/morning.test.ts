@@ -27,7 +27,7 @@ test('collectMorningFacts counts only the last 24 hours', () => {
   const f = collectMorningFacts(ledger, runlog, now);
   assert.strictEqual(f.runs, 1);
   assert.strictEqual(f.idleRuns, 1);
-  assert.ok(renderFacts(f).includes('(1 had nothing to try'));
+  assert.ok(renderFacts(f).includes('1 had nothing to try'));
   assert.strictEqual(f.issuesAtStart, 17);
   assert.strictEqual(f.issuesAtEnd, 16);
   assert.deepStrictEqual(f.prs.map((p) => [p.number, p.gate]), [[4, 'OK']]);
@@ -80,4 +80,25 @@ test('publishMorningReport writes the file, opens an issue and logs; an issue er
   assert.strictEqual(bad.issueUrl, undefined);
   assert.ok(events.some((e) => e.startsWith('report_issue_error 403')));
   assert.strictEqual(events.filter((e) => e.startsWith('report_published')).length, 2);
+});
+
+test('collectMorningFacts separates runs started by hand and leaves out their rate-limit stops', () => {
+  const now2 = new Date('2026-12-21T04:00:00Z');
+  const log: any[] = [
+    { ts: '2026-12-20T10:00:00Z', agent: 'crew', event: 'shift_started', detail: 'Night shift started (workflow_dispatch)' },
+    { ts: '2026-12-20T10:01:00Z', agent: 'tirion', event: 'quota_stop', detail: 'test-run stop' },
+    { ts: '2026-12-20T20:00:00Z', agent: 'crew', event: 'shift_started', detail: 'Night shift started (schedule)' },
+    { ts: '2026-12-20T20:00:01Z', agent: 'scout', event: 'queue_empty', detail: 'nothing' },
+  ];
+  const led: any[] = [{ key: 'k', rule: 'r', file: 'f', status: 'pr_opened', prNumber: 9, attempts: 1, updatedAt: '2026-12-01T00:00:00Z' }];
+  const f = collectMorningFacts(led, log, now2);
+  assert.strictEqual(f.scheduledRuns, 1);
+  assert.strictEqual(f.manualRuns, 1);
+  assert.strictEqual(f.quotaStops.length, 0);
+  assert.strictEqual(f.openCrewPrs, 1);
+  const md = renderFacts(f);
+  assert.ok(md.includes('1 scheduled, 1 started by hand for testing'));
+  assert.ok(md.includes('1 crew PR(s) are waiting for review'));
+  const idle = renderFacts(collectMorningFacts([], log.slice(2), now2));
+  assert.ok(idle.startsWith('> The crew had nothing to do'));
 });
