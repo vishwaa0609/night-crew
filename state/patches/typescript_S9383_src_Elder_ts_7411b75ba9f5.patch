@@ -1,0 +1,22 @@
+diff --git a/src/Elder.ts b/src/Elder.ts
+index ae5c86c..398571a 100644
+--- a/src/Elder.ts
++++ b/src/Elder.ts
+@@ -107,7 +107,7 @@ class Elder {
+     this.perf.start('startup');
+ 
+     // plugins are run first as they have routes, hooks, and shortcodes.
+-    plugins(this).then(async ({ pluginRoutes, pluginHooks, pluginShortcodes }) => {
++    void plugins(this).then(async ({ pluginRoutes, pluginHooks, pluginShortcodes }) => {
+       this.perf.start('startup.validations');
+       /**
+        * Finalize Routes
+@@ -244,7 +244,7 @@ class Elder {
+         settings: this.settings,
+       });
+ 
+-      this.runHook('customizeHooks', this).then(async () => {
++      void this.runHook('customizeHooks', this).then(async () => {
+         // we now have any customizations to the hookInterface.
+         // we need to rebuild runHook with these customizations.
+         this.runHook = prepareRunHook({
