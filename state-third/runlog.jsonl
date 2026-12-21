@@ -232,3 +232,4 @@
 {"ts":"2026-12-21T19:46:05.690Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
 {"ts":"2026-12-21T19:46:05.695Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-21T19:46:05.697Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":51,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-21T20:18:29.744Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
