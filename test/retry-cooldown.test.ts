@@ -20,3 +20,11 @@ test("shouldSkipBatch: after the attempt cap a batch rests, then gets more tries
   assert.strictEqual(shouldSkipBatch({ status: "failed", attempts: MAX_TOTAL_ATTEMPTS, updatedAt: hoursAgo(100) }, { now }), true);
   assert.strictEqual(shouldSkipBatch({ status: "failed", attempts: MAX_TOTAL_ATTEMPTS, updatedAt: hoursAgo(100) }, { now, retryAll: true }), false);
 });
+
+test("shiftStartedRecently: a backup slot runs only when the main slot was missed", async () => {
+  const { shiftStartedRecently } = await import("../src/crew/night.js");
+  const log = [{ ts: "2026-12-21T08:05:00Z", event: "shift_started" }, { ts: "2026-12-21T08:06:00Z", event: "shift_ended" }];
+  assert.strictEqual(shiftStartedRecently(log, new Date("2026-12-21T08:45:00Z"), 60), true);
+  assert.strictEqual(shiftStartedRecently(log, new Date("2026-12-21T09:10:00Z"), 60), false);
+  assert.strictEqual(shiftStartedRecently([], new Date("2026-12-21T08:45:00Z"), 60), false);
+});

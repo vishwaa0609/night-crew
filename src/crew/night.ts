@@ -16,6 +16,12 @@ export const RETRY_COOLDOWN_H = 12;
 export const MAX_TOTAL_ATTEMPTS = 6;
 /** Waits-and-retries of Tirion after a per-minute limit or a 503, per Tirion run. */
 export const RATE_LIMIT_RETRIES = 2;
+export const BACKUP_GAP_MIN = 60;
+
+export function shiftStartedRecently(log: { ts: string; event: string }[], now: Date, minutes: number): boolean {
+  const since = now.getTime() - minutes * 60 * 1000;
+  return log.some((e) => e.event === 'shift_started' && Date.parse(e.ts) >= since && Date.parse(e.ts) <= now.getTime());
+}
 
 export function shouldSkipBatch(
   entry: { status: string; attempts: number; updatedAt?: string } | undefined,
@@ -39,6 +45,8 @@ export interface RunNightShiftOptions {
   retryAll?: boolean;
   /** Only plan batches whose key contains this text (for a targeted test run started by hand). */
   only?: string;
+  /** A backup schedule slot: run only if no shift started in the last BACKUP_GAP_MIN minutes. */
+  backupSlot?: boolean;
 }
 
 export interface NightShiftStats {
@@ -353,9 +361,14 @@ export function applyBatchOutcome(ledger: any, stats: NightShiftStats, key: stri
 
 export async function runNightShift(
   ctx: NightCrewContext,
-  { until, maxBatches = 20, dryRun = false, retryAll = false, only }: RunNightShiftOptions = {}
+  { until, maxBatches = 20, dryRun = false, retryAll = false, only, backupSlot = false }: RunNightShiftOptions = {}
 ): Promise<{ stats: NightShiftStats; batchesAttempted: number }> {
   const { config, sonar, github, git, ledger, runlog, checkpoints, scoutAgent, now } = ctx;
+  if (backupSlot && shiftStartedRecently(runlog.read(), now(), BACKUP_GAP_MIN)) {
+    runlog.append('crew', 'backup_skipped', `Backup slot: a shift started in the last ${BACKUP_GAP_MIN} minutes, nothing to do`);
+    const idle: NightShiftStats = { issuesFound: 0, batchesPlanned: 0, batchesAttempted: 0, succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 };
+    return { stats: idle, batchesAttempted: 0 };
+  }
   const defaultBranch = await git.defaultBranch();
 
   // Say what started the shift, so the Morning Report can tell scheduled runs from runs started by hand.
