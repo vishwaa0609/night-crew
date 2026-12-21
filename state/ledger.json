@@ -105,10 +105,12 @@
     "issueKeys": [
       "AaKB5jQAOV2USCWVHLdV"
     ],
-    "status": "rejected",
+    "status": "pr_opened",
+    "prNumber": 14,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/14",
     "reason": "Review rejected: The Tirion fix modified non-flagged code (`trimmed[0] === '/'` string checks) instead of fixing the regular expression issue (`typescript:S8786`) on line 5 of `src/utils/normalizePrefix.ts`.",
-    "attempts": 3,
-    "updatedAt": "2026-12-19T13:17:35.275Z"
+    "attempts": 4,
+    "updatedAt": "2026-12-21T06:14:04.502Z"
   },
   {
     "key": "githubactions:S7637:.github/workflows/node.js.yml:77d8ba645be8",
