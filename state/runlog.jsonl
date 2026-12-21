@@ -1166,3 +1166,8 @@
 {"ts":"2026-12-20T22:42:51.359Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
 {"ts":"2026-12-20T22:42:52.111Z","agent":"scout","event":"night_plan","detail":"No planned batches were provided in the JSON list. Please provide the batch data to generate a night plan."}
 {"ts":"2026-12-20T22:42:52.112Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-21T00:35:56.970Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-21T00:35:56.977Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T00:35:57.342Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-21T00:35:59.673Z","agent":"scout","event":"night_plan","detail":"No planned batches were provided in the JSON list. Please provide the batch data to generate a night plan."}
+{"ts":"2026-12-21T00:35:59.673Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
