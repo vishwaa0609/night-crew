@@ -36,10 +36,10 @@
     "issueKeys": [
       "AaKB5jRfOV2USCWVHLdX"
     ],
-    "status": "failed",
-    "reason": "Rate-limit/quota error; shift stopped, batch left for a later run",
-    "attempts": 4,
-    "updatedAt": "2026-12-21T05:41:45.403Z"
+    "status": "rejected",
+    "reason": "Review rejected: The check results show multiple failing test suites (e.g. `src/routes/__tests__/routes.spec.ts`, `src/__tests__/Elder.spec.ts`, `src/plugins/__tests__/plugins.spec.ts`) with runtime errors like `ReferenceError: bootstrap is not defined` and broken test assertions.",
+    "attempts": 5,
+    "updatedAt": "2026-12-21T06:10:55.039Z"
   },
   {
     "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",
@@ -135,8 +135,9 @@
     "prNumber": 13,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/13",
     "reason": "Review rejected: The fix replaces direct function passing with `filter(Boolean)`, which does not correctly resolve rule `typescript:S7727` for arbitrary functions (or might change behavior/type checking if the original functions were not simple truthy checks). Specifically, rule `typescript:S7727` requires wrapping functions passed to `.filter(...)` in an arrow function (e.g. `x => fn(x)`) rather than passing built-ins like `Boolean` incorrectly or changing the predicate semantics.",
+    "gate": "OK",
     "attempts": 4,
-    "updatedAt": "2026-12-21T06:06:10.157Z"
+    "updatedAt": "2026-12-21T06:10:57.402Z"
   },
   {
     "key": "typescript:S8786:src/partialHydration/partialHydration.ts:724a6a4c41aa",
