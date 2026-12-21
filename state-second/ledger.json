@@ -11,7 +11,8 @@
     "prNumber": 1,
     "prUrl": "https://github.com/vishwaa0609/class-transformer/pull/1",
     "reason": "Review rejected: No test runs changed line(s) 220, 221, 222, 223, 224, 225 of test/functional/custom-transform.spec.ts; add a test that covers them",
+    "gate": "OK",
     "attempts": 2,
-    "updatedAt": "2026-12-21T10:11:00.747Z"
+    "updatedAt": "2026-12-21T10:24:47.052Z"
   }
 ]
