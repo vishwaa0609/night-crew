@@ -160,12 +160,12 @@
       "AaKB5jRfOV2USCWVHLda",
       "AaKB5jRfOV2USCWVHLdW"
     ],
-    "status": "rejected",
+    "status": "failed",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
-    "reason": "Review rejected: The diff was not provided or incomplete.",
+    "reason": "Provider busy (503/overloaded); batch left for a later run",
     "gate": "ERROR",
     "attempts": 4,
-    "updatedAt": "2026-12-21T05:51:50.218Z"
+    "updatedAt": "2026-12-21T05:56:05.962Z"
   }
 ]
