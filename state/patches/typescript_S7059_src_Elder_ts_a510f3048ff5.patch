@@ -1,15 +1,15 @@
 diff --git a/src/Elder.ts b/src/Elder.ts
-index ae5c86c..1d7458d 100644
+index ae5c86c..b0c17d8 100644
 --- a/src/Elder.ts
 +++ b/src/Elder.ts
 @@ -106,9 +106,13 @@ class Elder {
  
      this.perf.start('startup');
  
-+    this.initPlugins();
++    this.initializePlugins();
 +  }
 +
-+  async initPlugins() {
++  async initializePlugins() {
      // plugins are run first as they have routes, hooks, and shortcodes.
 -    plugins(this).then(async ({ pluginRoutes, pluginHooks, pluginShortcodes }) => {
 -      this.perf.start('startup.validations');
@@ -18,13 +18,16 @@ index ae5c86c..1d7458d 100644
        /**
         * Finalize Routes
         * Add in user routes
-@@ -363,8 +367,7 @@ class Elder {
+@@ -363,8 +367,10 @@ class Elder {
          }
  
          this.markBootstrapComplete(this);
 -      });
 -    });
++      } catch (err) {
++        console.error(err);
 +      }
++    })();
    }
  
    bootstrap() {
