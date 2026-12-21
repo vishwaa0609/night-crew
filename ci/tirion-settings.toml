@@ -23,3 +23,19 @@ capacity_retry_window_ms = 0
 [provider_profiles.openrouter.authentication.primary]
 source = "environment"
 name = "OPENROUTER_API_KEY"
+
+# Free tier allows 15 requests per minute. Background features each spend extra requests on the same
+# model (the Dec 21 RPM stop came after only 10 tool calls), so all of them are off.
+[decision_model]
+enabled = false
+[memory]
+enabled = false
+auto_save = false
+[routing]
+judge_enabled = false
+[session]
+auto_title = false
+prompt_suggestions = false
+suggest_plan = false
+[permissions]
+shell_advice_enabled = false

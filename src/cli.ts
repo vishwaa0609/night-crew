@@ -40,6 +40,7 @@ export function parseCliArgs(args: string[]) {
     'max-batches': { type: 'string' as const },
     'dry-run': { type: 'boolean' as const },
     'retry-all': { type: 'boolean' as const },
+    only: { type: 'string' as const },
   };
   const { values, positionals } = parseArgs({ args, options, allowPositionals: true });
 
@@ -80,6 +81,7 @@ async function main() {
         maxBatches,
         dryRun,
         retryAll,
+        only: parsed.only || undefined,
       });
       console.log(JSON.stringify(stats, null, 2));
     } else if (parsed.command === 'gates') {
