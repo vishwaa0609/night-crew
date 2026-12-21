@@ -401,3 +401,16 @@ test("skipBackupSlot logs and skips only when a shift started in the last hour",
   assert.deepStrictEqual(events, ["backup_skipped"]);
   assert.strictEqual(idleShift().batchesAttempted, 0);
 });
+
+test('describeIssues names issues in workflow files that the crew skips', async () => {
+  const { describeIssues } = await import('../src/crew/night.js');
+  assert.strictEqual(describeIssues([{ file: 'src/a.ts', rule: 'ts:S1' }]), 'Found 1 open issues');
+  assert.strictEqual(
+    describeIssues([
+      { file: 'src/a.ts', rule: 'ts:S1' },
+      { file: '.github/workflows/ci.yml', rule: 'githubactions:S7637' },
+      { file: '.github/workflows/cd.yml', rule: 'githubactions:S7637' },
+    ]),
+    'Found 3 open issues (2 in workflow files, skipped: githubactions:S7637)',
+  );
+});
