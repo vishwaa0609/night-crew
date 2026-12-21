@@ -16,6 +16,23 @@ export const RETRY_COOLDOWN_H = 12;
 export const MAX_TOTAL_ATTEMPTS = 6;
 /** Waits-and-retries of Tirion after a per-minute limit or a 503, per Tirion run. */
 export const RATE_LIMIT_RETRIES = 2;
+export const BACKUP_GAP_MIN = 60;
+
+/** On a backup slot, skip (and log it) when the main slot already ran a shift. */
+export function skipBackupSlot(runlog: { read(): any[]; append(a: string, e: string, d: string): void }, now: Date): boolean {
+  if (!shiftStartedRecently(runlog.read(), now, BACKUP_GAP_MIN)) return false;
+  runlog.append('crew', 'backup_skipped', `Backup slot: a shift started in the last ${BACKUP_GAP_MIN} minutes, nothing to do`);
+  return true;
+}
+
+export function idleShift(): { stats: NightShiftStats; batchesAttempted: number } {
+  return { stats: { issuesFound: 0, batchesPlanned: 0, batchesAttempted: 0, succeeded: 0, rejected: 0, failed: 0, prsOpened: 0 }, batchesAttempted: 0 };
+}
+
+export function shiftStartedRecently(log: { ts: string; event: string }[], now: Date, minutes: number): boolean {
+  const since = now.getTime() - minutes * 60 * 1000;
+  return log.some((e) => e.event === 'shift_started' && Date.parse(e.ts) >= since && Date.parse(e.ts) <= now.getTime());
+}
 
 export function shouldSkipBatch(
   entry: { status: string; attempts: number; updatedAt?: string } | undefined,
@@ -39,6 +56,8 @@ export interface RunNightShiftOptions {
   retryAll?: boolean;
   /** Only plan batches whose key contains this text (for a targeted test run started by hand). */
   only?: string;
+  /** A backup schedule slot: run only if no shift started in the last BACKUP_GAP_MIN minutes. */
+  backupSlot?: boolean;
 }
 
 export interface NightShiftStats {
@@ -353,9 +372,10 @@ export function applyBatchOutcome(ledger: any, stats: NightShiftStats, key: stri
 
 export async function runNightShift(
   ctx: NightCrewContext,
-  { until, maxBatches = 20, dryRun = false, retryAll = false, only }: RunNightShiftOptions = {}
+  { until, maxBatches = 20, dryRun = false, retryAll = false, only, backupSlot = false }: RunNightShiftOptions = {}
 ): Promise<{ stats: NightShiftStats; batchesAttempted: number }> {
   const { config, sonar, github, git, ledger, runlog, checkpoints, scoutAgent, now } = ctx;
+  if (backupSlot && skipBackupSlot(runlog, now())) return idleShift();
   const defaultBranch = await git.defaultBranch();
 
   // Say what started the shift, so the Morning Report can tell scheduled runs from runs started by hand.

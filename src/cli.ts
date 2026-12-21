@@ -41,6 +41,7 @@ export function parseCliArgs(args: string[]) {
     'dry-run': { type: 'boolean' as const },
     'retry-all': { type: 'boolean' as const },
     only: { type: 'string' as const },
+    'backup-slot': { type: 'boolean' as const },
   };
   const { values, positionals } = parseArgs({ args, options, allowPositionals: true });
 
@@ -82,6 +83,7 @@ async function main() {
         dryRun,
         retryAll,
         only: parsed.only || undefined,
+        backupSlot: parsed['backup-slot'] || false,
       });
       console.log(JSON.stringify(stats, null, 2));
     } else if (parsed.command === 'gates') {
