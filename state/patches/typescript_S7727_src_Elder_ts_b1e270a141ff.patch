@@ -1,0 +1,31 @@
+diff --git a/src/Elder.ts b/src/Elder.ts
+index ae5c86c..8e233ed 100644
+--- a/src/Elder.ts
++++ b/src/Elder.ts
+@@ -22,7 +22,7 @@ import {
+ } from './utils';
+ import { RoutesOptions } from './routes/types';
+ import { HookOptions } from './hooks/types';
+-import { ShortcodeDefs } from './shortcodes/types';
++import { ShortcodeDefs, ShortcodeDef } from './shortcodes/types';
+ import {
+   SettingsOptions,
+   QueryOptions,
+@@ -174,7 +174,7 @@ class Elder {
+       // validate hooks
+       this.hooks = [...elderJsHooks, ...pluginHooks, ...hooksJs]
+         .map((hook) => validateHook(hook))
+-        .filter(Boolean as any as ExcludesFalse);
++        .filter((x): x is HookOptions => Boolean(x));
+ 
+       if (this.settings.hooks.disable && this.settings.hooks.disable.length > 0) {
+         this.hooks = this.hooks.filter((h) => !this.settings.hooks.disable.includes(h.name));
+@@ -212,7 +212,7 @@ class Elder {
+       // validate shortcodes
+       this.shortcodes = [...elderJsShortcodes, ...pluginShortcodes, ...shortcodesJs]
+         .map((shortcode) => validateShortcode(shortcode))
+-        .filter(Boolean as any as ExcludesFalse);
++        .filter((x): x is ShortcodeDef => Boolean(x));
+ 
+       this.perf.end('startup.validations');
+ 

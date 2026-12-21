@@ -131,10 +131,12 @@
       "AaKB5jRfOV2USCWVHLdY",
       "AaKB5jRfOV2USCWVHLdZ"
     ],
-    "status": "rejected",
+    "status": "pr_opened",
+    "prNumber": 13,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/13",
     "reason": "Review rejected: The fix replaces direct function passing with `filter(Boolean)`, which does not correctly resolve rule `typescript:S7727` for arbitrary functions (or might change behavior/type checking if the original functions were not simple truthy checks). Specifically, rule `typescript:S7727` requires wrapping functions passed to `.filter(...)` in an arrow function (e.g. `x => fn(x)`) rather than passing built-ins like `Boolean` incorrectly or changing the predicate semantics.",
-    "attempts": 3,
-    "updatedAt": "2026-12-19T15:56:09.139Z"
+    "attempts": 4,
+    "updatedAt": "2026-12-21T06:06:10.157Z"
   },
   {
     "key": "typescript:S8786:src/partialHydration/partialHydration.ts:724a6a4c41aa",
