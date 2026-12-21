@@ -12,5 +12,18 @@
     "gate": "OK",
     "attempts": 1,
     "updatedAt": "2026-12-21T12:28:33.980Z"
+  },
+  {
+    "key": "typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43",
+    "rule": "typescript:S9383",
+    "file": "sample/sample3-nested-objects/app.ts",
+    "issueKeys": [
+      "AaKYR7F6hXtqBrkfzoc4"
+    ],
+    "status": "pr_opened",
+    "prNumber": 2,
+    "prUrl": "https://github.com/vishwaa0609/class-validator/pull/2",
+    "attempts": 1,
+    "updatedAt": "2026-12-21T13:45:29.584Z"
   }
 ]

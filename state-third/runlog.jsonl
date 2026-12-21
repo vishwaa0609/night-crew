@@ -46,3 +46,57 @@
 {"ts":"2026-12-21T11:39:37.629Z","agent":"verifier","event":"gate_pending","detail":"PR 1: Sonar API error: status 404 at /api/qualitygates/project_status"}
 {"ts":"2026-12-21T12:28:31.690Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
 {"ts":"2026-12-21T12:28:33.980Z","agent":"verifier","event":"gate_passed","detail":"PR 1"}
+{"ts":"2026-12-21T13:39:32.227Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-21T13:39:32.236Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T13:39:32.723Z","agent":"scout","event":"issues_listed","detail":"Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)"}
+{"ts":"2026-12-21T13:39:33.659Z","agent":"scout","event":"night_plan","detail":"* **Priority Order:** Process the single batch immediately since the workload is minimal (1 issue).\n* **Target File:** `sample/sample3-nested-objects/app.ts` is the sole file requiring attention.\n* **Severity Strategy:** Address the `MAJOR` severity issue first to prevent potential runtime or type inconsistencies in nested objects.\n* **Execution:** Apply the fix for rule `typescript:S9383` in one go.\n* **Verification:** Run a quick TypeScript compilation check on the modified file to ensure no regressions were introduced."}
+{"ts":"2026-12-21T13:39:33.666Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-21T13:39:33.667Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-21T13:39:33.669Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T13:39:33.673Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-21T13:39:33.677Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\"}"}
+{"ts":"2026-12-21T13:39:33.711Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T13:39:33.713Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-21T13:39:33.714Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\"}"}
+{"ts":"2026-12-21T13:39:38.376Z","agent":"crew","event":"rate_wait","detail":"Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 1 of 2"}
+{"ts":"2026-12-21T13:41:01.447Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":6,\"costUsd\":0.008539,\"answer\":\"Fixed the SonarQube [typescript:S9383] issue in `sample/sample3-nested-objects/app.ts` by adding a `.catch(...)` handler to the unawaited promise returned by `validator.validate(post1)`. Ran the test suite successfully (all 806 tests passed). Left changes uncommitted as requested.\"}"}
+{"ts":"2026-12-21T13:41:01.460Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T13:41:01.461Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-21T13:41:01.462Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\"}"}
+{"ts":"2026-12-21T13:41:19.480Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before Tirion's repair pass (tokens-per-minute limit)"}
+{"ts":"2026-12-21T13:42:24.545Z","agent":"fixer","event":"repair_started","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\",\"reasons\":[\"No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them\"]}"}
+{"ts":"2026-12-21T13:42:32.340Z","agent":"crew","event":"rate_wait","detail":"Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 1 of 2"}
+{"ts":"2026-12-21T13:44:03.163Z","agent":"fixer","event":"repair_result","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\",\"status\":\"succeeded\",\"toolCalls\":10,\"costUsd\":0.014889,\"answer\":\"I have wrapped up the task:\\n- Added a named export `runSample3` containing the logic in `sample/sample3-nested-objects/app.ts` so that its validation error/result lines are executed directly.\\n- Created/updated `test/functional/sample3-nested-objects.spec.ts` to call `runSample3()` directly, exercisi\"}"}
+{"ts":"2026-12-21T13:44:17.421Z","agent":"verifier","event":"repair_checked","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\",\"ok\":true,\"reasons\":[]}"}
+{"ts":"2026-12-21T13:44:17.421Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-21T13:45:22.477Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T13:45:22.480Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-21T13:45:22.485Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.650Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.650Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.650Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.650Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.650Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.650Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.650Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.650Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.650Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.651Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T13:45:25.652Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T13:45:25.654Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-21T13:45:25.655Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\"}"}
+{"ts":"2026-12-21T13:45:29.577Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T13:45:29.579Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-21T13:45:29.580Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T13:45:29.583Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-21T13:45:29.584Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":51,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-21T13:45:31.552Z","agent":"verifier","event":"gate_pending","detail":"PR 2: Sonar API error: status 404 at /api/qualitygates/project_status"}
