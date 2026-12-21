@@ -14,6 +14,8 @@ export const MAX_BATCH_ATTEMPTS = 3;
 /** After MAX_BATCH_ATTEMPTS, a batch rests this long, then gets more tries (with the last rejection as feedback). */
 export const RETRY_COOLDOWN_H = 12;
 export const MAX_TOTAL_ATTEMPTS = 6;
+/** Waits-and-retries of Tirion after a per-minute limit or a 503, per Tirion run. */
+export const RATE_LIMIT_RETRIES = 2;
 
 export function shouldSkipBatch(
   entry: { status: string; attempts: number; updatedAt?: string } | undefined,
@@ -129,6 +131,23 @@ export function createBatchDeps(
     }
   };
 
+  // A per-minute limit or a busy provider (503) passes in a minute: wait, then run Tirion again on the
+  // same batch, at most RATE_LIMIT_RETRIES times. Our code does the waiting (Tirion's own retries stay
+  // off), and a daily quota error is never retried: it stops the shift as before.
+  const runTirionWithWaits = async (batch: Batch, worktreeDir: string, task?: string) => {
+    for (let attempt = 0; ; attempt++) {
+      const res = await getFixerForModel(currentModelRef.model).fix(batch, worktreeDir, task);
+      const errText = fixErrorText(res.finalText);
+      const passing =
+        res.status !== 'succeeded' &&
+        ((isQuotaError(errText) && isPerMinuteLimit(errText)) || (!isQuotaError(errText) && isProviderBusyError(errText)));
+      if (!passing || attempt >= RATE_LIMIT_RETRIES) return res;
+      const wait = config.RATE_LIMIT_WAIT_S ?? 65;
+      runlog.append('crew', 'rate_wait', `Per-minute limit or busy provider on ${batch.key}; waiting ${wait}s, then retry ${attempt + 1} of ${RATE_LIMIT_RETRIES}`);
+      await sleep(wait * 1000);
+    }
+  };
+
   const repairOnce = async (batch: Batch, worktreeDir: string, reasons: string[], verify: () => Promise<any>) => {
     const gap = config.REVIEW_GAP_S ?? 0;
     if (gap > 0) {
@@ -136,7 +155,7 @@ export function createBatchDeps(
       await sleep(gap * 1000);
     }
     runlog.append('fixer', 'repair_started', JSON.stringify({ batchKey: batch.key, reasons }));
-    const res = await getFixerForModel(currentModelRef.model).fix(batch, worktreeDir, describeRepair(batch, reasons));
+    const res = await runTirionWithWaits(batch, worktreeDir, describeRepair(batch, reasons));
     const errText = fixErrorText(res.finalText);
     runlog.append('fixer', 'repair_result', JSON.stringify({
       batchKey: batch.key,
@@ -189,8 +208,7 @@ export function createBatchDeps(
         return earlier;
       }
       // One free model only. On a rate-limit/quota error: no retry, no model switch; the shift stops.
-      const currentFixer = getFixerForModel(currentModelRef.model);
-      const res = await currentFixer.fix(batch, worktreeDir);
+      const res = await runTirionWithWaits(batch, worktreeDir);
       // Judge rate limits on Tirion's error message only: its full result JSON holds token counts and
       // other numbers that can contain "429" by chance.
       const errText = fixErrorText(res.finalText);

@@ -14,6 +14,8 @@ export interface NightCrewConfig {
   TIRION_MAX_MODEL_REQUESTS: number;
   BATCH_GAP_S: number;
   REVIEW_GAP_S?: number;
+  /** Seconds to wait after a per-minute limit or a 503 before running Tirion again. */
+  RATE_LIMIT_WAIT_S?: number;
   TEST_COMMAND: string;
   TEST_COVERAGE?: string;
   STATE_DIR: string;
@@ -61,6 +63,7 @@ export function loadConfig(env = process.env): NightCrewConfig {
   const BATCH_GAP_S = env.BATCH_GAP_S !== undefined ? Number(env.BATCH_GAP_S) : 420;
   // Pause between Tirion's fix and the reviewer so one batch stays under the free tier's tokens-per-minute limit.
   const REVIEW_GAP_S = env.REVIEW_GAP_S !== undefined ? Number(env.REVIEW_GAP_S) : 65;
+  const RATE_LIMIT_WAIT_S = env.RATE_LIMIT_WAIT_S !== undefined ? Number(env.RATE_LIMIT_WAIT_S) : 65;
   const TEST_COMMAND = env.TEST_COMMAND || 'npm test';
   const TEST_COVERAGE = env.TEST_COVERAGE || '';
   const STATE_DIR = env.STATE_DIR || 'state';
@@ -81,6 +84,7 @@ export function loadConfig(env = process.env): NightCrewConfig {
     TIRION_MAX_MODEL_REQUESTS,
     BATCH_GAP_S,
     REVIEW_GAP_S,
+    RATE_LIMIT_WAIT_S,
     TEST_COMMAND,
     TEST_COVERAGE,
     STATE_DIR,
