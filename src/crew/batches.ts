@@ -127,7 +127,7 @@ export function isWorkflowFile(file: string): boolean {
 
 /** A check failure that Tirion can fix in one more pass over its own change. */
 export function isRepairable(reasons: string[]): boolean {
-  return reasons.length > 0 && reasons.every((r) => /^No test runs changed line|^Test command failed with exit code/.test(r));
+  return reasons.length > 0 && reasons.every((r) => /^No test runs changed line|^Test command failed with exit code|^Type check failed with exit code/.test(r));
 }
 
 /** Task for Tirion's second pass: its fix is still in the working tree; only the failed checks are to be fixed. */

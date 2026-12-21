@@ -17,6 +17,8 @@ export interface NightCrewConfig {
   /** Seconds to wait after a per-minute limit or a 503 before running Tirion again. */
   RATE_LIMIT_WAIT_S?: number;
   TEST_COMMAND: string;
+  /** Optional compile check run after the tests, for example "npx tsc --noEmit -p .". */
+  TYPECHECK_COMMAND?: string;
   TEST_COVERAGE?: string;
   STATE_DIR: string;
 }
@@ -86,6 +88,7 @@ export function loadConfig(env = process.env): NightCrewConfig {
     REVIEW_GAP_S,
     RATE_LIMIT_WAIT_S,
     TEST_COMMAND,
+    TYPECHECK_COMMAND: env.TYPECHECK_COMMAND || '',
     TEST_COVERAGE,
     STATE_DIR,
   };

@@ -196,3 +196,23 @@ test('verifyBatch rejects when coverage cannot be measured', async () => {
   });
   assert.strictEqual(noLines.ok, true);
 });
+
+test('verifyBatch rejects a change that passes the tests but does not compile', async () => {
+  const fakeGit = {
+    async changedFiles() { return ['src/target.ts']; },
+    async diffStats() { return { files: 1, added: 3, removed: 2 }; },
+    async onlyWhitespaceChanged() { return false; },
+  } as unknown as Git;
+  const ran: string[] = [];
+  const fakeExec: Exec = async (cmd, args) => {
+    ran.push([cmd, ...args].join(' '));
+    if (cmd === 'npx' && args[0] === 'tsc') return { code: 2, stdout: "src/Elder.ts(371,3): error TS1005: ',' expected.", stderr: '' };
+    return { code: 0, stdout: 'tests passed', stderr: '' };
+  };
+  const verdict = await verifyBatch({ batch, git: fakeGit, worktreeDir: '/w', exec: fakeExec, testCommand: 'npx jest', typecheckCommand: 'npx tsc --noEmit -p .' });
+  assert.strictEqual(verdict.ok, false);
+  assert.match(verdict.reasons[0], /^Type check failed with exit code 2: .*TS1005/);
+  assert.deepStrictEqual(ran, ['npx jest', 'npx tsc --noEmit -p .']);
+  const { isRepairable } = await import('../src/crew/batches.js');
+  assert.strictEqual(isRepairable(verdict.reasons), true);
+});

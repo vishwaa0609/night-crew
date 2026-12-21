@@ -265,6 +265,7 @@ export function createBatchDeps(
           worktreeDir,
           exec: ctx.exec,
           testCommand: config.TEST_COMMAND,
+          typecheckCommand: config.TYPECHECK_COMMAND ?? '',
           coverage: config.TEST_COVERAGE ?? '',
         });
       let verdict = await verify();

@@ -15,6 +15,7 @@ export async function verifyBatch({
   worktreeDir,
   exec,
   testCommand,
+  typecheckCommand = '',
   maxChangedLines = 150,
   coverage = '',
   measureCoverage = jestUncoveredLines,
@@ -24,6 +25,8 @@ export async function verifyBatch({
   worktreeDir: string;
   exec: Exec;
   testCommand: string;
+  /** Run after the tests. A test runner can transpile code that does not compile (ts-jest did). */
+  typecheckCommand?: string;
   maxChangedLines?: number;
   /** 'jest': every changed line of the batch file that holds code must be run by a test. */
   coverage?: string;
@@ -97,6 +100,19 @@ export async function verifyBatch({
       } catch (shellErr: any) {
         reasons.push(`Test command execution failed: ${err.message}`);
       }
+    }
+  }
+
+  // 4b. The change must compile.
+  if (reasons.length === 0 && typecheckCommand.trim()) {
+    const [cmd, ...args] = typecheckCommand.trim().split(/\s+/);
+    try {
+      const res = await exec(cmd, args, { cwd: worktreeDir });
+      if (res.code !== 0) {
+        reasons.push(`Type check failed with exit code ${res.code}: ${(res.stdout || res.stderr).slice(0, 2000)}`);
+      }
+    } catch (err: any) {
+      reasons.push(`Type check could not run: ${err.message}`);
     }
   }
 
