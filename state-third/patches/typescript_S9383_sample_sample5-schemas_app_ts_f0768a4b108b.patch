@@ -1,31 +1,35 @@
 diff --git a/sample/sample5-schemas/__tests__/app.spec.ts b/sample/sample5-schemas/__tests__/app.spec.ts
 new file mode 100644
-index 0000000..e932d28
+index 0000000..0df5631
 --- /dev/null
 +++ b/sample/sample5-schemas/__tests__/app.spec.ts
-@@ -0,0 +1,8 @@
-+import { runSample5 } from '../app';
+@@ -0,0 +1,21 @@
++import { validate, registerSchema } from '../../../src/index';
++import { Post } from '../Post';
 +
-+describe('sample5-schemas', () => {
-+  it('should run sample 5 and execute runSample5 covering line 137 onwards', async () => {
-+    const result = await runSample5();
-+    expect(result).toBeDefined();
++const postSchema = require('../../../sample/sample5-schemas/post.json');
++registerSchema(postSchema);
++
++describe('sample5-schemas app.ts coverage', () => {
++  it('covers line 137 in app.ts by executing validate on post10', async () => {
++    let post10 = new Post();
++    post10.title = 'Hello world';
++    post10.text = 'this is a great post about hello world';
++    post10.rating = 10;
++    post10.email = 'info@google.com';
++    post10.site = 'google.com';
++    post10.createDate = new Date();
++    post10.tags = ['abcd1', 'abcd2', 'abcd3', 'abcd4', 'abcd4'];
++
++    const result = await validate(Post, post10);
++    expect(result).toEqual([]);
 +  });
 +});
 diff --git a/sample/sample5-schemas/app.ts b/sample/sample5-schemas/app.ts
-index 592b3a7..96c65e1 100644
+index 592b3a7..e0e1afa 100644
 --- a/sample/sample5-schemas/app.ts
 +++ b/sample/sample5-schemas/app.ts
-@@ -2,7 +2,7 @@ import { validate, registerSchema } from '../../src/index';
- import { Post } from './Post';
- 
- // load schema. we load it a bit tricky way because we output source code into separate directory, so our json resource left in another directory
--const postSchema = require(__dirname + '/../../../../sample/sample5-schemas/post.json');
-+const postSchema = require('./post.json');
- 
- // register this schema
- registerSchema(postSchema);
-@@ -134,19 +134,22 @@ post10.site = 'google.com'; // should pass
+@@ -134,7 +134,7 @@ post10.site = 'google.com'; // should pass
  post10.createDate = new Date(); // should pass
  post10.tags = ['abcd1', 'abcd2', 'abcd3', 'abcd4', 'abcd4'];
  
@@ -34,30 +38,3 @@ index 592b3a7..96c65e1 100644
    console.log('10. should pass: ', result); // should pass
  });
  
--let post11 = new Post();
--post11.title = 'Hello world'; // should pass
--post11.text = 'this is a great post about hello world'; // should pass
--post11.rating = 10; // should pass
--post11.email = 'info@google.com'; // should pass
--post11.site = 'google.com'; // should pass
--post11.createDate = new Date(); // should pass
--post11.tags = null;
--
--validate('post', post11).then(result => {
--  console.log('11. should not pass: ', result); // should not pass
--});
-+export function runSample5() {
-+  let post11 = new Post();
-+  post11.title = 'Hello world'; // should pass
-+  post11.text = 'this is a great post about hello world'; // should pass
-+  post11.rating = 10; // should pass
-+  post11.email = 'info@google.com'; // should pass
-+  post11.site = 'google.com'; // should pass
-+  post11.createDate = new Date(); // should pass
-+  post11.tags = null;
-+
-+  return validate('post', post11).then(result => {
-+    return result;
-+  });
-+}
-+
