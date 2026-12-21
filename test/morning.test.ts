@@ -39,6 +39,7 @@ test('collectMorningFacts counts only the last 24 hours', () => {
   assert.ok(f.timeline.some((l) => l.includes('Tirion succeeded on typescript:S2871:src/a.ts (7 tool calls)')));
   assert.ok(f.timeline.some((l) => l.includes('shift ended: 1 PR, 1 rejected, 0 failed')));
   assert.ok(f.timeline.some((l) => l.includes('gate_passed: PR 4')));
+  assert.ok(!f.timeline.some((l) => l.includes('shift_started')));
 });
 
 test('renderFacts escapes table pipes and handles an empty night', () => {

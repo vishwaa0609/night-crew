@@ -72,6 +72,14 @@ function describeEvent(e: RunLogEntry): string {
   }
 }
 
+/** Shift start lines, and end lines of shifts that did nothing, only add noise to the timeline. */
+function isIdleShiftLine(e: RunLogEntry): boolean {
+  if (e.event === 'shift_started') return true;
+  if (e.event !== 'shift_ended') return false;
+  const d = parseJson(e.detail);
+  return !d.batchesAttempted && !d.prsOpened && !d.rejected && !d.failed;
+}
+
 function timelineLine(e: RunLogEntry): string {
   return `${e.ts.slice(11, 16)} UTC ${e.agent}: ${describeEvent(e)}`;
 }
@@ -137,7 +145,7 @@ export function collectMorningFacts(
       toolCalls: fixes.reduce((n, f) => n + (Number(f.toolCalls) || 0), 0),
       costUsd: Math.round(costUsd * 10000) / 10000,
     },
-    timeline: log.filter((e) => TIMELINE_EVENTS.has(e.event)).slice(-25).map(timelineLine),
+    timeline: log.filter((e) => TIMELINE_EVENTS.has(e.event) && !isIdleShiftLine(e)).slice(-25).map(timelineLine),
   };
 }
 
