@@ -25,8 +25,9 @@
     "prNumber": 10,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/10",
     "reason": "Review rejected: No test runs changed line(s) 17 of src/esbuild/esbuildPluginSvelte.ts; add a test that covers them",
+    "gate": "OK",
     "attempts": 7,
-    "updatedAt": "2026-12-21T05:09:51.462Z"
+    "updatedAt": "2026-12-21T05:33:58.220Z"
   },
   {
     "key": "typescript:S7059:src/Elder.ts:a510f3048ff5",
@@ -35,10 +36,10 @@
     "issueKeys": [
       "AaKB5jRfOV2USCWVHLdX"
     ],
-    "status": "rejected",
-    "reason": "Review rejected: Tirion failed to fix the issue due to a provider quota error (RESOURCE_EXHAUSTED).",
+    "status": "failed",
+    "reason": "Provider busy (503/overloaded); batch left for a later run",
     "attempts": 3,
-    "updatedAt": "2026-12-19T02:47:45.533Z"
+    "updatedAt": "2026-12-21T05:33:56.174Z"
   },
   {
     "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",

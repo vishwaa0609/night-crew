@@ -1,65 +1,35 @@
 # Night Crew Morning Report, 2026-12-21
 
-### TL;DR
-- Fixed typescript:S8786 in `src/partialHydration/partialHydration.ts` by opening pull request 7.
-- A human needs to review rejected fixes and quota stops, particularly for typescript:S9383 in `src/Elder.ts`.
-- Rate-limit and quota errors stopped the shift early, and PR 6 was closed by hand due to an untested code path on Node 22 for typescript:S4790 in `src/esbuild/esbuildPluginSvelte.ts`.
+## TL;DR
+- Fixed issues for pull request 10 and pull request 7.
+- Needs a human to look at the rejected review for `src/Elder.ts` (typescript:S9383).
+- Went wrong: a provider busy (503/overloaded) error occurred on `src/Elder.ts` (typescript:S7059), and a quota-stop error hit at 09:56 UTC.
 
-### What to review first
-- Pull request 7: Addresses typescript:S8786 in `src/partialHydration/partialHydration.ts` and passed the gate.
-- typescript:S9383 in `src/Elder.ts`: Rejected by reviewers because the diff was incomplete or missing changes for all issues.
-- typescript:S4790 in `src/esbuild/esbuildPluginSvelte.ts`: Failed because PR 6 was closed by hand since sha256 with outputLength throws on Node 22.
+## What to review first
+- **Pull Request 10**: Addresses rule `typescript:S4790` in `src/esbuild/esbuildPluginSvelte.ts`.
+- **Pull Request 7**: Addresses rule `typescript:S8786` in `src/partialHydration/partialHydration.ts`.
+- **Rejected fix for `src/Elder.ts`**: Rule `typescript:S9383` was rejected because the diff was incomplete or missing, leaving line 247 unaddressed.
 
-## Pull requests (1)
+## Pull requests (2)
 | PR | Rule | File | Quality gate |
 | --- | --- | --- | --- |
+| [#10](https://github.com/vishwaa0609/elderjs/pull/10) | `typescript:S4790` | `src/esbuild/esbuildPluginSvelte.ts` | OK |
 | [#7](https://github.com/vishwaa0609/elderjs/pull/7) | `typescript:S8786` | `src/partialHydration/partialHydration.ts` | OK |
 
 ## Rejected and why (1)
 - `typescript:S9383` in `src/Elder.ts`: Review rejected: The diff was not provided or incomplete, and only one issue out of two was addressed (line 110 was fixed, but line 247 was not or not properly…
 
 ## Failed, to retry (1)
-- `typescript:S4790` in `src/esbuild/esbuildPluginSvelte.ts`: PR 6 closed by hand: sha256 with outputLength throws on Node 22 (untested code path)
+- `typescript:S7059` in `src/Elder.ts`: Provider busy (503/overloaded); batch left for a later run
 
 ## Numbers
-- Shifts run: 26
-- Open Sonar issues: 17 at the start, 17 at the end
-- Tirion: 13 fixes attempted, 119 tool calls, $0.2031 at list price (free tier)
-- Rate-limit stops: 09:56 UTC Rate-limit/quota error on batch typescript:S9383:src/Elder.ts:7411b75ba9f5; stopping the shift with no retry; 09:56 UTC Wrote quota-stop-2026-12-20; later runs today make no model calls
+- Shifts run: 27 (26 scheduled, 1 started by hand for testing)
+- Open Sonar issues: 17 at the start, 17 at the end. The count only drops when a crew PR is merged; 6 crew PR(s) are waiting for review.
+- Tirion: 14 fixes attempted, 117 tool calls, $0.2008 at list price (free tier)
+- Rate-limit stops in scheduled runs: 09:56 UTC Rate-limit/quota error on batch typescript:S9383:src/Elder.ts:7411b75ba9f5; stopping the shift with no retry; 09:56 UTC Wrote quota-stop-2026-12-20; later runs today make no model calls
 
 ## Timeline
 ```
-09:38 UTC fixer: Tirion failed on typescript:S9383:src/Elder.ts (11 tool calls)
-09:39 UTC crew: shift_started: Night shift started
-09:39 UTC publisher: rejected typescript:S9383:src/Elder.ts: Review rejected: No files changed
-09:40 UTC crew: shift ended: 0 PR, 1 rejected, 0 failed
-09:45 UTC crew: shift_started: Night shift started
-09:46 UTC fixer: Tirion failed on typescript:S9383:src/Elder.ts (0 tool calls)
-09:46 UTC crew: shift ended: 0 PR, 0 rejected, 1 failed
-09:56 UTC crew: shift_started: Night shift started
-09:56 UTC tirion: quota_stop: Rate-limit/quota error on batch typescript:S9383:src/Elder.ts:7411b75ba9f5; stopping the shift with…
-09:56 UTC fixer: Tirion failed on typescript:S9383:src/Elder.ts (12 tool calls)
-09:56 UTC crew: shift ended: 0 PR, 0 rejected, 1 failed
-09:59 UTC crew: shift_started: Night shift started
-09:59 UTC fixer: Tirion failed on typescript:S9383:src/Elder.ts (1 tool calls)
-09:59 UTC crew: shift ended: 0 PR, 0 rejected, 1 failed
-10:03 UTC crew: shift_started: Night shift started
-10:03 UTC fixer: Tirion failed on typescript:S9383:src/Elder.ts (14 tool calls)
-10:03 UTC publisher: rejected typescript:S9383:src/Elder.ts: Review rejected: no files were changed by the agent to fix the promises issue.
-10:03 UTC crew: shift ended: 0 PR, 1 rejected, 0 failed
-11:16 UTC crew: shift_started: Night shift started
-11:16 UTC fixer: Tirion succeeded on typescript:S9383:src/Elder.ts (9 tool calls)
-11:18 UTC publisher: rejected typescript:S9383:src/Elder.ts: Review rejected: The diff was not provided or incomplete, and only one issue out of two was address…
-11:18 UTC crew: shift ended: 0 PR, 1 rejected, 0 failed
-13:22 UTC crew: shift_started: Night shift started
-13:22 UTC crew: shift ended: 0 PR, 0 rejected, 0 failed
-14:46 UTC crew: shift_started: Night shift started
-14:46 UTC crew: shift ended: 0 PR, 0 rejected, 0 failed
-15:58 UTC crew: shift_started: Night shift started
-15:58 UTC crew: shift ended: 0 PR, 0 rejected, 0 failed
-19:36 UTC crew: shift_started: Night shift started
-19:36 UTC crew: shift ended: 0 PR, 0 rejected, 0 failed
-21:22 UTC crew: shift_started: Night shift started
 21:22 UTC crew: shift ended: 0 PR, 0 rejected, 0 failed
 22:42 UTC crew: shift_started: Night shift started
 22:42 UTC crew: shift ended: 0 PR, 0 rejected, 0 failed
@@ -69,7 +39,23 @@
 02:24 UTC crew: shift ended: 0 PR, 0 rejected, 0 failed
 03:46 UTC crew: shift_started: Night shift started
 03:46 UTC crew: shift ended: 0 PR, 0 rejected, 0 failed
+04:55 UTC crew: shift_started: Night shift started
+04:55 UTC fixer: Tirion succeeded on typescript:S4790:src/esbuild/esbuildPluginSvelte.ts (11 tool calls)
+04:55 UTC publisher: rejected typescript:S4790:src/esbuild/esbuildPluginSvelte.ts: Review rejected: No test runs changed line(s) 17 of src/esbuild/esbuildPluginSvelte.ts; add a test …
+04:55 UTC crew: shift ended: 0 PR, 1 rejected, 0 failed
+05:00 UTC crew: shift_started: Night shift started
+05:01 UTC fixer: Tirion failed on typescript:S4790:src/esbuild/esbuildPluginSvelte.ts (12 tool calls)
+05:02 UTC publisher: rejected typescript:S4790:src/esbuild/esbuildPluginSvelte.ts: Review rejected: No test runs changed line(s) 17 of src/esbuild/esbuildPluginSvelte.ts; add a test …
+05:02 UTC crew: shift ended: 0 PR, 1 rejected, 0 failed
+05:06 UTC crew: shift_started: Night shift started
+05:06 UTC fixer: Tirion failed on typescript:S4790:src/esbuild/esbuildPluginSvelte.ts (12 tool calls)
+05:09 UTC publisher: publishing typescript:S4790:src/esbuild/esbuildPluginSvelte.ts
+05:09 UTC crew: shift ended: 1 PR, 0 rejected, 0 failed
+05:33 UTC crew: shift_started: Night shift started (workflow_dispatch)
+05:33 UTC fixer: Tirion failed on typescript:S7059:src/Elder.ts (0 tool calls)
+05:33 UTC crew: shift ended: 0 PR, 0 rejected, 1 failed
+05:33 UTC verifier: gate_passed: PR 10
 ```
 
 ---
-_Window: 2026-12-20T03:46:44.704Z to 2026-12-21T03:46:44.704Z. Summary written by the Omega Reporter agent; the sections below are computed from the ledger and run log._
+_Window: 2026-12-20T05:33:59.387Z to 2026-12-21T05:33:59.387Z. Summary written by the Omega Reporter agent; the sections below are computed from the ledger and run log._
