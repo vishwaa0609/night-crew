@@ -36,10 +36,12 @@
     "issueKeys": [
       "AaKB5jRfOV2USCWVHLdX"
     ],
-    "status": "rejected",
+    "status": "pr_opened",
+    "prNumber": 15,
+    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/15",
     "reason": "Review rejected: The diff changes `bootstrap()` to be `async` (returning a promise/async wrapper) at line 370, but the SonarQube issue specifies line 110 where the asynchronous operation `plugins(this)` is invoked inside the constructor. Making `bootstrap()` async does not refactor the asynchronous operation outside of the constructor.",
-    "attempts": 6,
-    "updatedAt": "2026-12-21T06:20:21.270Z"
+    "attempts": 7,
+    "updatedAt": "2026-12-21T06:30:04.464Z"
   },
   {
     "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",
