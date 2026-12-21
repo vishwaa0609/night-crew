@@ -91,7 +91,25 @@ export function planBatches(
   return rawBatches.slice(0, maxBatches);
 }
 
-export function describeBatch(batch: Batch): string {
+/** The flagged lines with a few lines around each, numbered, so Tirion can start editing without exploring. */
+export function codeExcerpt(source: string, lines: number[], context = 6, maxLines = 80): string {
+  const all = source.split('\n');
+  const keep = new Set<number>();
+  for (const l of lines) {
+    for (let i = Math.max(1, l - context); i <= Math.min(all.length, l + context); i++) keep.add(i);
+  }
+  const sorted = [...keep].sort((a, b) => a - b).slice(0, maxLines);
+  const out: string[] = [];
+  let prev = 0;
+  for (const n of sorted) {
+    if (prev && n > prev + 1) out.push('...');
+    out.push(`${String(n).padStart(4)}| ${all[n - 1]}`);
+    prev = n;
+  }
+  return out.join('\n');
+}
+
+export function describeBatch(batch: Batch, source?: string): string {
   const issueLines = batch.issues
     .map((iss) => {
       const lineStr = iss.line !== undefined ? ` line ${iss.line}:` : '';
@@ -100,7 +118,7 @@ export function describeBatch(batch: Batch): string {
     .join('\n');
 
   return `Fix exactly these SonarQube issues in ${batch.file} with the smallest safe change. Do not change behaviour. Touch no other source file; you may add or edit a test file. If no existing test runs the lines you change, add a small test that does. Run the project's tests.
-${issueLines}${batch.previousRejection ? `\nAn earlier attempt at this batch was rejected for this reason; do not repeat it: ${batch.previousRejection.slice(0, 500)}` : ''}`;
+${issueLines}${excerptBlock(batch, source)}${batch.previousRejection ? `\nAn earlier attempt at this batch was rejected for this reason; do not repeat it: ${batch.previousRejection.slice(0, 500)}` : ''}`;
 }
 
 export function isWorkflowFile(file: string): boolean {
@@ -117,4 +135,10 @@ export function describeRepair(batch: Batch, reasons: string[]): string {
   return `Your fix for ${batch.rule} in ${batch.file} is already in the working tree, but the checks rejected it:
 ${reasons.map((r) => `- ${r.slice(0, 600)}`).join('\n')}
 Keep the fix. Fix only what the checks report. For missing coverage, the test must actually execute the listed lines: importing the module or checking that a plugin object exists is not enough. Call the function that contains those lines with a real input and assert on its result. If that function is not exported, add a named export for it (do not change its behaviour) so the test can call it. Put the test in the module's existing test file, usually in a __tests__ folder next to it, or create one there. Do not change other source files. Run the project's tests.`;
+}
+
+function excerptBlock(batch: Batch, source?: string): string {
+  const lines = batch.issues.map((i) => i.line).filter((l): l is number => typeof l === 'number');
+  if (!source || lines.length === 0) return '';
+  return `\nThe flagged code in ${batch.file} (line numbers on the left; edit the file directly, no need to search for it):\n\`\`\`\n${codeExcerpt(source, lines)}\n\`\`\``;
 }

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   SubagentSupervisor,
   FileSubagentSessionStore,
@@ -235,7 +237,13 @@ export class TirionFixer {
   }
 
   async fix(batch: Batch, worktreeDir: string, task?: string): Promise<TirionOutcome> {
-    const taskText = task ?? describeBatch(batch);
+    let source: string | undefined;
+    try {
+      source = fs.readFileSync(path.join(worktreeDir, batch.file), 'utf-8');
+    } catch {
+      source = undefined;
+    }
+    const taskText = task ?? describeBatch(batch, source);
     const sandbox = new LocalSandbox({
       mode: 'local',
       root: worktreeDir,
