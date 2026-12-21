@@ -163,9 +163,9 @@
     "status": "rejected",
     "prNumber": 3,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/3",
-    "reason": "Review rejected: The diff was not provided or incomplete, and only one issue out of two was addressed (line 110 was fixed, but line 247 was not or not properly addressed).",
+    "reason": "Review rejected: The diff was not provided or incomplete.",
     "gate": "ERROR",
-    "attempts": 3,
-    "updatedAt": "2026-12-20T11:18:16.605Z"
+    "attempts": 4,
+    "updatedAt": "2026-12-21T05:51:50.218Z"
   }
 ]

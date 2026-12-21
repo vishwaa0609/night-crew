@@ -1381,3 +1381,38 @@
 {"ts":"2026-12-21T05:41:45.403Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.failed\",\"error\":\"Rate-limit/quota error; shift stopped, batch left for a later run\"}"}
 {"ts":"2026-12-21T05:41:45.403Z","agent":"crew","event":"quota_per_minute","detail":"Per-minute rate limit hit; shift stopped, no daily stop marker"}
 {"ts":"2026-12-21T05:41:45.403Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":0,\"failed\":1,\"prsOpened\":0}"}
+{"ts":"2026-12-21T05:49:54.650Z","agent":"crew","event":"shift_started","detail":"Night shift started (workflow_dispatch)"}
+{"ts":"2026-12-21T05:49:54.658Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T05:49:55.101Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-21T05:49:56.345Z","agent":"scout","event":"night_plan","detail":"Here is the night plan for the planned batch:\n\n* **Execute immediately:** Target the single planned batch for rule `typescript:S9383` in `src/Elder.ts`.\n* **Priority reasoning:** With only one batch and a `MAJOR` severity, it represents a straightforward, high-impact cleanup that minimizes risk of cascading errors.\n* **Scope management:** Address both issues in `src/Elder.ts` together in a single commit to maintain atomic changes for the file.\n* **Verification:** Run the TypeScript compiler and relevant unit tests immediately after the fix to ensure no regressions."}
+{"ts":"2026-12-21T05:49:56.352Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-21T05:49:56.353Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-21T05:49:56.355Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T05:49:56.359Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-21T05:49:56.362Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
+{"ts":"2026-12-21T05:49:56.388Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T05:49:56.392Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-21T05:49:56.393Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
+{"ts":"2026-12-21T05:50:29.097Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\",\"status\":\"failed\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":13,\"costUsd\":0.017632,\"answer\":\"{\\\"schema_version\\\":1,\\\"session_id\\\":\\\"sess_11e28cd37b04e902\\\",\\\"outcome\\\":{\\\"status\\\":\\\"incomplete\\\",\\\"reason\\\":\\\"step_limit\\\"},\\\"exit_code\\\":1,\\\"exit_classification\\\":\\\"incomplete\\\",\\\"turn_ids\\\":[\\\"turn-1\\\"],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"incomplete\\\":{\\\"reason\\\":\\\"step_limit\\\",\\\"had_tool_successes\\\":true},\\\"tools\\\":{\\\"calls\\\":13,\\\"success\"}"}
+{"ts":"2026-12-21T05:50:29.108Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T05:50:29.111Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-21T05:50:29.114Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\"}"}
+{"ts":"2026-12-21T05:50:42.875Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-21T05:51:47.914Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T05:51:47.920Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-21T05:51:47.928Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T05:51:50.195Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T05:51:50.195Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T05:51:50.195Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T05:51:50.195Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T05:51:50.195Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T05:51:50.196Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T05:51:50.196Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T05:51:50.197Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T05:51:50.201Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-21T05:51:50.204Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"typescript:S9383:src/Elder.ts:7411b75ba9f5\",\"reason\":\"Review rejected: The diff was not provided or incomplete.\"}"}
+{"ts":"2026-12-21T05:51:50.204Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T05:51:50.208Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-21T05:51:50.209Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T05:51:50.216Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-21T05:51:50.219Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
