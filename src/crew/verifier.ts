@@ -117,8 +117,9 @@ export async function verifyBatch({
   }
 
   // 5. Tests passing proves little when no test runs the changed code (a fix once crashed on a line
-  // no test reached). Require a test to run every changed line of the flagged file.
-  if (reasons.length === 0 && coverage === 'jest') {
+  // no test reached). Require a test to run every changed line of the flagged file. A flagged test
+  // file is the test itself: passing tests already show it runs, and coverage never counts it.
+  if (reasons.length === 0 && coverage === 'jest' && !isTestFile(batch.file)) {
     try {
       const changedLines = await git.changedLines(worktreeDir, batch.file);
       if (changedLines.length > 0) {
