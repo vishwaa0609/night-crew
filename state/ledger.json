@@ -36,12 +36,10 @@
     "issueKeys": [
       "AaKB5jRfOV2USCWVHLdX"
     ],
-    "status": "pr_opened",
-    "prNumber": 15,
-    "prUrl": "https://github.com/vishwaa0609/elderjs/pull/15",
-    "reason": "Review rejected: The diff changes `bootstrap()` to be `async` (returning a promise/async wrapper) at line 370, but the SonarQube issue specifies line 110 where the asynchronous operation `plugins(this)` is invoked inside the constructor. Making `bootstrap()` async does not refactor the asynchronous operation outside of the constructor.",
+    "status": "rejected",
+    "reason": "PR 15 closed by hand: passes the tests but does not compile (tsc TS1005 in src/Elder.ts, missing parenthesis)",
     "attempts": 7,
-    "updatedAt": "2026-12-21T06:30:04.464Z"
+    "updatedAt": "2026-12-21T06:32:32.905936Z"
   },
   {
     "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",
