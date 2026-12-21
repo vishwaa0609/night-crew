@@ -36,10 +36,10 @@
     "issueKeys": [
       "AaKB5jRfOV2USCWVHLdX"
     ],
-    "status": "rejected",
-    "reason": "Review rejected: No files changed, Tirion failed to modify any code.",
+    "status": "failed",
+    "reason": "Rate-limit/quota error; shift stopped, batch left for a later run",
     "attempts": 4,
-    "updatedAt": "2026-12-21T05:37:18.957Z"
+    "updatedAt": "2026-12-21T05:41:45.403Z"
   },
   {
     "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",
