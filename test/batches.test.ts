@@ -72,3 +72,15 @@ test('isRepairable accepts only test and coverage failures', async () => {
   assert.strictEqual(isRepairable(['Test command failed with exit code 1: x', 'Changed file b.ts is not batch file a.ts']), false);
   assert.strictEqual(isRepairable([]), false);
 });
+
+test('describeBatch shows the flagged lines with context when the source is given', async () => {
+  const { codeExcerpt } = await import('../src/crew/batches.js');
+  const src = Array.from({ length: 40 }, (_, i) => `line${i + 1}`).join('\n');
+  const ex = codeExcerpt(src, [5, 30], 2);
+  assert.ok(ex.includes('   5| line5') && ex.includes('   3| line3') && ex.includes('  32| line32'));
+  assert.ok(ex.includes('...'));
+  assert.ok(!ex.includes('line10'));
+  const batch = { key: 'k', rule: 'r', file: 'a.ts', issues: [{ key: 'i', rule: 'r', file: 'a.ts', line: 5, message: 'm' } as any] };
+  assert.match(describeBatch(batch, src), /flagged code in a\.ts[\s\S]*   5\| line5/);
+  assert.doesNotMatch(describeBatch(batch), /flagged code/);
+});
