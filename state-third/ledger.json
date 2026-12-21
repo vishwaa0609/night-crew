@@ -28,5 +28,17 @@
     "gate": "ERROR",
     "attempts": 3,
     "updatedAt": "2026-12-21T16:17:33.374Z"
+  },
+  {
+    "key": "typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b",
+    "rule": "typescript:S9383",
+    "file": "sample/sample5-schemas/app.ts",
+    "issueKeys": [
+      "AaKYR7F-hXtqBrkfzodZ"
+    ],
+    "status": "rejected",
+    "reason": "Review rejected: The test run failed because `sample/sample5-schemas/app.ts` failed during test suite execution due to an incorrect relative path when requiring `post.json`.",
+    "attempts": 1,
+    "updatedAt": "2026-12-21T19:46:05.697Z"
   }
 ]
