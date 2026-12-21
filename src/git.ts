@@ -57,6 +57,13 @@ export class Git {
     await this.run(['reset', '--soft', ref], dir);
   }
 
+  /** The uncommitted change as a unified diff (new files included), cut to `max` characters. */
+  async diffText(dir: string, max = 8000): Promise<string> {
+    await this.run(['add', '-A', '-N'], dir);
+    const res = await this.run(['diff', 'HEAD'], dir);
+    return res.stdout.length > max ? `${res.stdout.slice(0, max)}\n... (diff cut at ${max} characters)` : res.stdout;
+  }
+
   /** True when the uncommitted changes are only whitespace or line breaks. */
   async onlyWhitespaceChanged(dir: string): Promise<boolean> {
     const res = await this.run(['diff', 'HEAD', '--ignore-all-space', '--ignore-blank-lines', '--numstat'], dir);
