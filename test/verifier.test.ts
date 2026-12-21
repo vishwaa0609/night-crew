@@ -179,6 +179,15 @@ test('verifyBatch accepts a covered fix that also adds a test file', async () =>
   assert.deepStrictEqual(verdict.reasons, []);
 });
 
+test('verifyBatch does not ask for coverage of a flagged test file', async () => {
+  const testBatch = { ...batch, file: 'test/functional/custom-transform.spec.ts' };
+  const verdict = await verifyBatch({
+    batch: testBatch, git: gitWith(['test/functional/custom-transform.spec.ts']), worktreeDir: '/work', exec: passExec,
+    testCommand: 'npx jest', coverage: 'jest', measureCoverage: async () => { throw new Error('not called'); },
+  });
+  assert.deepStrictEqual(verdict.reasons, []);
+});
+
 test('verifyBatch rejects when coverage cannot be measured', async () => {
   const errored = await verifyBatch({
     batch, git: gitWith(['src/target.ts']), worktreeDir: '/work', exec: passExec, testCommand: 'npx jest',
