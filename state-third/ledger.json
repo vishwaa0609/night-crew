@@ -21,12 +21,12 @@
     "issueKeys": [
       "AaKYR7F6hXtqBrkfzoc4"
     ],
-    "status": "failed",
+    "status": "rejected",
     "prNumber": 2,
     "prUrl": "https://github.com/vishwaa0609/class-validator/pull/2",
-    "reason": "Quality gate failed on PR 2: new_reliability_rating = 3 (needs <= 1)",
+    "reason": "Review rejected: No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them",
     "gate": "ERROR",
-    "attempts": 1,
-    "updatedAt": "2026-12-21T14:05:01.078Z"
+    "attempts": 2,
+    "updatedAt": "2026-12-21T14:57:59.543Z"
   }
 ]

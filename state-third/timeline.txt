@@ -322,3 +322,157 @@
 13:45:31  verifier   gate_pending    PR 2: Sonar API error: status 404 at /api/qualitygates/project_status
 14:04:57  crew       backup_skipped  Backup slot: a shift started in the last 60 minutes, nothing to do
 14:05:01  verifier   gate_failed     PR 2: new_reliability_rating = 3 (needs <= 1); PR closed, batch requeued
+11:37:42  crew       shift_started     Night shift started (schedule)
+11:37:42  crew       sweep_stale       Swept 0 stale Tirion sessions
+11:37:42  scout      issues_listed     Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+11:37:43  scout      night_plan        * **Execute batch immediately:** Address the single MAJOR issue in `src/validation/Validator.ts` (rule `typescript:S6671`).
+* **Low volume, high impact:** With only 1 issue in the queue, the entire batch can be resolved in a single, quick pass.
+* **Risk mitigation:** Fixing this MAJOR severity issue first prevents potential runtime or type-checking errors in the validation logic.
+* **Streamlined verification:** Run targeted TypeScript compilation and tests on `src/validation/Validator.ts` immediately after the fix to ensure correctness.
+* **Rapid completion:** The night plan requires no prioritization sequencing since only one batch is scheduled.
+11:37:43  crew       workflow_event    {"kind":"workflow.started"}
+11:37:43  crew       workflow_event    {"kind":"workflow.step.started","step":"input","superstep":0}
+11:37:43  crew       workflow_event    {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+11:37:43  crew       workflow_event    {"kind":"workflow.step.started","step":"prepare","superstep":1}
+11:37:43  fixer      prepare           {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb"}
+11:37:43  crew       workflow_event    {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+11:37:43  crew       workflow_event    {"kind":"workflow.step.started","step":"fix","superstep":2}
+11:37:43  fixer      fix               {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb"}
+11:38:15  fixer      fix_result        {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":8,"costUsd":0.016633,"answer":"I have resolved the SonarQube [typescript:S6671] issue in `src/validation/Validator.ts` by ensuring `validateOrReject` rejects with an `Error` instance containing the validation errors as a property rather than rejecting with a bare array. I also updated the test suite in `test/functional/reject-val"}
+11:38:15  crew       workflow_event    {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+11:38:15  crew       workflow_event    {"kind":"workflow.step.started","step":"check","superstep":3}
+11:38:15  verifier   check             {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb"}
+11:38:26  crew       pacing_wait       Waiting 65s before the reviewer (tokens-per-minute limit)
+11:39:31  crew       workflow_event    {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+11:39:31  crew       workflow_event    {"kind":"workflow.step.started","step":"review","superstep":4}
+11:39:31  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event    {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+11:39:32  crew       workflow_event    {"kind":"workflow.step.started","step":"publish","superstep":5}
+11:39:32  publisher  publish           {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb"}
+11:39:36  crew       workflow_event    {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+11:39:36  crew       workflow_event    {"kind":"workflow.step.started","step":"final","superstep":6}
+11:39:36  crew       workflow_event    {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+11:39:36  crew       workflow_event    {"kind":"workflow.finished"}
+11:39:36  crew       shift_ended       {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":1,"rejected":0,"failed":0,"prsOpened":1}
+11:39:37  verifier   gate_pending      PR 1: Sonar API error: status 404 at /api/qualitygates/project_status
+12:28:31  crew       backup_skipped    Backup slot: a shift started in the last 60 minutes, nothing to do
+12:28:33  verifier   gate_passed       PR 1
+13:39:32  crew       shift_started     Night shift started (schedule)
+13:39:32  crew       sweep_stale       Swept 0 stale Tirion sessions
+13:39:32  scout      issues_listed     Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+13:39:33  scout      night_plan        * **Priority Order:** Process the single batch immediately since the workload is minimal (1 issue).
+* **Target File:** `sample/sample3-nested-objects/app.ts` is the sole file requiring attention.
+* **Severity Strategy:** Address the `MAJOR` severity issue first to prevent potential runtime or type inconsistencies in nested objects.
+* **Execution:** Apply the fix for rule `typescript:S9383` in one go.
+* **Verification:** Run a quick TypeScript compilation check on the modified file to ensure no regressions were introduced.
+13:39:33  crew       workflow_event    {"kind":"workflow.started"}
+13:39:33  crew       workflow_event    {"kind":"workflow.step.started","step":"input","superstep":0}
+13:39:33  crew       workflow_event    {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+13:39:33  crew       workflow_event    {"kind":"workflow.step.started","step":"prepare","superstep":1}
+13:39:33  fixer      prepare           {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+13:39:33  crew       workflow_event    {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+13:39:33  crew       workflow_event    {"kind":"workflow.step.started","step":"fix","superstep":2}
+13:39:33  fixer      fix               {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+13:39:38  crew       rate_wait         Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 1 of 2
+13:41:01  fixer      fix_result        {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":6,"costUsd":0.008539,"answer":"Fixed the SonarQube [typescript:S9383] issue in `sample/sample3-nested-objects/app.ts` by adding a `.catch(...)` handler to the unawaited promise returned by `validator.validate(post1)`. Ran the test suite successfully (all 806 tests passed). Left changes uncommitted as requested."}
+13:41:01  crew       workflow_event    {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+13:41:01  crew       workflow_event    {"kind":"workflow.step.started","step":"check","superstep":3}
+13:41:01  verifier   check             {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+13:41:19  crew       pacing_wait       Waiting 65s before Tirion's repair pass (tokens-per-minute limit)
+13:42:24  fixer      repair_started    {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","reasons":["No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them"]}
+13:42:32  crew       rate_wait         Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 1 of 2
+13:44:03  fixer      repair_result     {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"succeeded","toolCalls":10,"costUsd":0.014889,"answer":"I have wrapped up the task:\n- Added a named export `runSample3` containing the logic in `sample/sample3-nested-objects/app.ts` so that its validation error/result lines are executed directly.\n- Created/updated `test/functional/sample3-nested-objects.spec.ts` to call `runSample3()` directly, exercisi"}
+13:44:17  verifier   repair_checked    {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","ok":true,"reasons":[]}
+13:44:17  crew       pacing_wait       Waiting 65s before the reviewer (tokens-per-minute limit)
+13:45:22  crew       workflow_event    {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+13:45:22  crew       workflow_event    {"kind":"workflow.step.started","step":"review","superstep":4}
+13:45:22  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event    {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+13:45:25  crew       workflow_event    {"kind":"workflow.step.started","step":"publish","superstep":5}
+13:45:25  publisher  publish           {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+13:45:29  crew       workflow_event    {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+13:45:29  crew       workflow_event    {"kind":"workflow.step.started","step":"final","superstep":6}
+13:45:29  crew       workflow_event    {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+13:45:29  crew       workflow_event    {"kind":"workflow.finished"}
+13:45:29  crew       shift_ended       {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":1,"rejected":0,"failed":0,"prsOpened":1}
+13:45:31  verifier   gate_pending      PR 2: Sonar API error: status 404 at /api/qualitygates/project_status
+14:04:57  crew       backup_skipped    Backup slot: a shift started in the last 60 minutes, nothing to do
+14:05:01  verifier   gate_failed       PR 2: new_reliability_rating = 3 (needs <= 1); PR closed, batch requeued
+14:53:23  crew       shift_started     Night shift started (schedule)
+14:53:23  crew       sweep_stale       Swept 0 stale Tirion sessions
+14:53:24  scout      issues_listed     Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+14:53:25  scout      night_plan_error  Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete..
+14:53:25  crew       workflow_event    {"kind":"workflow.started"}
+14:53:25  crew       workflow_event    {"kind":"workflow.step.started","step":"input","superstep":0}
+14:53:25  crew       workflow_event    {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+14:53:25  crew       workflow_event    {"kind":"workflow.step.started","step":"prepare","superstep":1}
+14:53:25  fixer      prepare           {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+14:53:25  crew       workflow_event    {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+14:53:25  crew       workflow_event    {"kind":"workflow.step.started","step":"fix","superstep":2}
+14:53:25  fixer      fix               {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+14:53:46  fixer      fix_result        {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":10,"costUsd":0.017862,"answer":"I have successfully fixed the SonarQube S9383 issue in `sample/sample3-nested-objects/app.ts` by adding a `.catch(...)` handler to the floating `validator.validate(post1)` promise chain. All tests passed successfully, and the change has been committed as requested."}
+14:53:46  crew       workflow_event    {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+14:53:46  crew       workflow_event    {"kind":"workflow.step.started","step":"check","superstep":3}
+14:53:46  verifier   check             {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+14:54:00  crew       pacing_wait       Waiting 65s before Tirion's repair pass (tokens-per-minute limit)
+14:55:05  fixer      repair_started    {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","reasons":["No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them"]}
+14:55:13  crew       rate_wait         Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 1 of 2
+14:56:27  crew       rate_wait         Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 2 of 2
+14:57:33  fixer      repair_result     {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"failed","toolCalls":0,"answer":"{\"schema_version\":1,\"session_id\":\"sess_c03775f955b68126\",\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"auto-approve-ask\",\"auto_approved\":0,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":","error":"provider request failed: Google rejected request (UNAVAILABLE): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; gave up after 1 request over 1s; try again later"}
+14:57:45  verifier   repair_checked    {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","ok":false,"reasons":["No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them"]}
+14:57:45  crew       workflow_event    {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+14:57:45  crew       workflow_event    {"kind":"workflow.step.started","step":"review","superstep":4}
+14:57:45  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event    {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+14:57:59  crew       workflow_event    {"kind":"workflow.step.started","step":"publish","superstep":5}
+14:57:59  publisher  reject            {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","reason":"Review rejected: No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them"}
+14:57:59  crew       workflow_event    {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+14:57:59  crew       workflow_event    {"kind":"workflow.step.started","step":"final","superstep":6}
+14:57:59  crew       workflow_event    {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+14:57:59  crew       workflow_event    {"kind":"workflow.finished"}
+14:57:59  crew       shift_ended       {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":1,"failed":0,"prsOpened":0}

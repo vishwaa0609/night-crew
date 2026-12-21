@@ -1,60 +1,11 @@
 diff --git a/sample/sample3-nested-objects/app.ts b/sample/sample3-nested-objects/app.ts
-index 61ff03d..c088faa 100644
+index 61ff03d..4c9f591 100644
 --- a/sample/sample3-nested-objects/app.ts
 +++ b/sample/sample3-nested-objects/app.ts
-@@ -2,18 +2,26 @@ import { Validator } from '../../src/validation/Validator';
- import { Post } from './Post';
- import { Tag } from './Tag';
+@@ -16,4 +16,6 @@ post1.tags = [tag1, tag2];
  
--let validator = new Validator();
-+export function runSample3() {
-+  let validator = new Validator();
- 
--let tag1 = new Tag();
--tag1.name = 'ja';
-+  let tag1 = new Tag();
-+  tag1.name = 'ja';
- 
--let tag2 = new Tag();
--tag2.name = 'node.js';
-+  let tag2 = new Tag();
-+  tag2.name = 'node.js';
- 
--let post1 = new Post();
--post1.title = 'Hello world';
--post1.tags = [tag1, tag2];
-+  let post1 = new Post();
-+  post1.title = '';
-+  post1.tags = [tag1, tag2];
- 
--validator.validate(post1).then(result => {
--  console.log('1. should not pass: ', result);
--});
-+  return validator.validate(post1).then(result => {
-+    console.log('1. should not pass: ', result);
-+    return result;
-+  }).catch(error => {
-+    console.log('1. error: ', error);
-+    throw error;
-+  });
-+}
-+
-+runSample3();
-diff --git a/test/functional/sample3-nested-objects.spec.ts b/test/functional/sample3-nested-objects.spec.ts
-new file mode 100644
-index 0000000..9b38781
---- /dev/null
-+++ b/test/functional/sample3-nested-objects.spec.ts
-@@ -0,0 +1,12 @@
-+import { Validator } from '../../src/validation/Validator';
-+import { runSample3 } from '../../sample/sample3-nested-objects/app';
-+
-+describe('sample3-nested-objects', () => {
-+  it('should execute lines 19 and 20 in app.ts by calling runSample3 and catching/handling error or result', async () => {
-+    try {
-+      await runSample3();
-+    } catch (e) {
-+      expect(e).toBeDefined();
-+    }
-+  });
-+});
+ validator.validate(post1).then(result => {
+   console.log('1. should not pass: ', result);
++}).catch(error => {
++  console.error(error);
+ });

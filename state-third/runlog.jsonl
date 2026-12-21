@@ -102,3 +102,45 @@
 {"ts":"2026-12-21T13:45:31.552Z","agent":"verifier","event":"gate_pending","detail":"PR 2: Sonar API error: status 404 at /api/qualitygates/project_status"}
 {"ts":"2026-12-21T14:04:57.611Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
 {"ts":"2026-12-21T14:05:01.078Z","agent":"verifier","event":"gate_failed","detail":"PR 2: new_reliability_rating = 3 (needs <= 1); PR closed, batch requeued"}
+{"ts":"2026-12-21T14:53:23.773Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-21T14:53:23.780Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T14:53:24.340Z","agent":"scout","event":"issues_listed","detail":"Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)"}
+{"ts":"2026-12-21T14:53:25.604Z","agent":"scout","event":"night_plan_error","detail":"Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.."}
+{"ts":"2026-12-21T14:53:25.609Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-21T14:53:25.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-21T14:53:25.612Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T14:53:25.621Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-21T14:53:25.624Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\"}"}
+{"ts":"2026-12-21T14:53:25.649Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T14:53:25.651Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-21T14:53:25.652Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\"}"}
+{"ts":"2026-12-21T14:53:46.568Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":10,\"costUsd\":0.017862,\"answer\":\"I have successfully fixed the SonarQube S9383 issue in `sample/sample3-nested-objects/app.ts` by adding a `.catch(...)` handler to the floating `validator.validate(post1)` promise chain. All tests passed successfully, and the change has been committed as requested.\"}"}
+{"ts":"2026-12-21T14:53:46.579Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T14:53:46.580Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-21T14:53:46.581Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\"}"}
+{"ts":"2026-12-21T14:54:00.537Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before Tirion's repair pass (tokens-per-minute limit)"}
+{"ts":"2026-12-21T14:55:05.602Z","agent":"fixer","event":"repair_started","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\",\"reasons\":[\"No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them\"]}"}
+{"ts":"2026-12-21T14:55:13.584Z","agent":"crew","event":"rate_wait","detail":"Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 1 of 2"}
+{"ts":"2026-12-21T14:56:27.136Z","agent":"crew","event":"rate_wait","detail":"Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 2 of 2"}
+{"ts":"2026-12-21T14:57:33.920Z","agent":"fixer","event":"repair_result","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\",\"status\":\"failed\",\"toolCalls\":0,\"answer\":\"{\\\"schema_version\\\":1,\\\"session_id\\\":\\\"sess_c03775f955b68126\\\",\\\"outcome\\\":{\\\"status\\\":\\\"failed\\\"},\\\"exit_code\\\":1,\\\"exit_classification\\\":\\\"failure\\\",\\\"tools\\\":{\\\"calls\\\":0,\\\"successes\\\":0,\\\"errors\\\":0,\\\"denials\\\":0},\\\"permissions\\\":{\\\"mode\\\":\\\"auto-approve-ask\\\",\\\"auto_approved\\\":0,\\\"denied\\\":0},\\\"usage\\\":{\\\"pricing_status\\\":[{\\\"provider\\\":\",\"error\":\"provider request failed: Google rejected request (UNAVAILABLE): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; gave up after 1 request over 1s; try again later\"}"}
+{"ts":"2026-12-21T14:57:45.038Z","agent":"verifier","event":"repair_checked","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\",\"ok\":false,\"reasons\":[\"No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them\"]}"}
+{"ts":"2026-12-21T14:57:45.048Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T14:57:45.050Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-21T14:57:45.054Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.530Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.530Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.530Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.530Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.530Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.530Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.530Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.531Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.531Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T14:57:59.535Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T14:57:59.536Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-21T14:57:59.537Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43\",\"reason\":\"Review rejected: No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them\"}"}
+{"ts":"2026-12-21T14:57:59.538Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T14:57:59.539Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-21T14:57:59.540Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T14:57:59.542Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-21T14:57:59.544Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":51,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
