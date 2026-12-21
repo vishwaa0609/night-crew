@@ -330,7 +330,8 @@ export async function runNightShift(
   const { config, sonar, github, git, ledger, runlog, checkpoints, scoutAgent, now } = ctx;
   const defaultBranch = await git.defaultBranch();
 
-  runlog.append('crew', 'shift_started', 'Night shift started');
+  // Say what started the shift, so the Morning Report can tell scheduled runs from runs started by hand.
+  runlog.append('crew', 'shift_started', `Night shift started (${process.env.GITHUB_EVENT_NAME || 'local'})`);
 
   const quotaTz = quotaDayTimeZone(parseModelList(config.NIGHT_CREW_MODELS)[0]);
   if (quotaStoppedToday(config.STATE_DIR, now(), quotaTz)) {
@@ -495,7 +496,8 @@ export async function runNightShift(
     severity: b.issues[0]?.severity || 'MAJOR',
   }));
 
-  try {
+  // An empty plan needs no model request.
+  if (planSummary.length > 0) try {
     const scoutRunContent = await runCrewAgent(ctx, scoutAgent, JSON.stringify(planSummary));
     runlog.append('scout', 'night_plan', scoutRunContent);
   } catch (err: any) {
