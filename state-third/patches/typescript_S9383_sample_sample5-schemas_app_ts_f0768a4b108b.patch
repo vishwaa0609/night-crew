@@ -1,40 +1,52 @@
 diff --git a/sample/sample5-schemas/__tests__/app.spec.ts b/sample/sample5-schemas/__tests__/app.spec.ts
 new file mode 100644
-index 0000000..0df5631
+index 0000000..88a5bce
 --- /dev/null
 +++ b/sample/sample5-schemas/__tests__/app.spec.ts
-@@ -0,0 +1,21 @@
-+import { validate, registerSchema } from '../../../src/index';
-+import { Post } from '../Post';
+@@ -0,0 +1,8 @@
++import { runSample10 } from '../app';
 +
-+const postSchema = require('../../../sample/sample5-schemas/post.json');
-+registerSchema(postSchema);
-+
-+describe('sample5-schemas app.ts coverage', () => {
-+  it('covers line 137 in app.ts by executing validate on post10', async () => {
-+    let post10 = new Post();
-+    post10.title = 'Hello world';
-+    post10.text = 'this is a great post about hello world';
-+    post10.rating = 10;
-+    post10.email = 'info@google.com';
-+    post10.site = 'google.com';
-+    post10.createDate = new Date();
-+    post10.tags = ['abcd1', 'abcd2', 'abcd3', 'abcd4', 'abcd4'];
-+
-+    const result = await validate(Post, post10);
++describe('sample5-schemas app', () => {
++  it('should execute runSample10 covering lines 137', async () => {
++    const result = await runSample10();
 +    expect(result).toEqual([]);
 +  });
 +});
 diff --git a/sample/sample5-schemas/app.ts b/sample/sample5-schemas/app.ts
-index 592b3a7..e0e1afa 100644
+index 592b3a7..173e4df 100644
 --- a/sample/sample5-schemas/app.ts
 +++ b/sample/sample5-schemas/app.ts
-@@ -134,7 +134,7 @@ post10.site = 'google.com'; // should pass
- post10.createDate = new Date(); // should pass
- post10.tags = ['abcd1', 'abcd2', 'abcd3', 'abcd4', 'abcd4'];
- 
--validate('post', post10).then(result => {
-+void validate('post', post10).then(result => {
-   console.log('10. should pass: ', result); // should pass
+@@ -125,18 +125,21 @@ validate('post', post9).then(result => {
+   console.log('9. should not pass: ', result); // should not pass
  });
  
+-let post10 = new Post();
+-post10.title = 'Hello world'; // should pass
+-post10.text = 'this is a great post about hello world'; // should pass
+-post10.rating = 10; // should pass
+-post10.email = 'info@google.com'; // should pass
+-post10.site = 'google.com'; // should pass
+-post10.createDate = new Date(); // should pass
+-post10.tags = ['abcd1', 'abcd2', 'abcd3', 'abcd4', 'abcd4'];
+-
+-validate('post', post10).then(result => {
+-  console.log('10. should pass: ', result); // should pass
+-});
++export function runSample10() {
++  let post10 = new Post();
++  post10.title = 'Hello world'; // should pass
++  post10.text = 'this is a great post about hello world'; // should pass
++  post10.rating = 10; // should pass
++  post10.email = 'info@google.com'; // should pass
++  post10.site = 'google.com'; // should pass
++  post10.createDate = new Date(); // should pass
++  post10.tags = ['abcd1', 'abcd2', 'abcd3', 'abcd4', 'abcd4'];
++  
++  return validate('post', post10).then(result => {
++    console.log('10. should pass: ', result); // should pass
++    return result;
++  });
++}
+ 
+ let post11 = new Post();
+ post11.title = 'Hello world'; // should pass

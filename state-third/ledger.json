@@ -37,8 +37,8 @@
       "AaKYR7F-hXtqBrkfzodZ"
     ],
     "status": "rejected",
-    "reason": "Review rejected: The test run failed because `sample/sample5-schemas/__tests__/app.spec.ts` failed during test suite execution (`TS2769: No overload matches this call` when calling `validate(Post, post10)` instead of `validate('post', post10)`).",
-    "attempts": 2,
-    "updatedAt": "2026-12-21T21:19:37.858Z"
+    "reason": "Review rejected: The test run failed because `sample/sample5-schemas/__tests__/app.spec.ts` failed to find `post.json` due to incorrect relative paths when executing tests from the worktree root.",
+    "attempts": 3,
+    "updatedAt": "2026-12-21T22:43:39.711Z"
   }
 ]
