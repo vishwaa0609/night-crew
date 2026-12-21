@@ -28,3 +28,17 @@ test("shiftStartedRecently: a backup slot runs only when the main slot was misse
   assert.strictEqual(shiftStartedRecently(log, new Date("2026-12-21T09:10:00Z"), 60), false);
   assert.strictEqual(shiftStartedRecently([], new Date("2026-12-21T08:45:00Z"), 60), false);
 });
+
+test("runNightShift on a backup slot exits without work when the main slot already ran", async () => {
+  const { runNightShift } = await import("../src/crew/night.js");
+  const events: string[] = [];
+  const ctx: any = {
+    config: { STATE_DIR: "/nonexistent" },
+    git: { defaultBranch: async () => "main" },
+    runlog: { read: () => [{ ts: "2026-12-21T08:05:00Z", event: "shift_started" }], append: (_a: string, e: string) => events.push(e) },
+    now: () => new Date("2026-12-21T08:45:00Z"),
+  };
+  const res = await runNightShift(ctx, { backupSlot: true });
+  assert.strictEqual(res.batchesAttempted, 0);
+  assert.deepStrictEqual(events, ["backup_skipped"]);
+});
