@@ -36,10 +36,10 @@
     "issueKeys": [
       "AaKB5jRfOV2USCWVHLdX"
     ],
-    "status": "fixing",
-    "reason": "Review rejected: The check results show multiple failing test suites (e.g. `src/routes/__tests__/routes.spec.ts`, `src/__tests__/Elder.spec.ts`, `src/plugins/__tests__/plugins.spec.ts`) with runtime errors like `ReferenceError: bootstrap is not defined` and broken test assertions.",
+    "status": "rejected",
+    "reason": "Review rejected: The diff changes `bootstrap()` to be `async` (returning a promise/async wrapper) at line 370, but the SonarQube issue specifies line 110 where the asynchronous operation `plugins(this)` is invoked inside the constructor. Making `bootstrap()` async does not refactor the asynchronous operation outside of the constructor.",
     "attempts": 6,
-    "updatedAt": "2026-12-21T06:16:29.741Z"
+    "updatedAt": "2026-12-21T06:20:21.270Z"
   },
   {
     "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",
@@ -109,8 +109,9 @@
     "prNumber": 14,
     "prUrl": "https://github.com/vishwaa0609/elderjs/pull/14",
     "reason": "Review rejected: The Tirion fix modified non-flagged code (`trimmed[0] === '/'` string checks) instead of fixing the regular expression issue (`typescript:S8786`) on line 5 of `src/utils/normalizePrefix.ts`.",
+    "gate": "OK",
     "attempts": 4,
-    "updatedAt": "2026-12-21T06:14:04.502Z"
+    "updatedAt": "2026-12-21T06:20:24.735Z"
   },
   {
     "key": "githubactions:S7637:.github/workflows/node.js.yml:77d8ba645be8",

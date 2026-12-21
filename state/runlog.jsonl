@@ -1633,3 +1633,41 @@
 {"ts":"2026-12-21T06:16:47.100Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
 {"ts":"2026-12-21T06:16:47.100Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\"}"}
 {"ts":"2026-12-21T06:17:02.472Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-21T06:19:03.783Z","agent":"crew","event":"shift_started","detail":"Night shift started (workflow_dispatch)"}
+{"ts":"2026-12-21T06:19:03.789Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T06:19:03.793Z","agent":"crew","event":"resumed","detail":"Resuming thread typescript:S7059:src/Elder.ts:a510f3048ff5"}
+{"ts":"2026-12-21T06:19:03.793Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"night_crew.resume\"}"}
+{"ts":"2026-12-21T06:19:03.799Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-21T06:19:03.800Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-21T06:19:03.803Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\"}"}
+{"ts":"2026-12-21T06:19:03.836Z","agent":"fixer","event":"worktree_restored","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\",\"patch\":\"typescript_S7059_src_Elder_ts_a510f3048ff5.patch\"}"}
+{"ts":"2026-12-21T06:19:15.265Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-21T06:20:20.330Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T06:20:20.333Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-21T06:20:20.360Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.216Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.216Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.216Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.216Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.216Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.216Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.216Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.216Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.217Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.217Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.217Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.217Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.217Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.217Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.217Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T06:20:21.220Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T06:20:21.222Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-21T06:20:21.224Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\",\"reason\":\"Review rejected: The diff changes `bootstrap()` to be `async` (returning a promise/async wrapper) at line 370, but the SonarQube issue specifies line 110 where the asynchronous operation `plugins(this)` is invoked inside the constructor. Making `bootstrap()` async does not refactor the asynchronous operation outside of the constructor.\"}"}
+{"ts":"2026-12-21T06:20:21.224Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T06:20:21.226Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-21T06:20:21.226Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T06:20:21.269Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-21T06:20:21.920Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-21T06:20:22.833Z","agent":"scout","event":"night_plan","detail":"* **Prioritize CRITICAL Severity:** Execute `src/Elder.ts` (rule `typescript:S7059`) first, as it carries the highest severity level and poses the most risk to the application.\n* **Single Batch Execution:** Since there is only one planned batch in the list, process it immediately to resolve the critical vulnerability.\n* **Targeted File Fix:** Focus efforts exclusively on `src/Elder.ts` to ensure the single critical issue is patched efficiently without scope creep.\n* **Post-Fix Verification:** Run type-checking and tests on the modified file to confirm the fix for `typescript:S7059` is stable."}
+{"ts":"2026-12-21T06:20:22.833Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-21T06:20:24.735Z","agent":"verifier","event":"gate_passed","detail":"PR 14"}
