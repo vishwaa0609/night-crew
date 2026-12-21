@@ -391,3 +391,13 @@ test("a per-minute limit or a 503 waits and runs Tirion again; a daily limit doe
   assert.ok(!ref.perMinuteOnly);
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+test("skipBackupSlot logs and skips only when a shift started in the last hour", async () => {
+  const { skipBackupSlot, idleShift } = await import("../src/crew/night.js");
+  const events: string[] = [];
+  const runlog = { read: () => [{ ts: "2026-12-21T08:05:00Z", event: "shift_started" }], append: (_a: string, e: string) => { events.push(e); } };
+  assert.strictEqual(skipBackupSlot(runlog, new Date("2026-12-21T08:45:00Z")), true);
+  assert.strictEqual(skipBackupSlot(runlog, new Date("2026-12-21T09:30:00Z")), false);
+  assert.deepStrictEqual(events, ["backup_skipped"]);
+  assert.strictEqual(idleShift().batchesAttempted, 0);
+});
