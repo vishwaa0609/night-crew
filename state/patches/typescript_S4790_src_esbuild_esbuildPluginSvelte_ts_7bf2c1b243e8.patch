@@ -1,0 +1,22 @@
+diff --git a/src/esbuild/esbuildPluginSvelte.ts b/src/esbuild/esbuildPluginSvelte.ts
+index 667acb6..08e25a0 100644
+--- a/src/esbuild/esbuildPluginSvelte.ts
++++ b/src/esbuild/esbuildPluginSvelte.ts
+@@ -5,7 +5,7 @@ import { dirname, resolve, isAbsolute, sep, relative } from 'path';
+ import { Plugin, PartialMessage } from 'esbuild';
+ 
+ import del from 'del';
+-import crypto from 'crypto';
++import sparkMd5 from 'spark-md5';
+ import fs from 'fs-extra';
+ 
+ // eslint-disable-next-line import/no-unresolved
+@@ -14,7 +14,7 @@ import { resolveFn, minifyCss, transformFn, loadCss } from '../rollup/rollupPlug
+ import { SettingsOptions } from '..';
+ 
+ function md5(string) {
+-  return crypto.createHash('md5').update(string).digest('hex');
++  return sparkMd5.hash(string);
+ }
+ 
+ /**
