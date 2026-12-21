@@ -75,45 +75,82 @@ env:
   OMEGA_MODEL_RETRY: 'off'
   TARGET_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
   SONAR_ORG: ${{ vars.SONAR_ORG }}
-  SONAR_PROJECT_KEY: ${{ vars.TARGET_SONAR_PROJECT_KEY }}
-  TARGET_REPO: ${{ vars.TARGET_REPO }}
-  TARGET_DIR: ${{ github.workspace }}/target
-  STATE_DIR: ${{ github.workspace }}/state
   NIGHT_CREW_MODELS: google:gemini-3.5-flash-lite
   TIRION_MAX_MODEL_REQUESTS: '12'
   BATCH_GAP_S: '420'
   REVIEW_GAP_S: '65'
   TIRION_HOME: ${{ github.workspace }}/.tirion-home
-  TEST_COMMAND: ${{ vars.TEST_COMMAND || 'npm test' }}
-  TYPECHECK_COMMAND: ${{ vars.TYPECHECK_COMMAND || 'npx tsc --noEmit -p .' }}
   TEST_COVERAGE: ${{ vars.TEST_COVERAGE || 'jest' }}
 
 jobs:
   shift:
+    name: shift (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # One target at a time: they share one model key, so its per-minute and daily limits.
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - name: elderjs
+            repo: ${{ vars.TARGET_REPO }}
+            sonar_key: ${{ vars.TARGET_SONAR_PROJECT_KEY }}
+            state: state
+            install: npm ci
+            test: ${{ vars.TEST_COMMAND || 'npm test' }}
+            typecheck: ${{ vars.TYPECHECK_COMMAND || 'npx tsc --noEmit -p .' }}
+          - name: second
+            repo: ${{ vars.TARGET2_REPO }}
+            sonar_key: ${{ vars.TARGET2_SONAR_PROJECT_KEY }}
+            state: state-second
+            install: ${{ vars.TARGET2_INSTALL_COMMAND || 'npm ci' }}
+            test: ${{ vars.TARGET2_TEST_COMMAND || 'npm test' }}
+            typecheck: ${{ vars.TARGET2_TYPECHECK_COMMAND || 'npx tsc --noEmit -p .' }}
+    env:
+      SONAR_PROJECT_KEY: ${{ matrix.sonar_key }}
+      TARGET_REPO: ${{ matrix.repo }}
+      TARGET_DIR: ${{ github.workspace }}/target
+      STATE_DIR: ${{ github.workspace }}/state
+      STATE_PATH: ${{ matrix.state }}
+      INSTALL_COMMAND: ${{ matrix.install }}
+      TEST_COMMAND: ${{ matrix.test }}
+      TYPECHECK_COMMAND: ${{ matrix.typecheck }}
     steps:
+      - name: Skip a target that isn't set up
+        id: target
+        run: |
+          if [ -z "$TARGET_REPO" ]; then
+            echo "No repo set for target ${{ matrix.name }}, skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Fail fast
+        if: steps.target.outputs.skip != 'true'
         run: |
           if [ -z "$SONAR_TOKEN" ] || { [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; } || [ -z "$TARGET_TOKEN" ] || [ -z "$SONAR_ORG" ] || [ -z "$SONAR_PROJECT_KEY" ] || [ -z "$TARGET_REPO" ]; then
             echo "Required environment variables are missing."
             exit 1
           fi
       - name: Checkout this repo
+        if: steps.target.outputs.skip != 'true'
         uses: actions/checkout@v5
 
       - name: Setup Node
+        if: steps.target.outputs.skip != 'true'
         uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: 'npm'
 
       - name: Install and Build this repo
+        if: steps.target.outputs.skip != 'true'
         run: |
           npm ci
           npm run build
 
       - name: Restore state
+        if: steps.target.outputs.skip != 'true'
         run: |
           mkdir -p /tmp/crew-state
           git fetch origin crew-state || true
@@ -123,28 +160,33 @@ jobs:
             git worktree add --orphan -b crew-state /tmp/crew-state
           fi
           mkdir -p "$STATE_DIR"
-          cp -r /tmp/crew-state/state/* "$STATE_DIR"/ || true
+          cp -r "/tmp/crew-state/$STATE_PATH"/* "$STATE_DIR"/ || true
+          # Every target shares one model key, so a daily quota stop from any target holds for all.
+          cp /tmp/crew-state/state*/quota-stop-* "$STATE_DIR"/ 2>/dev/null || true
           # Tirion session records are encrypted with a per-runner key, so an old runner's records can't be read.
           rm -rf "$STATE_DIR/sessions"
 
       - name: Checkout target repo
+        if: steps.target.outputs.skip != 'true'
         uses: actions/checkout@v5
         with:
-          repository: ${{ vars.TARGET_REPO }}
+          repository: ${{ matrix.repo }}
           token: ${{ secrets.TARGET_REPO_TOKEN }}
           path: target
           fetch-depth: 0
 
       - name: Configure git and install target dependencies
+        if: steps.target.outputs.skip != 'true'
         run: |
           cd "$TARGET_DIR"
           git config user.name "night-crew[bot]"
           git config user.email "night-crew@users.noreply.github.com"
           if [ -f package-lock.json ]; then
-            npm ci || true
+            $INSTALL_COMMAND || true
           fi
 
       - name: Install Tirion and setup Vortex
+        if: steps.target.outputs.skip != 'true'
         run: |
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
           echo "$HOME/.local/bin" >> $GITHUB_PATH
@@ -156,6 +198,7 @@ jobs:
           tirion vortex status --json || true
 
       - name: Run shift
+        if: steps.target.outputs.skip != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
           ONLY_INPUT: ${{ inputs.only }}
@@ -181,6 +224,7 @@ jobs:
           node "$GITHUB_WORKSPACE/dist/cli.js" gates || true
 
       - name: Morning report
+        if: steps.target.outputs.skip != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
         run: |
@@ -199,7 +243,7 @@ jobs:
           fi
 
       - name: Save state and push to crew-state
-        if: always()
+        if: always() && steps.target.outputs.skip != 'true'
         run: |
           node "$GITHUB_WORKSPACE/dist/cli.js" log >> "$STATE_DIR/timeline.txt" || true
           if [ ! -d /tmp/crew-state ]; then
@@ -213,8 +257,9 @@ jobs:
           cd /tmp/crew-state
           git config user.name "night-crew[bot]"
           git config user.email "night-crew@users.noreply.github.com"
-          rsync -a --delete --exclude 'worktrees/' --exclude 'sessions/' "$STATE_DIR/" ./state/
-          git add state
+          mkdir -p "./$STATE_PATH"
+          rsync -a --delete --exclude 'worktrees/' --exclude 'sessions/' "$STATE_DIR/" "./$STATE_PATH/"
+          git add "$STATE_PATH"
           if [ -n "$(git status --porcelain)" ]; then
             git commit -m "night-crew state $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
             if ! git push origin HEAD:crew-state; then
@@ -224,10 +269,10 @@ jobs:
           fi
 
       - name: Upload artifact
-        if: always()
+        if: always() && steps.target.outputs.skip != 'true'
         uses: actions/upload-artifact@v5
         with:
-          name: night-shift-${{ github.run_id }}
+          name: night-shift-${{ github.run_id }}-${{ matrix.name }}
           path: |
             ${{ env.STATE_DIR }}/runlog.jsonl
             ${{ env.STATE_DIR }}/timeline.txt
