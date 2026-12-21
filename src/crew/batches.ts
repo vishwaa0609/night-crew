@@ -116,5 +116,5 @@ export function isRepairable(reasons: string[]): boolean {
 export function describeRepair(batch: Batch, reasons: string[]): string {
   return `Your fix for ${batch.rule} in ${batch.file} is already in the working tree, but the checks rejected it:
 ${reasons.map((r) => `- ${r.slice(0, 600)}`).join('\n')}
-Keep the fix. Fix only what the checks report. For missing coverage, add a small test that calls the changed code (put it in the module's existing test file, usually in a __tests__ folder next to it, or create one there). Do not change other source files. Run the project's tests.`;
+Keep the fix. Fix only what the checks report. For missing coverage, the test must actually execute the listed lines: importing the module or checking that a plugin object exists is not enough. Call the function that contains those lines with a real input and assert on its result. If that function is not exported, add a named export for it (do not change its behaviour) so the test can call it. Put the test in the module's existing test file, usually in a __tests__ folder next to it, or create one there. Do not change other source files. Run the project's tests.`;
 }
