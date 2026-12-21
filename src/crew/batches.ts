@@ -6,6 +6,8 @@ export interface Batch {
   rule: string;
   file: string;
   issues: SonarIssue[];
+  /** Why the last attempt at this batch was rejected, passed to Tirion so it doesn't repeat it. */
+  previousRejection?: string;
 }
 
 const SEVERITY_ORDER: Record<string, number> = {
@@ -98,7 +100,7 @@ export function describeBatch(batch: Batch): string {
     .join('\n');
 
   return `Fix exactly these SonarQube issues in ${batch.file} with the smallest safe change. Do not change behaviour. Touch no other source file; you may add or edit a test file. If no existing test runs the lines you change, add a small test that does. Run the project's tests.
-${issueLines}`;
+${issueLines}${batch.previousRejection ? `\nAn earlier attempt at this batch was rejected for this reason; do not repeat it: ${batch.previousRejection.slice(0, 500)}` : ''}`;
 }
 
 export function isWorkflowFile(file: string): boolean {

@@ -19,12 +19,15 @@ const runlog: any[] = [
   { ts: '2026-12-19T19:35:00Z', agent: 'crew', event: 'shift_ended', detail: JSON.stringify({ prsOpened: 1, rejected: 1, failed: 0 }) },
   { ts: '2026-12-20T01:30:00Z', agent: 'scout', event: 'issues_listed', detail: 'Found 16 open issues' },
   { ts: '2026-12-20T01:30:05Z', agent: 'verifier', event: 'gate_passed', detail: 'PR 4' },
+  { ts: '2026-12-20T01:30:06Z', agent: 'scout', event: 'queue_empty', detail: 'No batch to try' },
   { ts: '2026-12-01T00:00:00Z', agent: 'crew', event: 'shift_started', detail: 'old' },
 ];
 
 test('collectMorningFacts counts only the last 24 hours', () => {
   const f = collectMorningFacts(ledger, runlog, now);
   assert.strictEqual(f.runs, 1);
+  assert.strictEqual(f.idleRuns, 1);
+  assert.ok(renderFacts(f).includes('(1 had nothing to try'));
   assert.strictEqual(f.issuesAtStart, 17);
   assert.strictEqual(f.issuesAtEnd, 16);
   assert.deepStrictEqual(f.prs.map((p) => [p.number, p.gate]), [[4, 'OK']]);

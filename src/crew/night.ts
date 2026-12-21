@@ -11,6 +11,23 @@ import { createOmega } from '@future-agi/omega-core';
 
 /** Attempts per batch across shifts before the crew leaves it alone. */
 export const MAX_BATCH_ATTEMPTS = 3;
+/** After MAX_BATCH_ATTEMPTS, a batch rests this long, then gets more tries (with the last rejection as feedback). */
+export const RETRY_COOLDOWN_H = 12;
+export const MAX_TOTAL_ATTEMPTS = 6;
+
+export function shouldSkipBatch(
+  entry: { status: string; attempts: number; updatedAt?: string } | undefined,
+  { retryAll = false, wronglyClaimed = false, now = new Date() }: { retryAll?: boolean; wronglyClaimed?: boolean; now?: Date } = {}
+): boolean {
+  if (!entry) return false;
+  if (entry.status === 'pr_opened') return !(retryAll && wronglyClaimed);
+  if (retryAll) return false;
+  if (entry.attempts < MAX_BATCH_ATTEMPTS) return false;
+  if (entry.attempts >= MAX_TOTAL_ATTEMPTS) return true;
+  const last = Date.parse(entry.updatedAt ?? '');
+  if (Number.isNaN(last)) return true;
+  return now.getTime() - last < RETRY_COOLDOWN_H * 3600 * 1000;
+}
 
 export interface RunNightShiftOptions {
   until?: Date;
@@ -408,17 +425,18 @@ export async function runNightShift(
 
   const plannedBatches = planBatches(issues, {
     maxBatches,
-    skip: (key: string) => {
-      const entry = ledger.get(key);
-      if (!entry) return false;
-      if (entry.status === 'pr_opened') return !(retryAll && wronglyClaimedPr.has(key));
-      if (retryAll) return false;
-      // Failed and rejected batches get another try (Tirion's next attempt often differs), up to
-      // MAX_BATCH_ATTEMPTS in total, so the crew doesn't run out of work after a few bad tries.
-      if (entry.attempts >= MAX_BATCH_ATTEMPTS) return true;
-      return false;
-    },
+    // Failed and rejected batches get another try (Tirion's next attempt often differs, and it now
+    // sees the last rejection reason), so the crew doesn't run out of work after a few bad tries.
+    skip: (key: string) =>
+      shouldSkipBatch(ledger.get(key), { retryAll, wronglyClaimed: wronglyClaimedPr.has(key), now: now() }),
   });
+  for (const b of plannedBatches) {
+    const entry = ledger.get(b.key);
+    if (entry && entry.status !== 'pr_opened' && entry.reason) b.previousRejection = entry.reason;
+  }
+  if (plannedBatches.length === 0) {
+    runlog.append('scout', 'queue_empty', `No batch to try: every open issue has a PR or is resting after ${MAX_BATCH_ATTEMPTS} attempts`);
+  }
 
   stats.batchesPlanned = plannedBatches.length;
 
