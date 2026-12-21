@@ -18,6 +18,7 @@ Configure the following repository variables:
 - Optional second target, run right after the first in the same workflow run (one at a time, sharing the model key and its daily quota stop; its state lives in `state-second/` on the `crew-state` branch). It defaults to `vishwaa0609/class-transformer` and is skipped while that repo or its SonarQube project is missing. Override with:
   - `TARGET2_REPO`, `TARGET2_SONAR_PROJECT_KEY`
   - `TARGET2_INSTALL_COMMAND` (default `npm ci --legacy-peer-deps`), `TARGET2_TEST_COMMAND` (default `npx jest`), `TARGET2_TYPECHECK_COMMAND` (default `npx tsc --noEmit -p tsconfig.prod.cjs.json`)
+- Optional third target, the same way with `TARGET3_*` variables (state in `state-third/`). It defaults to `vishwaa0609/class-validator` with `npm ci`, `npx jest` and `npx tsc --noEmit -p tsconfig.prod.cjs.json`.
 
 ## Triggering a Run by Hand
 You can trigger the Night Shift workflow manually from the GitHub Actions tab using `workflow_dispatch`:

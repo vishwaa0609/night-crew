@@ -107,6 +107,13 @@ jobs:
             install: ${{ vars.TARGET2_INSTALL_COMMAND || 'npm ci --legacy-peer-deps' }}
             test: ${{ vars.TARGET2_TEST_COMMAND || 'npx jest' }}
             typecheck: ${{ vars.TARGET2_TYPECHECK_COMMAND || 'npx tsc --noEmit -p tsconfig.prod.cjs.json' }}
+          - name: third
+            repo: ${{ vars.TARGET3_REPO || 'vishwaa0609/class-validator' }}
+            sonar_key: ${{ vars.TARGET3_SONAR_PROJECT_KEY || 'vishwaa0609_class-validator' }}
+            state: state-third
+            install: ${{ vars.TARGET3_INSTALL_COMMAND || 'npm ci' }}
+            test: ${{ vars.TARGET3_TEST_COMMAND || 'npx jest' }}
+            typecheck: ${{ vars.TARGET3_TYPECHECK_COMMAND || 'npx tsc --noEmit -p tsconfig.prod.cjs.json' }}
     env:
       SONAR_PROJECT_KEY: ${{ matrix.sonar_key }}
       TARGET_REPO: ${{ matrix.repo }}

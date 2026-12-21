@@ -1,7 +1,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { NightCrewContext } from '../context.js';
-import { Batch, planBatches, describeBatch, describeRepair, isRepairable } from './batches.js';
+import { Batch, planBatches, describeBatch, describeRepair, isRepairable, isWorkflowFile } from './batches.js';
 import { verifyBatch } from './verifier.js';
 import { parseModelList, tirionModelName, tirionProviderProfile, quotaDayTimeZone, isQuotaError, isProviderBusyError, createCrewRouter } from './models.js';
 import { createCrewAgents, runCrewAgent } from './agents.js';
@@ -23,6 +23,14 @@ export function skipBackupSlot(runlog: { read(): any[]; append(a: string, e: str
   if (!shiftStartedRecently(runlog.read(), now, BACKUP_GAP_MIN)) return false;
   runlog.append('crew', 'backup_skipped', `Backup slot: a shift started in the last ${BACKUP_GAP_MIN} minutes, nothing to do`);
   return true;
+}
+
+/** The issue count for the run log, naming the ones the crew can't fix (workflow files need a scope its token lacks). */
+export function describeIssues(issues: { file?: string; rule?: string }[]): string {
+  const workflow = issues.filter((i) => i.file && isWorkflowFile(i.file));
+  if (workflow.length === 0) return `Found ${issues.length} open issues`;
+  const rules = [...new Set(workflow.map((i) => i.rule))].join(', ');
+  return `Found ${issues.length} open issues (${workflow.length} in workflow files, skipped: ${rules})`;
 }
 
 export function idleShift(): { stats: NightShiftStats; batchesAttempted: number } {
@@ -507,7 +515,7 @@ export async function runNightShift(
   }
 
   stats.issuesFound = issues.length;
-  runlog.append('scout', 'issues_listed', `Found ${issues.length} open issues`);
+  runlog.append('scout', 'issues_listed', describeIssues(issues));
 
   // Before the head filter fix, a batch could record another batch's open PR as its own. With retryAll,
   // every later claimant of a PR number already claimed by an earlier batch is tried again.
