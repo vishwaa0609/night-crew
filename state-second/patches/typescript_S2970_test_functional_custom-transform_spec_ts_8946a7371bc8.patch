@@ -1,8 +1,8 @@
 diff --git a/test/functional/custom-transform.spec.ts b/test/functional/custom-transform.spec.ts
-index dea04fa..5b58ab2 100644
+index dea04fa..f30546d 100644
 --- a/test/functional/custom-transform.spec.ts
 +++ b/test/functional/custom-transform.spec.ts
-@@ -217,9 +217,12 @@ describe('custom transformation decorator', () => {
+@@ -217,9 +217,9 @@ describe('custom transformation decorator', () => {
          public age: number;
        }
        model = plainToInstance(Person, json);
@@ -11,10 +11,7 @@ index dea04fa..5b58ab2 100644
 -      model.hobbies.forEach((hobby: Hobby) => expect(hobby instanceof Hobby && hobby.type === 'sport'));
 +      expect(model instanceof Person).toBe(true);
 +      expect(model.address instanceof Address).toBe(true);
-+      model.hobbies.forEach((hobby: Hobby) => {
-+        expect(hobby instanceof Hobby).toBe(true);
-+        expect(hobby.type === 'sport').toBe(true);
-+      });
++      model.hobbies.forEach((hobby: Hobby) => expect(hobby instanceof Hobby && hobby.type === 'sport').toBe(true));
      }).not.toThrow();
    });
  

@@ -42,3 +42,45 @@
 {"ts":"2026-12-21T09:16:50.696Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
 {"ts":"2026-12-21T09:16:50.699Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-21T09:16:50.701Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":6,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-21T10:09:25.129Z","agent":"crew","event":"shift_started","detail":"Night shift started (workflow_dispatch)"}
+{"ts":"2026-12-21T10:09:25.137Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T10:09:25.484Z","agent":"scout","event":"issues_listed","detail":"Found 6 open issues"}
+{"ts":"2026-12-21T10:09:27.786Z","agent":"scout","event":"night_plan","detail":"Here is the night plan based on the provided batch:\n\n* **Priority Focus:** Execute the single planned batch immediately, as it contains a critical `BLOCKER` severity issue.\n* **Target File:** Address `test/functional/custom-transform.spec.ts` first, as functional test integrity is vital for downstream validation.\n* **Rule Enforcement:** Fix the 2 occurrences of rule `typescript:S2970` to ensure proper assertion handling in test promises.\n* **Execution Strategy:** Since there is only one batch, run this as a standalone, high-priority atomic commit.\n* **Post-Verification:** Run the functional test suite specifically targeting this file immediately after the fix to confirm no regressions."}
+{"ts":"2026-12-21T10:09:27.792Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-21T10:09:27.793Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-21T10:09:27.796Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T10:09:27.800Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-21T10:09:27.803Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S2970:test/functional/custom-transform.spec.ts:8946a7371bc8\"}"}
+{"ts":"2026-12-21T10:09:27.833Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T10:09:27.835Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-21T10:09:27.836Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S2970:test/functional/custom-transform.spec.ts:8946a7371bc8\"}"}
+{"ts":"2026-12-21T10:09:42.975Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S2970:test/functional/custom-transform.spec.ts:8946a7371bc8\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":4,\"costUsd\":0.013307,\"answer\":\"I have completed the requested fix for the SonarQube [typescript:S2970] issues in `test/functional/custom-transform.spec.ts`. Specifically, lines 220 and 221 were updated to complete the assertions (`.toBe(true)`), and the assertion on the array items at line 222 was likewise completed so that `expe\"}"}
+{"ts":"2026-12-21T10:09:42.988Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T10:09:42.989Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-21T10:09:42.990Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S2970:test/functional/custom-transform.spec.ts:8946a7371bc8\"}"}
+{"ts":"2026-12-21T10:09:50.673Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-21T10:10:55.749Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T10:10:55.752Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-21T10:10:55.757Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.515Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.516Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.516Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.516Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.516Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.516Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.516Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.516Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.516Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.517Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.517Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.517Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.517Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-21T10:10:56.518Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T10:10:56.520Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-21T10:10:56.522Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"typescript:S2970:test/functional/custom-transform.spec.ts:8946a7371bc8\"}"}
+{"ts":"2026-12-21T10:11:00.740Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T10:11:00.742Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-21T10:11:00.742Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T10:11:00.746Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-21T10:11:00.747Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":6,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-21T10:11:02.712Z","agent":"verifier","event":"gate_pending","detail":"PR 1: Sonar API error: status 404 at /api/qualitygates/project_status"}

@@ -7,9 +7,11 @@
       "AaKX3LXFr-7SsrgK2jXT",
       "AaKX3LXFr-7SsrgK2jXU"
     ],
-    "status": "rejected",
+    "status": "pr_opened",
+    "prNumber": 1,
+    "prUrl": "https://github.com/vishwaa0609/class-transformer/pull/1",
     "reason": "Review rejected: No test runs changed line(s) 220, 221, 222, 223, 224, 225 of test/functional/custom-transform.spec.ts; add a test that covers them",
-    "attempts": 1,
-    "updatedAt": "2026-12-21T09:16:50.700Z"
+    "attempts": 2,
+    "updatedAt": "2026-12-21T10:11:00.747Z"
   }
 ]
