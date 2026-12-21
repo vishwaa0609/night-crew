@@ -71,6 +71,7 @@ env:
   REVIEW_GAP_S: '65'
   TIRION_HOME: ${{ github.workspace }}/.tirion-home
   TEST_COMMAND: ${{ vars.TEST_COMMAND || 'npm test' }}
+  TYPECHECK_COMMAND: ${{ vars.TYPECHECK_COMMAND || 'npx tsc --noEmit -p .' }}
   TEST_COVERAGE: ${{ vars.TEST_COVERAGE || 'jest' }}
 
 jobs:
