@@ -101,12 +101,12 @@ jobs:
             test: ${{ vars.TEST_COMMAND || 'npm test' }}
             typecheck: ${{ vars.TYPECHECK_COMMAND || 'npx tsc --noEmit -p .' }}
           - name: second
-            repo: ${{ vars.TARGET2_REPO }}
-            sonar_key: ${{ vars.TARGET2_SONAR_PROJECT_KEY }}
+            repo: ${{ vars.TARGET2_REPO || 'vishwaa0609/class-transformer' }}
+            sonar_key: ${{ vars.TARGET2_SONAR_PROJECT_KEY || 'vishwaa0609_class-transformer' }}
             state: state-second
-            install: ${{ vars.TARGET2_INSTALL_COMMAND || 'npm ci' }}
-            test: ${{ vars.TARGET2_TEST_COMMAND || 'npm test' }}
-            typecheck: ${{ vars.TARGET2_TYPECHECK_COMMAND || 'npx tsc --noEmit -p .' }}
+            install: ${{ vars.TARGET2_INSTALL_COMMAND || 'npm ci --legacy-peer-deps' }}
+            test: ${{ vars.TARGET2_TEST_COMMAND || 'npx jest' }}
+            typecheck: ${{ vars.TARGET2_TYPECHECK_COMMAND || 'npx tsc --noEmit -p tsconfig.prod.cjs.json' }}
     env:
       SONAR_PROJECT_KEY: ${{ matrix.sonar_key }}
       TARGET_REPO: ${{ matrix.repo }}
@@ -120,8 +120,12 @@ jobs:
       - name: Skip a target that isn't set up
         id: target
         run: |
-          if [ -z "$TARGET_REPO" ]; then
-            echo "No repo set for target ${{ matrix.name }}, skipping."
+          # A target is skipped, not failed, until its repo and SonarQube project both exist.
+          if [ -z "$TARGET_REPO" ] || ! git ls-remote "https://x-access-token:${TARGET_TOKEN}@github.com/${TARGET_REPO}" HEAD >/dev/null 2>&1; then
+            echo "Target ${{ matrix.name }}: repo '${TARGET_REPO}' not found or not reachable with TARGET_REPO_TOKEN, skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ "$(curl -s -o /dev/null -w '%{http_code}' -u "${SONAR_TOKEN}:" "https://sonarcloud.io/api/components/show?component=${SONAR_PROJECT_KEY}")" != "200" ]; then
+            echo "Target ${{ matrix.name }}: SonarQube project '${SONAR_PROJECT_KEY}' not found, skipping."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
