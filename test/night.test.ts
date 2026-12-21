@@ -303,3 +303,53 @@ test("pull the plug: a resumed check on a new machine rebuilds the worktree from
   assert.ok(events.includes("worktree_restored"));
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+test("repair pass: when only the tests fail, Tirion gets the check output once and the batch is checked again", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { Git, execFileExec } = await import("../src/git.js");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nc-repair-"));
+  const origin = path.join(tmp, "origin");
+  const target = path.join(tmp, "target");
+  const sh = (cwd: string, ...args: string[]) => execFileSync("git", args, { cwd, stdio: "pipe" }).toString();
+  fs.mkdirSync(origin);
+  sh(origin, "init", "-q", "-b", "main");
+  sh(origin, "config", "user.email", "t@t");
+  sh(origin, "config", "user.name", "t");
+  fs.writeFileSync(path.join(origin, "a.ts"), "export const a = 1;\n");
+  sh(origin, "add", "-A");
+  sh(origin, "commit", "-qm", "init");
+  sh(tmp, "clone", "-q", origin, target);
+
+  const events: string[] = [];
+  const ctx: any = {
+    // The "test suite" passes only once a test file exists.
+    config: { STATE_DIR: path.join(tmp, "state"), TARGET_DIR: target, TEST_COMMAND: "test -f a.test.ts", REVIEW_GAP_S: 0 },
+    git: new Git(execFileExec, target),
+    github: {},
+    runlog: { append: (_a: string, e: string) => events.push(e) },
+    exec: execFileExec,
+  };
+  const batch: any = { key: "r1:a.ts:rep", rule: "r1", file: "a.ts", issues: [] };
+  const tasks: (string | undefined)[] = [];
+  const fixer = {
+    fix: async (_b: any, wt: string, task?: string) => {
+      tasks.push(task);
+      if (task) fs.writeFileSync(path.join(wt, "a.test.ts"), "// covers a\n");
+      else fs.writeFileSync(path.join(wt, "a.ts"), "export const a = 2;\n");
+      return { status: "succeeded", finalText: "done" };
+    },
+  };
+  const deps = createBatchDeps(ctx, "main", { model: "m" }, () => fixer as any);
+  const { worktreeDir } = await deps.prepare(batch);
+  await deps.fix(batch, worktreeDir);
+  const verdict: any = await deps.check(batch, worktreeDir);
+  assert.strictEqual(verdict.ok, true, JSON.stringify(verdict));
+  assert.strictEqual(tasks.length, 2);
+  assert.match(tasks[1]!, /checks rejected it[\s\S]*Test command failed/);
+  assert.ok(events.includes("repair_started") && events.includes("repair_checked"));
+
+  // A second check of the same batch (a replay) does not repair again.
+  await deps.check(batch, worktreeDir);
+  assert.strictEqual(tasks.length, 2);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});

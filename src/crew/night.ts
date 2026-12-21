@@ -1,7 +1,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { NightCrewContext } from '../context.js';
-import { Batch, planBatches, describeBatch } from './batches.js';
+import { Batch, planBatches, describeBatch, describeRepair, isRepairable } from './batches.js';
 import { verifyBatch } from './verifier.js';
 import { parseModelList, tirionModelName, tirionProviderProfile, quotaDayTimeZone, isQuotaError, isProviderBusyError, createCrewRouter } from './models.js';
 import { createCrewAgents, runCrewAgent } from './agents.js';
@@ -79,6 +79,7 @@ export function createBatchDeps(
   const prepared = new Map<string, { worktreeDir: string; branch: string }>();
   const fixed = new Map<string, any>();
   const reviewPaced = new Set<string>();
+  const repaired = new Set<string>();
 
   const patchFile = (batch: Batch) => path.join(stateDir, 'patches', `${batch.key.replace(/[^a-zA-Z0-9_-]/g, '_')}.patch`);
 
@@ -124,6 +125,44 @@ export function createBatchDeps(
     } else {
       runlog.append('fixer', 'worktree_restored', JSON.stringify({ batchKey: batch.key, patch: null }));
     }
+  };
+
+  const repairOnce = async (batch: Batch, worktreeDir: string, reasons: string[], verify: () => Promise<any>) => {
+    const gap = config.REVIEW_GAP_S ?? 0;
+    if (gap > 0) {
+      runlog.append('crew', 'pacing_wait', `Waiting ${gap}s before Tirion's repair pass (tokens-per-minute limit)`);
+      await sleep(gap * 1000);
+    }
+    runlog.append('fixer', 'repair_started', JSON.stringify({ batchKey: batch.key, reasons }));
+    const res = await getFixerForModel(currentModelRef.model).fix(batch, worktreeDir, describeRepair(batch, reasons));
+    const errText = fixErrorText(res.finalText);
+    runlog.append('fixer', 'repair_result', JSON.stringify({
+      batchKey: batch.key,
+      status: res.status,
+      toolCalls: res.toolCalls,
+      costUsd: res.costUsd,
+      answer: (res.finalText ?? '').slice(0, 300),
+      error: tirionError(res.finalText),
+    }));
+    if (isQuotaError(errText)) {
+      currentModelRef.quotaStopped = true;
+      if (isPerMinuteLimit(errText)) currentModelRef.perMinuteOnly = true;
+      runlog.append('tirion', 'quota_stop', `Rate-limit/quota error in the repair pass of ${batch.key}; stopping the shift with no retry`);
+      throw new Error('Rate-limit/quota error; shift stopped, batch left for a later run');
+    }
+    try {
+      await git.savePatch(worktreeDir, patchFile(batch), `origin/${defaultBranch}`);
+    } catch (err: any) {
+      runlog.append('fixer', 'patch_error', err.message);
+    }
+    try {
+      await git.resetSoft(worktreeDir, `origin/${defaultBranch}`);
+    } catch (err: any) {
+      runlog.append('verifier', 'reset_error', err.message);
+    }
+    const verdict = await verify();
+    runlog.append('verifier', 'repair_checked', JSON.stringify({ batchKey: batch.key, ok: verdict.ok, reasons: verdict.reasons }));
+    return verdict;
   };
 
   return {
@@ -199,14 +238,22 @@ export function createBatchDeps(
       } catch (err: any) {
         runlog.append('verifier', 'reset_error', err.message);
       }
-      const verdict = await verifyBatch({
-        batch,
-        git,
-        worktreeDir,
-        exec: ctx.exec,
-        testCommand: config.TEST_COMMAND,
-        coverage: config.TEST_COVERAGE ?? '',
-      });
+      const verify = () =>
+        verifyBatch({
+          batch,
+          git,
+          worktreeDir,
+          exec: ctx.exec,
+          testCommand: config.TEST_COMMAND,
+          coverage: config.TEST_COVERAGE ?? '',
+        });
+      let verdict = await verify();
+      // One repair pass: when only tests or coverage failed, hand the check output back to Tirion once,
+      // in the same worktree, then check again. Never after a quota stop.
+      if (!verdict.ok && isRepairable(verdict.reasons) && !repaired.has(batch.key) && !currentModelRef.quotaStopped) {
+        repaired.add(batch.key);
+        verdict = await repairOnce(batch, worktreeDir, verdict.reasons, verify);
+      }
       await paceBeforeReview(config.REVIEW_GAP_S ?? 0, verdict.ok, batch.key, reviewPaced, runlog, sleep);
       return verdict;
     },

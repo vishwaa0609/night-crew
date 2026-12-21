@@ -234,8 +234,8 @@ export class TirionFixer {
     this.profile = profile;
   }
 
-  async fix(batch: Batch, worktreeDir: string): Promise<TirionOutcome> {
-    const taskText = describeBatch(batch);
+  async fix(batch: Batch, worktreeDir: string, task?: string): Promise<TirionOutcome> {
+    const taskText = task ?? describeBatch(batch);
     const sandbox = new LocalSandbox({
       mode: 'local',
       root: worktreeDir,

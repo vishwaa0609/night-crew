@@ -63,3 +63,12 @@ test('describeBatch passes the last rejection reason to Tirion', () => {
   assert.match(describeBatch(batch), /earlier attempt at this batch was rejected[^\n]*only whitespace changed/);
   assert.doesNotMatch(describeBatch({ ...batch, previousRejection: undefined }), /earlier attempt/);
 });
+
+test('isRepairable accepts only test and coverage failures', async () => {
+  const { isRepairable } = await import('../src/crew/batches.js');
+  assert.strictEqual(isRepairable(['No test runs changed line(s) 17 of a.ts; add a test that covers them']), true);
+  assert.strictEqual(isRepairable(['Test command failed with exit code 1: boom']), true);
+  assert.strictEqual(isRepairable(['No files changed']), false);
+  assert.strictEqual(isRepairable(['Test command failed with exit code 1: x', 'Changed file b.ts is not batch file a.ts']), false);
+  assert.strictEqual(isRepairable([]), false);
+});

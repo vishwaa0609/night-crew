@@ -106,3 +106,15 @@ ${issueLines}${batch.previousRejection ? `\nAn earlier attempt at this batch was
 export function isWorkflowFile(file: string): boolean {
   return file.startsWith('.github/workflows/');
 }
+
+/** A check failure that Tirion can fix in one more pass over its own change. */
+export function isRepairable(reasons: string[]): boolean {
+  return reasons.length > 0 && reasons.every((r) => /^No test runs changed line|^Test command failed with exit code/.test(r));
+}
+
+/** Task for Tirion's second pass: its fix is still in the working tree; only the failed checks are to be fixed. */
+export function describeRepair(batch: Batch, reasons: string[]): string {
+  return `Your fix for ${batch.rule} in ${batch.file} is already in the working tree, but the checks rejected it:
+${reasons.map((r) => `- ${r.slice(0, 600)}`).join('\n')}
+Keep the fix. Fix only what the checks report. For missing coverage, add a small test that calls the changed code (put it in the module's existing test file, usually in a __tests__ folder next to it, or create one there). Do not change other source files. Run the project's tests.`;
+}
