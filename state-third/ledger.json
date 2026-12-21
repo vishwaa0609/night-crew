@@ -6,12 +6,13 @@
     "issueKeys": [
       "AaKYR7F1hXtqBrkfzocx"
     ],
-    "status": "pr_opened",
+    "status": "rejected",
     "prNumber": 1,
     "prUrl": "https://github.com/vishwaa0609/class-validator/pull/1",
     "gate": "OK",
-    "attempts": 1,
-    "updatedAt": "2026-12-21T12:28:33.980Z"
+    "attempts": 7,
+    "updatedAt": "2026-12-21T14:35:00.000Z",
+    "reason": "PR 1 closed by hand: changed what validateOrReject rejects with (breaking API change) and edited the test to match; needs a human"
   },
   {
     "key": "typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43",
