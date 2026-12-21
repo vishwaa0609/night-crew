@@ -35,6 +35,8 @@ export interface RunNightShiftOptions {
   dryRun?: boolean;
   /** Try every batch without an open PR again, including ones that failed or were rejected before. */
   retryAll?: boolean;
+  /** Only plan batches whose key contains this text (for a targeted test run started by hand). */
+  only?: string;
 }
 
 export interface NightShiftStats {
@@ -325,7 +327,7 @@ export function applyBatchOutcome(ledger: any, stats: NightShiftStats, key: stri
 
 export async function runNightShift(
   ctx: NightCrewContext,
-  { until, maxBatches = 20, dryRun = false, retryAll = false }: RunNightShiftOptions = {}
+  { until, maxBatches = 20, dryRun = false, retryAll = false, only }: RunNightShiftOptions = {}
 ): Promise<{ stats: NightShiftStats; batchesAttempted: number }> {
   const { config, sonar, github, git, ledger, runlog, checkpoints, scoutAgent, now } = ctx;
   const defaultBranch = await git.defaultBranch();
@@ -476,6 +478,7 @@ export async function runNightShift(
     // Failed and rejected batches get another try (Tirion's next attempt often differs, and it now
     // sees the last rejection reason), so the crew doesn't run out of work after a few bad tries.
     skip: (key: string) =>
+      (!!only && !key.includes(only)) ||
       shouldSkipBatch(ledger.get(key), { retryAll, wronglyClaimed: wronglyClaimedPr.has(key), now: now() }),
   });
   for (const b of plannedBatches) {

@@ -33,6 +33,10 @@ on:
         required: false
         type: boolean
         default: false
+      only:
+        description: 'Only batches whose key contains this text (for example typescript:S9383)'
+        required: false
+        default: ''
       morning_report:
         description: 'Morning report'
         required: false
@@ -139,6 +143,7 @@ jobs:
       - name: Run shift
         env:
           GITHUB_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
+          ONLY_INPUT: ${{ inputs.only }}
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           cd "$TARGET_DIR"
@@ -149,7 +154,11 @@ jobs:
           if [ "${{ inputs.retry_all }}" = "true" ]; then
             DRY_ARG="$DRY_ARG --retry-all"
           fi
-          node "$GITHUB_WORKSPACE/dist/cli.js" run --max-batches "${{ inputs.max_batches || '1' }}" $DRY_ARG
+          ONLY_ARG=()
+          if [ -n "$ONLY_INPUT" ]; then
+            ONLY_ARG=(--only "$ONLY_INPUT")
+          fi
+          node "$GITHUB_WORKSPACE/dist/cli.js" run --max-batches "${{ inputs.max_batches || '1' }}" $DRY_ARG "${ONLY_ARG[@]}"
           node "$GITHUB_WORKSPACE/dist/cli.js" gates || true
 
       - name: Morning report
