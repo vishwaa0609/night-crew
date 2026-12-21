@@ -36,10 +36,10 @@
     "issueKeys": [
       "AaKB5jRfOV2USCWVHLdX"
     ],
-    "status": "rejected",
+    "status": "fixing",
     "reason": "Review rejected: The check results show multiple failing test suites (e.g. `src/routes/__tests__/routes.spec.ts`, `src/__tests__/Elder.spec.ts`, `src/plugins/__tests__/plugins.spec.ts`) with runtime errors like `ReferenceError: bootstrap is not defined` and broken test assertions.",
-    "attempts": 5,
-    "updatedAt": "2026-12-21T06:10:55.039Z"
+    "attempts": 6,
+    "updatedAt": "2026-12-21T06:16:29.741Z"
   },
   {
     "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",

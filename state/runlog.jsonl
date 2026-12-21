@@ -1616,3 +1616,20 @@
 {"ts":"2026-12-21T06:14:04.500Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-21T06:14:04.503Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
 {"ts":"2026-12-21T06:14:06.251Z","agent":"verifier","event":"gate_pending","detail":"PR 14: Sonar API error: status 404 at /api/qualitygates/project_status"}
+{"ts":"2026-12-21T06:16:28.375Z","agent":"crew","event":"shift_started","detail":"Night shift started (workflow_dispatch)"}
+{"ts":"2026-12-21T06:16:28.383Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T06:16:28.722Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-21T06:16:29.741Z","agent":"scout","event":"night_plan","detail":"* **Batch 1:** `typescript:S7059` in `src/Elder.ts` (1 issue, CRITICAL).\n* **Rationale:** This is the only planned batch and carries the highest possible severity level, making it the top priority for immediate remediation.\n* **Action:** Fix the critical TypeScript issue in `src/Elder.ts` first.\n* **Verification:** Run type-checking and tests on `src/Elder.ts` after applying the fix.\n* **Completion:** Once verified, the night plan is fully complete with no remaining batches."}
+{"ts":"2026-12-21T06:16:29.747Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-21T06:16:29.748Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-21T06:16:29.751Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T06:16:29.755Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-21T06:16:29.758Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\"}"}
+{"ts":"2026-12-21T06:16:29.789Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T06:16:29.791Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-21T06:16:29.792Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\"}"}
+{"ts":"2026-12-21T06:16:47.087Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":9,\"costUsd\":0.012889,\"answer\":\"I have successfully fixed the SonarQube issue `typescript:S7059` (\\\"Refactor this asynchronous operation outside of the constructor\\\") in `src/Elder.ts` by making the `bootstrap()` method `async` instead of placing the asynchronous `plugins(this)` chain and logic directly inside the constructor. \\n\\n- *\"}"}
+{"ts":"2026-12-21T06:16:47.098Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-21T06:16:47.100Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-21T06:16:47.100Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"typescript:S7059:src/Elder.ts:a510f3048ff5\"}"}
+{"ts":"2026-12-21T06:17:02.472Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
