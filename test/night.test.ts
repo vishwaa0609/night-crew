@@ -28,6 +28,8 @@ test("runNightShift covers batch getting PR, review reject, quota error stop, ou
     GEMINI_API_KEY: "fake-gemini-key",
     STATE_DIR: stateDir,
     NIGHT_CREW_MODELS: "model-1,model-2",
+    RATE_LIMIT_WAIT_S: "0",
+    REVIEW_GAP_S: "0",
   };
 
   const config = loadConfig(env);
@@ -354,5 +356,38 @@ test("repair pass: when only the tests fail, Tirion gets the check output once a
   // A second check of the same batch (a replay) does not repair again.
   await deps.check(batch, worktreeDir);
   assert.strictEqual(tasks.length, 2);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test("a per-minute limit or a 503 waits and runs Tirion again; a daily limit does not", async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nc-ratewait-"));
+  const events: string[] = [];
+  const ctx: any = {
+    config: { STATE_DIR: tmp, TARGET_DIR: tmp, TEST_COMMAND: "", REVIEW_GAP_S: 0, RATE_LIMIT_WAIT_S: 0 },
+    git: { savePatch: async () => {} },
+    github: {},
+    runlog: { append: (_a: string, e: string) => events.push(e) },
+  };
+  const err = (msg: string) => ({ status: "failed", finalText: JSON.stringify({ schema_version: 1, error: msg }) });
+  const perMinute = err("RESOURCE_EXHAUSTED 429: Generate content requests per minute limit exceeded");
+  const busy = err("503 UNAVAILABLE: The model is overloaded");
+  const daily = err("RESOURCE_EXHAUSTED 429: requests per day limit exceeded");
+  const batch: any = { key: "r:a.ts:1", rule: "r", file: "a.ts", issues: [] };
+
+  const seq = [perMinute, busy, { status: "succeeded", finalText: "done" }];
+  let calls = 0;
+  const deps = createBatchDeps(ctx, "main", { model: "m" }, () => ({ fix: async () => seq[calls++] }) as any);
+  const res: any = await deps.fix(batch, tmp);
+  assert.strictEqual(res.status, "succeeded");
+  assert.strictEqual(calls, 3);
+  assert.strictEqual(events.filter((e) => e === "rate_wait").length, 2);
+
+  let dailyCalls = 0;
+  const ref: any = { model: "m" };
+  const deps2 = createBatchDeps(ctx, "main", ref, () => ({ fix: async () => { dailyCalls++; return daily; } }) as any);
+  await assert.rejects(deps2.fix({ ...batch, key: "r:a.ts:2" }, tmp), /quota/i);
+  assert.strictEqual(dailyCalls, 1);
+  assert.strictEqual(ref.quotaStopped, true);
+  assert.ok(!ref.perMinuteOnly);
   fs.rmSync(tmp, { recursive: true, force: true });
 });
