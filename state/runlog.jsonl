@@ -1176,3 +1176,9 @@
 {"ts":"2026-12-21T02:24:49.576Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
 {"ts":"2026-12-21T02:24:50.186Z","agent":"scout","event":"night_plan","detail":"No batches were provided in the JSON list. Please provide the planned batches, and I will generate the night plan."}
 {"ts":"2026-12-21T02:24:50.187Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-21T03:46:39.757Z","agent":"crew","event":"shift_started","detail":"Night shift started"}
+{"ts":"2026-12-21T03:46:39.763Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T03:46:40.296Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-21T03:46:42.951Z","agent":"scout","event":"night_plan","detail":"* No batches are planned for tonight, so the execution queue is empty.\n* Verify that no unexpected changes or pending issues require immediate attention.\n* Confirm system and environment stability before closing the maintenance window.\n* Review monitoring dashboards to ensure baseline metrics are normal.\n* Document the empty run in the nightly execution log.\n* Stand by for new rules or file updates in the next scheduling cycle."}
+{"ts":"2026-12-21T03:46:42.951Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-21T03:46:48.549Z","agent":"reporter","event":"report_published","detail":"{\"path\":\"reports/morning-report-2026-12-21.md\",\"byAgent\":true,\"issueUrl\":\"https://github.com/vishwaa0609/elderjs/issues/9\"}"}
