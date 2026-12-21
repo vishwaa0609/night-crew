@@ -1771,3 +1771,8 @@
 {"ts":"2026-12-21T08:53:18.742Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
 {"ts":"2026-12-21T08:53:18.743Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
 {"ts":"2026-12-21T08:53:18.744Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-21T09:05:19.701Z","agent":"crew","event":"shift_started","detail":"Night shift started (workflow_dispatch)"}
+{"ts":"2026-12-21T09:05:19.706Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-21T09:05:20.226Z","agent":"scout","event":"issues_listed","detail":"Found 17 open issues"}
+{"ts":"2026-12-21T09:05:20.227Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
+{"ts":"2026-12-21T09:05:20.228Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":17,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
