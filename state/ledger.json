@@ -36,10 +36,10 @@
     "issueKeys": [
       "AaKB5jRfOV2USCWVHLdX"
     ],
-    "status": "failed",
-    "reason": "Provider busy (503/overloaded); batch left for a later run",
-    "attempts": 3,
-    "updatedAt": "2026-12-21T05:33:56.174Z"
+    "status": "rejected",
+    "reason": "Review rejected: No files changed, Tirion failed to modify any code.",
+    "attempts": 4,
+    "updatedAt": "2026-12-21T05:37:18.957Z"
   },
   {
     "key": "typescript:S2871:src/partialHydration/propCompression.ts:9747f6e8a440",
