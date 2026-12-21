@@ -257,7 +257,14 @@ export function createBatchDeps(
         verdict = await repairOnce(batch, worktreeDir, verdict.reasons, verify);
       }
       await paceBeforeReview(config.REVIEW_GAP_S ?? 0, verdict.ok, batch.key, reviewPaced, runlog, sleep);
-      return verdict;
+      // The reviewer agent judges the real diff, not Tirion's description of it.
+      let diff = '';
+      try {
+        diff = await git.diffText(worktreeDir);
+      } catch (err: any) {
+        runlog.append('verifier', 'diff_error', err.message);
+      }
+      return { ...verdict, diff };
     },
 
     publish: async (batch: Batch, worktreeDir: string, branch: string, prBody: string) => {

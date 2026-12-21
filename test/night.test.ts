@@ -345,6 +345,9 @@ test("repair pass: when only the tests fail, Tirion gets the check output once a
   const verdict: any = await deps.check(batch, worktreeDir);
   assert.strictEqual(verdict.ok, true, JSON.stringify(verdict));
   assert.strictEqual(tasks.length, 2);
+  // The reviewer gets the real diff, new test file included.
+  assert.match(verdict.diff, /a\.test\.ts[\s\S]*covers a/);
+  assert.match(verdict.diff, /\+export const a = 2;/);
   assert.match(tasks[1]!, /checks rejected it[\s\S]*Test command failed/);
   assert.ok(events.includes("repair_started") && events.includes("repair_checked"));
 
