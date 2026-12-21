@@ -6,6 +6,8 @@ export interface MorningFacts {
   windowStart: string;
   windowEnd: string;
   runs: number;
+  /** Shifts that found no batch to try (every issue has a PR or is resting). */
+  idleRuns?: number;
   issuesAtStart?: number;
   issuesAtEnd?: number;
   prs: { number: number; url?: string; rule: string; file: string; gate: string }[];
@@ -98,6 +100,7 @@ export function collectMorningFacts(
     windowStart: start.toISOString(),
     windowEnd: now.toISOString(),
     runs: log.filter((e) => e.event === 'shift_started').length,
+    idleRuns: log.filter((e) => e.event === 'queue_empty').length,
     issuesAtStart: listed[0],
     issuesAtEnd: listed.at(-1),
     prs: entries
@@ -147,7 +150,7 @@ export function renderFacts(f: MorningFacts): string {
   out.push(
     '',
     '## Numbers',
-    `- Shifts run: ${f.runs}`,
+    `- Shifts run: ${f.runs}${f.idleRuns ? ` (${f.idleRuns} had nothing to try: every issue has a PR or is resting)` : ''}`,
     `- Open Sonar issues: ${f.issuesAtStart ?? '?'} at the start, ${f.issuesAtEnd ?? '?'} at the end`,
     `- Tirion: ${f.tirion.runs} fixes attempted, ${f.tirion.toolCalls} tool calls, $${f.tirion.costUsd.toFixed(4)} at list price (free tier)`,
     `- Rate-limit stops: ${f.quotaStops.length ? f.quotaStops.join('; ') : 'none'}`

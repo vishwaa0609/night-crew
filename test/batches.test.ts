@@ -57,3 +57,9 @@ test('planBatches leaves out workflow files the token cannot push', () => {
   const batches = planBatches(issues);
   assert.deepStrictEqual(batches.map((b) => b.file), ['src/a.ts']);
 });
+
+test('describeBatch passes the last rejection reason to Tirion', () => {
+  const batch = { key: 'k', rule: 'r:1', file: 'a.ts', issues: [{ key: 'i', rule: 'r:1', file: 'a.ts', line: 3, message: 'm' } as any], previousRejection: 'only whitespace changed' };
+  assert.match(describeBatch(batch), /earlier attempt at this batch was rejected[^\n]*only whitespace changed/);
+  assert.doesNotMatch(describeBatch({ ...batch, previousRejection: undefined }), /earlier attempt/);
+});
