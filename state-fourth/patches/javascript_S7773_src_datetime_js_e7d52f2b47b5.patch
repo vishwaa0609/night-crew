@@ -1,0 +1,59 @@
+diff --git a/src/datetime.js b/src/datetime.js
+index fd32d47..0b79b1e 100644
+--- a/src/datetime.js
++++ b/src/datetime.js
+@@ -2111,7 +2111,7 @@ export default class DateTime {
+    * @return {number}
+    */
+   toMillis() {
+-    return this.isValid ? this.ts : NaN;
++    return this.isValid ? this.ts : Number.NaN;
+   }
+ 
+   /**
+@@ -2119,7 +2119,7 @@ export default class DateTime {
+    * @return {number}
+    */
+   toSeconds() {
+-    return this.isValid ? this.ts / 1000 : NaN;
++    return this.isValid ? this.ts / 1000 : Number.NaN;
+   }
+ 
+   /**
+@@ -2127,7 +2127,7 @@ export default class DateTime {
+    * @return {number}
+    */
+   toUnixInteger() {
+-    return this.isValid ? Math.floor(this.ts / 1000) : NaN;
++    return this.isValid ? Math.floor(this.ts / 1000) : Number.NaN;
+   }
+ 
+   /**
+@@ -2171,7 +2171,7 @@ export default class DateTime {
+    * @return {Date}
+    */
+   toJSDate() {
+-    return new Date(this.isValid ? this.ts : NaN);
++    return new Date(this.isValid ? this.ts : Number.NaN);
+   }
+ 
+   // COMPARE
+diff --git a/test/datetime/transform.test.js b/test/datetime/transform.test.js
+index 05656c3..2cf0f5a 100644
+--- a/test/datetime/transform.test.js
++++ b/test/datetime/transform.test.js
+@@ -42,7 +42,13 @@ test("DateTime#toSeconds() returns seconds for valid DateTimes", () => {
+ 
+ test("DateTime#toSeconds() returns NaN for invalid DateTimes", () => {
+   const invalid = DateTime.invalid("reason");
+-  expect(invalid.toSeconds()).toBe(NaN);
++  expect(invalid.toSeconds()).toBe(Number.NaN);
++});
++
++test("DateTime#toUnixInteger() returns integer seconds for valid DateTimes and NaN for invalid", () => {
++  expect(dt.toUnixInteger()).toBe(Math.floor(dt.toMillis() / 1000));
++  const invalid = DateTime.invalid("reason");
++  expect(invalid.toUnixInteger()).toBe(Number.NaN);
+ });
+ 
+ //------
