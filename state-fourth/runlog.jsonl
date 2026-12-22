@@ -482,3 +482,50 @@
 {"ts":"2026-12-22T17:53:24.537Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-22T17:53:25.290Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
 {"ts":"2026-12-22T17:53:26.100Z","agent":"verifier","event":"gate_passed","detail":"PR 4"}
+{"ts":"2026-12-22T18:16:01.886Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-22T18:16:01.896Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-22T18:16:02.931Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-22T18:16:11.502Z","agent":"scout","event":"night_plan","detail":"Here is the night plan based on the provided batch:\n\n* **Execution Order:** Process the single planned batch (`javascript:S7773` in `src/impl/digits.js`) immediately.\n* **Scope & Volume:** The batch is extremely small, containing only 3 issues, allowing for a quick and low-risk implementation.\n* **Risk Level:** The severity is marked as `MINOR`, meaning these changes are unlikely to introduce regressions or break existing core functionality.\n* **Automation Safety:** Due to the low issue count and minor severity, this batch is ideal for an automated run without requiring manual oversight.\n* **Resource Optimization:** The entire nightly window will not be consumed by this task, leaving ample buffer for verification or additional ad-hoc fixes if needed."}
+{"ts":"2026-12-22T18:16:11.508Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-22T18:16:11.509Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-22T18:16:11.512Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T18:16:11.516Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-22T18:16:11.519Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S7773:src/impl/digits.js:647ec0667be1\"}"}
+{"ts":"2026-12-22T18:16:11.558Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T18:16:11.560Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-22T18:16:11.561Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S7773:src/impl/digits.js:647ec0667be1\"}"}
+{"ts":"2026-12-22T18:16:19.346Z","agent":"crew","event":"rate_wait","detail":"Per-minute limit or busy provider on javascript:S7773:src/impl/digits.js:647ec0667be1; waiting 65s, then retry 1 of 2"}
+{"ts":"2026-12-22T18:17:53.950Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S7773:src/impl/digits.js:647ec0667be1\",\"status\":\"failed\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":12,\"costUsd\":0.017154,\"answer\":\"{\\\"schema_version\\\":1,\\\"session_id\\\":\\\"sess_d88bece3c81ebdc4\\\",\\\"outcome\\\":{\\\"status\\\":\\\"incomplete\\\",\\\"reason\\\":\\\"step_limit\\\"},\\\"exit_code\\\":1,\\\"exit_classification\\\":\\\"incomplete\\\",\\\"turn_ids\\\":[\\\"turn-1\\\"],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"incomplete\\\":{\\\"reason\\\":\\\"step_limit\\\",\\\"had_tool_successes\\\":true},\\\"tools\\\":{\\\"calls\\\":12,\\\"success\"}"}
+{"ts":"2026-12-22T18:17:53.964Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T18:17:53.968Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-22T18:17:53.970Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S7773:src/impl/digits.js:647ec0667be1\"}"}
+{"ts":"2026-12-22T18:18:05.404Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-22T18:19:10.423Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T18:19:10.428Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-22T18:19:10.437Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.227Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.227Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.229Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.229Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.229Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.229Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T18:19:16.230Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T18:19:16.235Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-22T18:19:16.238Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"javascript:S7773:src/impl/digits.js:647ec0667be1\"}"}
+{"ts":"2026-12-22T18:19:20.359Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T18:19:20.363Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-22T18:19:20.365Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T18:19:20.372Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-22T18:19:20.373Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-22T18:19:22.878Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-22T18:19:23.389Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-22T18:19:23.807Z","agent":"verifier","event":"gate_pending","detail":"PR 5: NONE"}

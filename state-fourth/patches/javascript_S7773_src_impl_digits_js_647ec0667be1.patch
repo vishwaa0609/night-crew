@@ -1,0 +1,37 @@
+diff --git a/src/impl/digits.js b/src/impl/digits.js
+index db8dcca..f527424 100644
+--- a/src/impl/digits.js
++++ b/src/impl/digits.js
+@@ -47,8 +47,8 @@ const numberingSystemsUTF16 = {
+ const hanidecChars = numberingSystems.hanidec.replace(/[\[|\]]/g, "").split("");
+ 
+ export function parseDigits(str) {
+-  let value = parseInt(str, 10);
+-  if (isNaN(value)) {
++  let value = Number.parseInt(str, 10);
++  if (Number.isNaN(value)) {
+     value = "";
+     for (let i = 0; i < str.length; i++) {
+       const code = str.charCodeAt(i);
+@@ -64,7 +64,7 @@ export function parseDigits(str) {
+         }
+       }
+     }
+-    return parseInt(value, 10);
++    return Number.parseInt(value, 10);
+   } else {
+     return value;
+   }
+diff --git a/test/impl/digits.test.js b/test/impl/digits.test.js
+new file mode 100644
+index 0000000..584d9ee
+--- /dev/null
++++ b/test/impl/digits.test.js
+@@ -0,0 +1,7 @@
++/* global test expect */
++import { parseDigits } from "../../src/impl/digits.js";
++
++test("parseDigits uses Number.parseInt and Number.isNaN correctly", () => {
++  expect(parseDigits("123")).toBe(123);
++  expect(parseDigits("١٢٣")).toBe(123);
++});
