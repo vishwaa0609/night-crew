@@ -1,5 +1,5 @@
 diff --git a/src/zones/IANAZone.js b/src/zones/IANAZone.js
-index dea03c9..08378f0 100644
+index dea03c9..f29a5c5 100644
 --- a/src/zones/IANAZone.js
 +++ b/src/zones/IANAZone.js
 @@ -48,7 +48,7 @@ function partsOffset(dtf, date) {
@@ -20,7 +20,7 @@ index dea03c9..08378f0 100644
      const date = new Date(ts);
  
 -    if (isNaN(date)) return NaN;
-+    if (Number.isNaN(date.getTime())) return Number.NaN;
++    if (Number.isNaN(date)) return Number.NaN;
  
      const dtf = makeDTF(this.name);
      let [year, month, day, adOrBc, hour, minute, second] = dtf.formatToParts
