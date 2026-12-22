@@ -1,12 +1,16 @@
 diff --git a/test/datetime/degrade.test.js b/test/datetime/degrade.test.js
-index cd5fc6b..fb5693d 100644
+index cd5fc6b..5f5cf25 100644
 --- a/test/datetime/degrade.test.js
 +++ b/test/datetime/degrade.test.js
-@@ -10,3 +10,7 @@ Helpers.withoutRTF("calling toRelative falls back to English", () => {
+@@ -10,3 +10,11 @@ Helpers.withoutRTF("calling toRelative falls back to English", () => {
      })
    ).toBe("in 32 years");
  });
 +
-+test("degrade test placeholder for S2187", () => {
-+  expect(true).toBe(true);
++Helpers.withoutRTF("calling toRelativeLocaleMapping falls back to English", () => {
++  expect(
++    DateTime.fromISO("2014-08-06", { locale: "fr" }).toRelativeCalendar({
++      base: DateTime.fromISO("1982-05-25"),
++    })
++  ).toBe("in 32 years");
 +});
