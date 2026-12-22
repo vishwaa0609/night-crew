@@ -1,0 +1,17 @@
+diff --git a/test/datetime/tokenParse.test.js b/test/datetime/tokenParse.test.js
+index 7e0c01b..a465432 100644
+--- a/test/datetime/tokenParse.test.js
++++ b/test/datetime/tokenParse.test.js
+@@ -356,7 +356,11 @@ test("DateTime.fromFormat() uses case-insensitive matching", () => {
+   expect(i.day).toBe(25);
+ });
+ 
+-test("DateTime.fromFormat() parses offsets", () => {});
++test("DateTime.fromFormat() parses offsets", () => {
++  const d = DateTime.fromFormat("1982-05-25 12:00:00 -0200", "yyyy-MM-dd HH:mm:ss Z");
++  expect(d.isValid).toBe(true);
++  expect(d.offset).toBe(-120);
++});
+ 
+ test("DateTime.fromFormat() validates weekday numbers", () => {
+   let d = DateTime.fromFormat("2, 05/25/1982", "E, LL/dd/yyyy");
