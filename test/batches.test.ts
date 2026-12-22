@@ -84,3 +84,18 @@ test('describeBatch shows the flagged lines with context when the source is give
   assert.match(describeBatch(batch, src), /flagged code in a\.ts[\s\S]*   5\| line5/);
   assert.doesNotMatch(describeBatch(batch), /flagged code/);
 });
+
+test('planBatches puts untried work before work that was tried and rejected', () => {
+  const mk = (key: string, file: string, rule: string, severity: string): SonarIssue =>
+    ({ key, file, rule, severity, message: 'm', line: 1 }) as unknown as SonarIssue;
+  const issues = [
+    mk('a', 'src/duration.js', 'javascript:S8786', 'MAJOR'),
+    mk('b', 'src/zones/IANAZone.js', 'javascript:S8786', 'MAJOR'),
+    mk('c', 'src/datetime.js', 'javascript:S7773', 'MINOR'),
+  ];
+  const tried = new Set([planBatches([issues[0]])[0].key]);
+  const plan = planBatches(issues, {
+    tries: (b) => (tried.has(b.key) ? 1 : 0) + (b.rule === 'javascript:S8786' ? 1 : 0),
+  });
+  assert.deepStrictEqual(plan.map((b) => b.file), ['src/datetime.js', 'src/zones/IANAZone.js', 'src/duration.js']);
+});

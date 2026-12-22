@@ -11,6 +11,21 @@ import { createOmega } from '@future-agi/omega-core';
 
 /** Attempts per batch across shifts before the crew leaves it alone. */
 export const MAX_BATCH_ATTEMPTS = 3;
+
+/**
+ * Sort weight for a batch from its tries without a PR: its own attempts count most, so every untried
+ * batch goes before any tried one; among those, batches of a rule that was tried and rejected go last.
+ */
+export function triesWithoutPr(entries: any[], batch: { key: string; rule: string }): number {
+  let own = 0;
+  let rule = 0;
+  for (const e of entries) {
+    if (e.status === 'pr_opened') continue;
+    if (e.key === batch.key) own += e.attempts ?? 0;
+    else if (e.rule === batch.rule || String(e.key).startsWith(`${batch.rule}:`)) rule += e.attempts ?? 0;
+  }
+  return own * 1000 + rule;
+}
 /** After MAX_BATCH_ATTEMPTS, a batch rests this long, then gets more tries (with the last rejection as feedback). */
 export const RETRY_COOLDOWN_H = 12;
 export const MAX_TOTAL_ATTEMPTS = 6;
@@ -538,6 +553,7 @@ export async function runNightShift(
     skip: (key: string) =>
       (!!only && !key.includes(only)) ||
       shouldSkipBatch(ledger.get(key), { retryAll, wronglyClaimed: wronglyClaimedPr.has(key), now: now() }),
+    tries: (b) => triesWithoutPr(ledger.list(), b),
   });
   for (const b of plannedBatches) {
     const entry = ledger.get(b.key);
