@@ -1,0 +1,14 @@
+[
+  {
+    "key": "javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5",
+    "rule": "javascript:S2187",
+    "file": "test/datetime/degrade.test.js",
+    "issueKeys": [
+      "AaKcAjMNgA11NSt9LM5K"
+    ],
+    "status": "failed",
+    "reason": "Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n",
+    "attempts": 1,
+    "updatedAt": "2026-12-22T04:34:59.717Z"
+  }
+]

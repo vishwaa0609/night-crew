@@ -1,0 +1,1 @@
+{"key":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5","rule":"javascript:S2187","file":"test/datetime/degrade.test.js","issues":[{"key":"AaKcAjMNgA11NSt9LM5K","rule":"javascript:S2187","severity":"BLOCKER","type":"CODE_SMELL","message":"Add some tests to this file or delete it.","file":"test/datetime/degrade.test.js","effort":"5min"}]}

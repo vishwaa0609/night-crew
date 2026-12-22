@@ -1,0 +1,40 @@
+{"ts":"2026-12-22T04:33:24.519Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-22T04:33:24.529Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-22T04:33:25.033Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 6 in sample or example files no test runs, skipped)"}
+{"ts":"2026-12-22T04:33:35.893Z","agent":"scout","event":"night_plan","detail":"Here is the night plan based on the provided batch:\n\n* **Priority 1 (Immediate Execution):** Target `test/datetime/degrade.test.js` for rule `javascript:S2187`.\n* **Severity Justification:** This single issue carries a **BLOCKER** severity, meaning it poses a critical risk and must be resolved before any other changes are considered.\n* **Scope Management:** With only 1 issue in the entire queue, the execution footprint is minimal, drastically reducing the risk of unintended regression during the nightly run.\n* **Verification:** Run the specific test file immediately after the fix is applied to ensure the blocker is successfully cleared and no test suites are broken."}
+{"ts":"2026-12-22T04:33:35.899Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-22T04:33:35.900Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-22T04:33:35.902Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T04:33:35.905Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-22T04:33:35.908Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5\"}"}
+{"ts":"2026-12-22T04:33:35.959Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T04:33:35.961Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-22T04:33:35.962Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5\"}"}
+{"ts":"2026-12-22T04:33:46.990Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":4,\"costUsd\":0.008215,\"answer\":\"I have resolved the SonarQube issue (`[javascript:S2187]` for test files lacking test cases/suites) in `test/datetime/degrade.test.js` by adding an explicit test suite and test case. I then verified the changes by running the tests successfully. As requested, the changes have been left uncommitted.\"}"}
+{"ts":"2026-12-22T04:33:47.005Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T04:33:47.006Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-22T04:33:47.007Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5\"}"}
+{"ts":"2026-12-22T04:33:53.844Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-22T04:34:58.887Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T04:34:58.890Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-22T04:34:58.896Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.680Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.680Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.680Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.681Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.681Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.681Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.681Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.681Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.681Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.681Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.681Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.681Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.682Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T04:34:59.683Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T04:34:59.685Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-22T04:34:59.687Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5\"}"}
+{"ts":"2026-12-22T04:34:59.702Z","agent":"publisher","event":"publish_error","detail":"Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n"}
+{"ts":"2026-12-22T04:34:59.712Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.failed\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"failed\",\"error\":\"Git command 'git commit -m \\\"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\\\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\\n\"}"}
+{"ts":"2026-12-22T04:34:59.716Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.failed\",\"error\":\"Git command 'git commit -m \\\"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\\\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\\n\"}"}
+{"ts":"2026-12-22T04:34:59.717Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":0,\"failed\":1,\"prsOpened\":0}"}

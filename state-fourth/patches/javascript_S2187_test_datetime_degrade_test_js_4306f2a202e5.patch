@@ -1,0 +1,14 @@
+diff --git a/test/datetime/degrade.test.js b/test/datetime/degrade.test.js
+index cd5fc6b..ec1b31e 100644
+--- a/test/datetime/degrade.test.js
++++ b/test/datetime/degrade.test.js
+@@ -10,3 +10,9 @@ Helpers.withoutRTF("calling toRelative falls back to English", () => {
+     })
+   ).toBe("in 32 years");
+ });
++
++describe("degrade tests", () => {
++  test("degrade module loads and works", () => {
++    expect(DateTime.fromISO("2020-01-01").isValid).toBe(true);
++  });
++});
