@@ -39,6 +39,7 @@ export function planBatches(
     if (!file || !rule) continue;
     // The crew's token has no `workflow` scope, so GitHub refuses pushes that touch workflow files.
     if (isWorkflowFile(file)) continue;
+    if (isExampleFile(file)) continue;
     const groupKey = `${file}::${rule}`;
     let list = groups.get(groupKey);
     if (!list) {
@@ -123,6 +124,14 @@ ${issueLines}${excerptBlock(batch, source)}${batch.previousRejection ? `\nAn ear
 
 export function isWorkflowFile(file: string): boolean {
   return file.startsWith('.github/workflows/');
+}
+
+/**
+ * Sample and example scripts are run by no test, so the coverage check can never pass a fix there
+ * (class-validator's sample/ files took every batch for a night). The crew leaves them alone.
+ */
+export function isExampleFile(file: string): boolean {
+  return /(^|\/)(samples?|examples?|demos?)\//.test(file);
 }
 
 /** A check failure that Tirion can fix in one more pass over its own change. */
