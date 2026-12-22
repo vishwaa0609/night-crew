@@ -49,5 +49,17 @@
     "reason": "Review rejected: No files changed and the issue was not fixed.",
     "attempts": 1,
     "updatedAt": "2026-12-22T11:32:18.245Z"
+  },
+  {
+    "key": "javascript:S7773:src/duration.js:513566f465bd",
+    "rule": "javascript:S7773",
+    "file": "src/duration.js",
+    "issueKeys": [
+      "AaKcAjIdgA11NSt9LM4p"
+    ],
+    "status": "rejected",
+    "reason": "Review rejected: A test expectation was changed (`toBeFalsy()` to `toBe(Number.NaN)`), which violates the rule against editing existing test expected values.",
+    "attempts": 1,
+    "updatedAt": "2026-12-22T13:39:22.922Z"
   }
 ]

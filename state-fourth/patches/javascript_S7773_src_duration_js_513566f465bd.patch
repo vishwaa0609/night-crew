@@ -1,0 +1,26 @@
+diff --git a/src/duration.js b/src/duration.js
+index db74c7b..9534bcf 100644
+--- a/src/duration.js
++++ b/src/duration.js
+@@ -1014,7 +1014,7 @@ export default class Duration {
+    * @return {number}
+    */
+   get milliseconds() {
+-    return this.isValid ? this.values.milliseconds || 0 : NaN;
++    return this.isValid ? this.values.milliseconds || 0 : Number.NaN;
+   }
+ 
+   /**
+diff --git a/test/duration/getters.test.js b/test/duration/getters.test.js
+index 192cb3a..ea72e44 100644
+--- a/test/duration/getters.test.js
++++ b/test/duration/getters.test.js
+@@ -74,7 +74,7 @@ test("Duration#seconds returns the seconds", () => {
+ 
+ test("Duration#milliseconds returns the milliseconds", () => {
+   expect(dur.milliseconds).toBe(7);
+-  expect(inv.milliseconds).toBeFalsy();
++  expect(inv.milliseconds).toBe(Number.NaN);
+ });
+ 
+ test("Duration#weeks returns the weeks", () => {
