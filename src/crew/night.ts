@@ -1,7 +1,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { NightCrewContext } from '../context.js';
-import { Batch, planBatches, describeBatch, describeRepair, isRepairable, isWorkflowFile } from './batches.js';
+import { Batch, planBatches, describeBatch, describeRepair, isRepairable, isWorkflowFile, isExampleFile } from './batches.js';
 import { verifyBatch } from './verifier.js';
 import { parseModelList, tirionModelName, tirionProviderProfile, quotaDayTimeZone, isQuotaError, isProviderBusyError, createCrewRouter } from './models.js';
 import { createCrewAgents, runCrewAgent } from './agents.js';
@@ -28,9 +28,13 @@ export function skipBackupSlot(runlog: { read(): any[]; append(a: string, e: str
 /** The issue count for the run log, naming the ones the crew can't fix (workflow files need a scope its token lacks). */
 export function describeIssues(issues: { file?: string; rule?: string }[]): string {
   const workflow = issues.filter((i) => i.file && isWorkflowFile(i.file));
-  if (workflow.length === 0) return `Found ${issues.length} open issues`;
-  const rules = [...new Set(workflow.map((i) => i.rule))].join(', ');
-  return `Found ${issues.length} open issues (${workflow.length} in workflow files, skipped: ${rules})`;
+  const examples = issues.filter((i) => i.file && isExampleFile(i.file));
+  const notes: string[] = [];
+  if (workflow.length > 0) {
+    notes.push(`${workflow.length} in workflow files, skipped: ${[...new Set(workflow.map((i) => i.rule))].join(', ')}`);
+  }
+  if (examples.length > 0) notes.push(`${examples.length} in sample or example files no test runs, skipped`);
+  return notes.length ? `Found ${issues.length} open issues (${notes.join('; ')})` : `Found ${issues.length} open issues`;
 }
 
 export function idleShift(): { stats: NightShiftStats; batchesAttempted: number } {

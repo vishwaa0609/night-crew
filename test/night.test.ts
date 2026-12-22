@@ -414,3 +414,18 @@ test('describeIssues names issues in workflow files that the crew skips', async 
     'Found 3 open issues (2 in workflow files, skipped: githubactions:S7637)',
   );
 });
+
+test('describeIssues and planBatches leave sample and example files alone', async () => {
+  const { describeIssues } = await import('../src/crew/night.js');
+  const { planBatches, isExampleFile } = await import('../src/crew/batches.js');
+  assert.ok(isExampleFile('sample/sample5-schemas/app.ts'));
+  assert.ok(isExampleFile('packages/x/examples/demo.ts'));
+  assert.ok(!isExampleFile('src/validation/Validator.ts'));
+  assert.ok(!isExampleFile('src/sampler.ts'));
+  const issues = [
+    { key: 'a', rule: 'ts:S9383', file: 'sample/sample5-schemas/app.ts', line: 3, severity: 'MAJOR', message: 'm' },
+    { key: 'b', rule: 'ts:S1', file: 'src/a.ts', line: 1, severity: 'MINOR', message: 'm' },
+  ] as any[];
+  assert.deepStrictEqual(planBatches(issues).map((b) => b.file), ['src/a.ts']);
+  assert.strictEqual(describeIssues(issues), 'Found 2 open issues (1 in sample or example files no test runs, skipped)');
+});
