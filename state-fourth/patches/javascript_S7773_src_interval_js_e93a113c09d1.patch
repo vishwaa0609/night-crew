@@ -1,0 +1,22 @@
+diff --git a/src/interval.js b/src/interval.js
+index 5b088cb..930527e 100644
+--- a/src/interval.js
++++ b/src/interval.js
+@@ -254,7 +254,7 @@ export default class Interval {
+    * @return {number}
+    */
+   length(unit = "milliseconds") {
+-    return this.isValid ? this.toDuration(...[unit]).get(unit) : NaN;
++    return this.isValid ? this.toDuration(...[unit]).get(unit) : Number.NaN;
+   }
+ 
+   /**
+@@ -267,7 +267,7 @@ export default class Interval {
+    * @return {number}
+    */
+   count(unit = "milliseconds", opts) {
+-    if (!this.isValid) return NaN;
++    if (!this.isValid) return Number.NaN;
+     const start = this.start.startOf(unit, opts);
+     let end;
+     if (opts?.useLocaleWeeks) {
