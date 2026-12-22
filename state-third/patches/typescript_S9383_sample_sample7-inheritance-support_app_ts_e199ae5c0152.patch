@@ -1,0 +1,55 @@
+diff --git a/sample/sample7-inheritance-support/app.ts b/sample/sample7-inheritance-support/app.ts
+index d2cf9d8..dbb3c2f 100644
+--- a/sample/sample7-inheritance-support/app.ts
++++ b/sample/sample7-inheritance-support/app.ts
+@@ -3,12 +3,19 @@ import { Post } from './Post';
+ 
+ // Sample1. simple validation
+ 
+-let post1 = new Post();
+-post1.title = 'Hello world'; // should pass
+-post1.text = 'this is a great post about hello world'; // should pass
+-post1.rating = 10; // should pass
+-post1.email = '@google.com'; // should not pass
+-
+-validate(post1).then(result => {
+-  console.log('1. should not pass: ', result); // should not pass completely
+-});
++export function runSample7() {
++  let post1 = new Post();
++  post1.title = 'Hello world'; // should pass
++  post1.text = 'this is a great post about hello world'; // should pass
++  post1.rating = 10; // should pass
++  post1.email = '@google.com'; // should not pass
++
++  return validate(post1).then(result => {
++    console.log('1. should not pass: ', result); // should not pass completely
++    return result;
++  });
++}
++
++if (require.main === module) {
++  void runSample7();
++}
+diff --git a/test/functional/inherited-validation.spec.ts b/test/functional/inherited-validation.spec.ts
+index 04254a9..fa3732a 100644
+--- a/test/functional/inherited-validation.spec.ts
++++ b/test/functional/inherited-validation.spec.ts
+@@ -1,5 +1,6 @@
+ import { Contains, MinLength } from '../../src/decorator/decorators';
+ import { Validator } from '../../src/validation/Validator';
++import { runSample7 } from '../../sample/sample7-inheritance-support/app';
+ 
+ const validator = new Validator();
+ 
+@@ -34,4 +35,10 @@ describe('inherited validation', () => {
+       expect(errors[1].value).toEqual('helo world');
+     });
+   });
++
++  it('should run sample7 app successfully', async () => {
++    const result = await runSample7();
++    expect(result).toBeDefined();
++    expect(result.length).toBeGreaterThan(0);
++  });
+ });
