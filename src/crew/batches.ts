@@ -127,11 +127,11 @@ export function isWorkflowFile(file: string): boolean {
 }
 
 /**
- * Sample and example scripts are run by no test, so the coverage check can never pass a fix there
+ * Sample, example, docs-site and benchmark scripts are run by no test, so the coverage check can never pass a fix there
  * (class-validator's sample/ files took every batch for a night). The crew leaves them alone.
  */
 export function isExampleFile(file: string): boolean {
-  return /(^|\/)(samples?|examples?|demos?)\//.test(file);
+  return /(^|\/)(samples?|examples?|demos?|site|docs?|benchmarks?|docker)\//.test(file);
 }
 
 /** A check failure that Tirion can fix in one more pass over its own change. */
