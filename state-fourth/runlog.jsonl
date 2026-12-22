@@ -342,3 +342,45 @@
 {"ts":"2026-12-22T14:06:30.016Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
 {"ts":"2026-12-22T14:06:31.806Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-22T14:06:32.174Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-22T14:52:12.301Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-22T14:52:12.306Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-22T14:52:12.731Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-22T14:52:16.264Z","agent":"scout","event":"night_plan","detail":"* **Batch 1:** `src/zones/IANAZone.js` for rule `javascript:S8786` (1 issue, MAJOR severity).\n* **Rationale:** Since there is only a single planned batch in the list, it takes top priority.\n* **Impact:** Addressing this MAJOR severity issue immediately removes the only technical debt item in the queue.\n* **Execution:** Run the fix on `IANAZone.js`, verify functionality, and close out the night's plan."}
+{"ts":"2026-12-22T14:52:16.268Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-22T14:52:16.269Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-22T14:52:16.271Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T14:52:16.273Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-22T14:52:16.276Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b\"}"}
+{"ts":"2026-12-22T14:52:16.302Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T14:52:16.305Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-22T14:52:16.306Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b\"}"}
+{"ts":"2026-12-22T14:52:35.275Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":6,\"costUsd\":0.012614,\"answer\":\"I have successfully fixed the SonarQube issue ([javascript:S8786]) in `src/zones/IANAZone.js` by anchoring the regular expression in `hackyOffset` with `^` and `$` to eliminate super-linear backtracking performance. Verified that existing IANA zone tests pass successfully. As requested, changes are \"}"}
+{"ts":"2026-12-22T14:52:35.289Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T14:52:35.290Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-22T14:52:35.290Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b\"}"}
+{"ts":"2026-12-22T14:52:42.493Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before Tirion's repair pass (tokens-per-minute limit)"}
+{"ts":"2026-12-22T14:53:47.559Z","agent":"fixer","event":"repair_started","detail":"{\"batchKey\":\"javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b\",\"reasons\":[\"No test runs changed line(s) 36 of src/zones/IANAZone.js; add a test that covers them\"]}"}
+{"ts":"2026-12-22T14:54:04.297Z","agent":"fixer","event":"repair_result","detail":"{\"batchKey\":\"javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b\",\"status\":\"failed\",\"toolCalls\":12,\"costUsd\":0.023351,\"answer\":\"{\\\"schema_version\\\":1,\\\"session_id\\\":\\\"sess_46af073a4e695e54\\\",\\\"outcome\\\":{\\\"status\\\":\\\"incomplete\\\",\\\"reason\\\":\\\"step_limit\\\"},\\\"exit_code\\\":1,\\\"exit_classification\\\":\\\"incomplete\\\",\\\"turn_ids\\\":[\\\"turn-1\\\"],\\\"stop_reason\\\":\\\"end_turn\\\",\\\"incomplete\\\":{\\\"reason\\\":\\\"step_limit\\\",\\\"had_tool_successes\\\":true},\\\"tools\\\":{\\\"calls\\\":12,\\\"success\"}"}
+{"ts":"2026-12-22T14:54:04.312Z","agent":"verifier","event":"repair_checked","detail":"{\"batchKey\":\"javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b\",\"ok\":false,\"reasons\":[\"No files changed\"]}"}
+{"ts":"2026-12-22T14:54:04.318Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T14:54:04.320Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-22T14:54:04.324Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.010Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.010Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.010Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.010Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.010Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.011Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.011Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.011Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.011Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-22T14:54:13.012Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T14:54:13.013Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-22T14:54:13.015Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b\",\"reason\":\"Review rejected: No files changed\"}"}
+{"ts":"2026-12-22T14:54:13.015Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T14:54:13.016Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-22T14:54:13.016Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T14:54:13.018Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-22T14:54:13.019Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-22T14:54:14.808Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-22T14:54:15.242Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
