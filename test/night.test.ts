@@ -442,3 +442,15 @@ test('planBatches tries source files before test files', async () => {
   ] as any[];
   assert.deepStrictEqual(planBatches(issues).map((b) => b.file), ['src/impl/util.js', 'test/datetime/tokenParse.test.js']);
 });
+
+test('triesWithoutPr weighs own attempts over other batches of its rule, and skips PRs', async () => {
+  const { triesWithoutPr } = await import('../src/crew/night.js');
+  const entries = [
+    { key: 'javascript:S8786:src/duration.js:x', rule: 'javascript:S8786', status: 'rejected', attempts: 1 },
+    { key: 'javascript:S2871:src/impl/english.js:y', rule: 'javascript:S2871', status: 'pr_opened', attempts: 1 },
+  ];
+  assert.strictEqual(triesWithoutPr(entries, { key: 'javascript:S8786:src/duration.js:x', rule: 'javascript:S8786' }), 1000);
+  assert.strictEqual(triesWithoutPr(entries, { key: 'javascript:S8786:src/zones/IANAZone.js:z', rule: 'javascript:S8786' }), 1);
+  assert.strictEqual(triesWithoutPr(entries, { key: 'javascript:S2871:src/other.js:w', rule: 'javascript:S2871' }), 0);
+  assert.strictEqual(triesWithoutPr(entries, { key: 'javascript:S7773:src/datetime.js:v', rule: 'javascript:S7773' }), 0);
+});

@@ -24,10 +24,13 @@ export function planBatches(
     maxBatchSize = 5,
     maxBatches = 20,
     skip = (key: string) => false,
+    tries = () => 0,
   }: {
     maxBatchSize?: number;
     maxBatches?: number;
     skip?: (key: string) => boolean;
+    /** How often this batch, or another batch of its rule, was tried without a PR. Fewer tries go first. */
+    tries?: (batch: Batch) => number;
   } = {}
 ): Batch[] {
   // Group issues by file then rule
@@ -76,11 +79,15 @@ export function planBatches(
   }
 
   // Source files first (test-file issues, such as a test with no assertion, are harder for Tirion and
-  // fix no product code), then by severity of the highest severity issue, then by fewest issues.
+  // fix no product code), then untried work before work that was tried and rejected (so one hard
+  // issue doesn't use every run's single batch), then by severity of the highest severity issue, then by fewest issues.
   rawBatches.sort((a, b) => {
     const testA = isTestFile(a.file) ? 1 : 0;
     const testB = isTestFile(b.file) ? 1 : 0;
     if (testA !== testB) return testA - testB;
+    const triesA = tries(a);
+    const triesB = tries(b);
+    if (triesA !== triesB) return triesA - triesB;
     const minSevA = Math.min(...a.issues.map((iss) => SEVERITY_ORDER[iss.severity?.toUpperCase()] || 99));
     const minSevB = Math.min(...b.issues.map((iss) => SEVERITY_ORDER[iss.severity?.toUpperCase()] || 99));
 
