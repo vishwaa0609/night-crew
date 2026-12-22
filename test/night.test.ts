@@ -422,10 +422,14 @@ test('describeIssues and planBatches leave sample and example files alone', asyn
   assert.ok(isExampleFile('packages/x/examples/demo.ts'));
   assert.ok(!isExampleFile('src/validation/Validator.ts'));
   assert.ok(!isExampleFile('src/sampler.ts'));
+  assert.ok(isExampleFile('site/demo/demo.js'));
+  assert.ok(isExampleFile('benchmarks/datetime.js'));
+  assert.ok(isExampleFile('docs/intro.js'));
+  assert.ok(!isExampleFile('src/website.js'));
   const issues = [
     { key: 'a', rule: 'ts:S9383', file: 'sample/sample5-schemas/app.ts', line: 3, severity: 'MAJOR', message: 'm' },
     { key: 'b', rule: 'ts:S1', file: 'src/a.ts', line: 1, severity: 'MINOR', message: 'm' },
   ] as any[];
   assert.deepStrictEqual(planBatches(issues).map((b) => b.file), ['src/a.ts']);
-  assert.strictEqual(describeIssues(issues), 'Found 2 open issues (1 in sample or example files no test runs, skipped)');
+  assert.strictEqual(describeIssues(issues), 'Found 2 open issues (1 in sample, example, docs, benchmark or docker files no test runs, skipped)');
 });

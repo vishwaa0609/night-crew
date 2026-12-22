@@ -33,7 +33,7 @@ export function describeIssues(issues: { file?: string; rule?: string }[]): stri
   if (workflow.length > 0) {
     notes.push(`${workflow.length} in workflow files, skipped: ${[...new Set(workflow.map((i) => i.rule))].join(', ')}`);
   }
-  if (examples.length > 0) notes.push(`${examples.length} in sample or example files no test runs, skipped`);
+  if (examples.length > 0) notes.push(`${examples.length} in sample, example, docs, benchmark or docker files no test runs, skipped`);
   return notes.length ? `Found ${issues.length} open issues (${notes.join('; ')})` : `Found ${issues.length} open issues`;
 }
 
