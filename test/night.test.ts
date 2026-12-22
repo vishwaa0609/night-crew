@@ -433,3 +433,12 @@ test('describeIssues and planBatches leave sample and example files alone', asyn
   assert.deepStrictEqual(planBatches(issues).map((b) => b.file), ['src/a.ts']);
   assert.strictEqual(describeIssues(issues), 'Found 2 open issues (1 in sample, example, docs, benchmark or docker files no test runs, skipped)');
 });
+
+test('planBatches tries source files before test files', async () => {
+  const { planBatches } = await import('../src/crew/batches.js');
+  const issues = [
+    { key: 'a', rule: 'js:S2699', file: 'test/datetime/tokenParse.test.js', line: 3, severity: 'BLOCKER', message: 'm' },
+    { key: 'b', rule: 'js:S7773', file: 'src/impl/util.js', line: 1, severity: 'MINOR', message: 'm' },
+  ] as any[];
+  assert.deepStrictEqual(planBatches(issues).map((b) => b.file), ['src/impl/util.js', 'test/datetime/tokenParse.test.js']);
+});

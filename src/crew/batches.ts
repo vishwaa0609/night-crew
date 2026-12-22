@@ -75,8 +75,12 @@ export function planBatches(
     }
   }
 
-  // Sort batches by severity of highest severity issue in batch, then by fewest issues
+  // Source files first (test-file issues, such as a test with no assertion, are harder for Tirion and
+  // fix no product code), then by severity of the highest severity issue, then by fewest issues.
   rawBatches.sort((a, b) => {
+    const testA = isTestFile(a.file) ? 1 : 0;
+    const testB = isTestFile(b.file) ? 1 : 0;
+    if (testA !== testB) return testA - testB;
     const minSevA = Math.min(...a.issues.map((iss) => SEVERITY_ORDER[iss.severity?.toUpperCase()] || 99));
     const minSevB = Math.min(...b.issues.map((iss) => SEVERITY_ORDER[iss.severity?.toUpperCase()] || 99));
 
@@ -150,4 +154,8 @@ function excerptBlock(batch: Batch, source?: string): string {
   const lines = batch.issues.map((i) => i.line).filter((l): l is number => typeof l === 'number');
   if (!source || lines.length === 0) return '';
   return `\nThe flagged code in ${batch.file} (line numbers on the left; edit the file directly, no need to search for it):\n\`\`\`\n${codeExcerpt(source, lines)}\n\`\`\``;
+}
+
+export function isTestFile(file: string): boolean {
+  return /(^|[\\/])(__tests__|tests?)[\\/]/.test(file) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(file);
 }

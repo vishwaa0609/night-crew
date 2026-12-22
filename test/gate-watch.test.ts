@@ -79,3 +79,23 @@ test('a 404 right after the PR opens counts as pending, not an error', async () 
   assert.ok(t.events.some((e) => e.startsWith('gate_pending')));
   assert.ok(!t.events.some((e) => e.startsWith('gate_error')));
 });
+
+test('a PR SonarQube could not analyse says why', async () => {
+  const t = makeCtx({ 1: { status: 'NONE', conditions: [] } }, [{ key: 'a', prNumber: 1, status: 'pr_opened' }]);
+  (t.ctx.sonar as any).failedAnalysis = async () => 'Automatic Analysis failed';
+  await watchQualityGates(t.ctx as any);
+  assert.deepStrictEqual(t.events, ['gate_pending PR 1: NONE (SonarQube analysis failed: Automatic Analysis failed)']);
+});
+
+test('SonarClient.failedAnalysis reports only a failed latest analysis of that PR', async () => {
+  const { SonarClient } = await import('../src/sonar/client.js');
+  const client: any = new (SonarClient as any)({ token: 't', host: 'https://example.invalid', organization: 'o' });
+  client.request = async () => ({ tasks: [
+    { pullRequest: '2', status: 'SUCCESS' },
+    { pullRequest: '1', status: 'FAILED', errorMessage: 'boom' },
+    { pullRequest: '1', status: 'SUCCESS' },
+  ] });
+  assert.strictEqual(await client.failedAnalysis('p', 1), 'boom');
+  assert.strictEqual(await client.failedAnalysis('p', 2), undefined);
+  assert.strictEqual(await client.failedAnalysis('p', 3), undefined);
+});

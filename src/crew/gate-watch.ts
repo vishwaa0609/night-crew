@@ -44,7 +44,9 @@ export async function watchQualityGates(ctx: {
         ctx.runlog.append('verifier', 'gate_failed', `PR ${prNumber}: ${why}; PR closed, batch requeued`);
         ctx.ledger.upsert({ key: entry.key, gate: 'ERROR', status: 'failed', reason: `Quality gate failed on PR ${prNumber}: ${why}` });
       } else {
-        ctx.runlog.append('verifier', 'gate_pending', `PR ${prNumber}: ${gate.status}`);
+        // NONE means SonarQube has no analysis of the PR; say why when its last attempt failed.
+        const why = gate.status === 'NONE' && ctx.sonar.failedAnalysis ? await ctx.sonar.failedAnalysis(ctx.projectKey, prNumber).catch(() => undefined) : undefined;
+        ctx.runlog.append('verifier', 'gate_pending', `PR ${prNumber}: ${gate.status}${why ? ` (SonarQube analysis failed: ${why})` : ''}`);
       }
     } catch (err: any) {
       const message = String(err?.message ?? err);
