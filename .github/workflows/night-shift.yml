@@ -4,13 +4,15 @@ on:
   schedule:
     # Free tier, slow pacing: six runs, one batch each, 00:30 to 08:30 IST. Gemini's quota day resets at
     # midnight Pacific (13:30 IST), so the whole night falls in one quota day.
-    # Daytime shift as well: 13:30 to 21:00 IST (Gemini's quota day starts at 13:30 IST).
+    # Daytime shift as well: 13:30 to 23:00 IST (Gemini's quota day starts at 13:30 IST).
     - cron: '0 8 * * *'
     - cron: '30 9 * * *'
     - cron: '0 11 * * *'
     - cron: '30 12 * * *'
     - cron: '0 14 * * *'
     - cron: '30 15 * * *'
+    - cron: '30 16 * * *'
+    - cron: '30 17 * * *'
     - cron: '0 19 * * *'
     - cron: '30 20 * * *'
     - cron: '0 22 * * *'
@@ -25,6 +27,8 @@ on:
     - cron: '10 13 * * *'
     - cron: '40 14 * * *'
     - cron: '10 16 * * *'
+    - cron: '10 17 * * *'
+    - cron: '10 18 * * *'
     - cron: '40 19 * * *'
     - cron: '10 21 * * *'
     - cron: '40 22 * * *'
