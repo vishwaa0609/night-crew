@@ -275,3 +275,188 @@
 04:48:45  crew       workflow_event  {"kind":"workflow.step.failed","step":"publish","superstep":5,"attempt":1,"status":"failed","error":"Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n"}
 04:48:45  crew       workflow_event  {"kind":"workflow.failed","error":"Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n"}
 04:48:45  crew       shift_ended     {"issuesFound":71,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":0,"failed":1,"prsOpened":0}
+04:33:24  crew       shift_started   Night shift started (schedule)
+04:33:24  crew       sweep_stale     Swept 0 stale Tirion sessions
+04:33:25  scout      issues_listed   Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 6 in sample or example files no test runs, skipped)
+04:33:35  scout      night_plan      Here is the night plan based on the provided batch:
+
+* **Priority 1 (Immediate Execution):** Target `test/datetime/degrade.test.js` for rule `javascript:S2187`.
+* **Severity Justification:** This single issue carries a **BLOCKER** severity, meaning it poses a critical risk and must be resolved before any other changes are considered.
+* **Scope Management:** With only 1 issue in the entire queue, the execution footprint is minimal, drastically reducing the risk of unintended regression during the nightly run.
+* **Verification:** Run the specific test file immediately after the fix is applied to ensure the blocker is successfully cleared and no test suites are broken.
+04:33:35  crew       workflow_event  {"kind":"workflow.started"}
+04:33:35  crew       workflow_event  {"kind":"workflow.step.started","step":"input","superstep":0}
+04:33:35  crew       workflow_event  {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+04:33:35  crew       workflow_event  {"kind":"workflow.step.started","step":"prepare","superstep":1}
+04:33:35  fixer      prepare         {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:33:35  crew       workflow_event  {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+04:33:35  crew       workflow_event  {"kind":"workflow.step.started","step":"fix","superstep":2}
+04:33:35  fixer      fix             {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:33:46  fixer      fix_result      {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":4,"costUsd":0.008215,"answer":"I have resolved the SonarQube issue (`[javascript:S2187]` for test files lacking test cases/suites) in `test/datetime/degrade.test.js` by adding an explicit test suite and test case. I then verified the changes by running the tests successfully. As requested, the changes have been left uncommitted."}
+04:33:47  crew       workflow_event  {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+04:33:47  crew       workflow_event  {"kind":"workflow.step.started","step":"check","superstep":3}
+04:33:47  verifier   check           {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:33:53  crew       pacing_wait     Waiting 65s before the reviewer (tokens-per-minute limit)
+04:34:58  crew       workflow_event  {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+04:34:58  crew       workflow_event  {"kind":"workflow.step.started","step":"review","superstep":4}
+04:34:58  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:34:59  crew       workflow_event  {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+04:34:59  crew       workflow_event  {"kind":"workflow.step.started","step":"publish","superstep":5}
+04:34:59  publisher  publish         {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:34:59  publisher  publish_error   Git command 'git commit -m "fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file
+
+04:34:59  crew       workflow_event  {"kind":"workflow.step.failed","step":"publish","superstep":5,"attempt":1,"status":"failed","error":"Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n"}
+04:34:59  crew       workflow_event  {"kind":"workflow.failed","error":"Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n"}
+04:34:59  crew       shift_ended     {"issuesFound":71,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":0,"failed":1,"prsOpened":0}
+04:39:06  crew       shift_started   Night shift started (workflow_dispatch)
+04:39:06  crew       sweep_stale     Swept 0 stale Tirion sessions
+04:39:07  scout      issues_listed   Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)
+04:39:12  scout      night_plan      Here is the night plan based on the provided batch:
+
+* **Prioritize the Blockers:** The single planned batch (`javascript:S2187`) carries a **BLOCKER** severity and must be executed first to eliminate critical risk.
+* **Single Target Efficiency:** Focus solely on `test/datetime/degrade.test.js` to ensure the fix is isolated, tested, and verified without cross-file side effects.
+* **Low Volume, High Impact:** With only 1 issue in the queue, this batch can be resolved and validated quickly, freeing up the rest of the night for monitoring or pipeline re-runs.
+04:39:12  crew       workflow_event  {"kind":"workflow.started"}
+04:39:12  crew       workflow_event  {"kind":"workflow.step.started","step":"input","superstep":0}
+04:39:12  crew       workflow_event  {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+04:39:12  crew       workflow_event  {"kind":"workflow.step.started","step":"prepare","superstep":1}
+04:39:12  fixer      prepare         {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:39:12  crew       workflow_event  {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+04:39:12  crew       workflow_event  {"kind":"workflow.step.started","step":"fix","superstep":2}
+04:39:12  fixer      fix             {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:39:34  fixer      fix_result      {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":4,"costUsd":0.014818,"answer":"I have successfully fixed the SonarQube issue (`javascript:S2187` - \"Add some tests to this file or delete it\") in `test/datetime/degrade.test.js` by adding a test case to the test file. All tests passed successfully. As requested (\"Leave your changes uncommitted: do not run git commit\"), the change"}
+04:39:34  crew       workflow_event  {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+04:39:34  crew       workflow_event  {"kind":"workflow.step.started","step":"check","superstep":3}
+04:39:34  verifier   check           {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:39:39  crew       pacing_wait     Waiting 65s before the reviewer (tokens-per-minute limit)
+04:40:44  crew       workflow_event  {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+04:40:44  crew       workflow_event  {"kind":"workflow.step.started","step":"review","superstep":4}
+04:40:44  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:40:46  crew       workflow_event  {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+04:40:46  crew       workflow_event  {"kind":"workflow.step.started","step":"publish","superstep":5}
+04:40:46  publisher  publish         {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:40:46  publisher  publish_error   Git command 'git commit -m "fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file
+
+04:40:46  crew       workflow_event  {"kind":"workflow.step.failed","step":"publish","superstep":5,"attempt":1,"status":"failed","error":"Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n"}
+04:40:46  crew       workflow_event  {"kind":"workflow.failed","error":"Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n"}
+04:40:46  crew       shift_ended     {"issuesFound":71,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":0,"failed":1,"prsOpened":0}
+04:47:11  crew       shift_started   Night shift started (workflow_dispatch)
+04:47:11  crew       sweep_stale     Swept 0 stale Tirion sessions
+04:47:12  scout      issues_listed   Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)
+04:47:15  scout      night_plan      Here is the night plan for the single planned batch:
+
+* **Prioritize the BLOCKER issue**: The batch targets rule `javascript:S2187` with a severity of `BLOCKER`, making it the highest priority item for tonight's run.
+* **Target test file**: Execution will focus exclusively on `test/datetime/degrade.test.js` to resolve its single reported issue.
+* **Single batch execution**: With only one batch in the queue, it will be processed immediately as a standalone task.
+* **Low regression risk**: Addressing just one localized file minimizes the blast radius, allowing for a quick and safe fix.
+* **Immediate verification**: Run the specific test file immediately after applying the fix to confirm the BLOCKER is resolved.
+04:47:15  crew       workflow_event  {"kind":"workflow.started"}
+04:47:15  crew       workflow_event  {"kind":"workflow.step.started","step":"input","superstep":0}
+04:47:15  crew       workflow_event  {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+04:47:15  crew       workflow_event  {"kind":"workflow.step.started","step":"prepare","superstep":1}
+04:47:15  fixer      prepare         {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:47:15  crew       workflow_event  {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+04:47:15  crew       workflow_event  {"kind":"workflow.step.started","step":"fix","superstep":2}
+04:47:15  fixer      fix             {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:47:33  fixer      fix_result      {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":5,"costUsd":0.011789,"answer":"I have resolved the SonarQube issue `[javascript:S2187]` (\"Add some tests to this file or delete it\") in `test/datetime/degrade.test.js` by adding an additional test covering `toRelativeCalendar` fallback behavior without RTF. All tests in `test/datetime/degrade.test.js` pass successfully. As instru"}
+04:47:33  crew       workflow_event  {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+04:47:33  crew       workflow_event  {"kind":"workflow.step.started","step":"check","superstep":3}
+04:47:33  verifier   check           {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:47:39  crew       pacing_wait     Waiting 65s before the reviewer (tokens-per-minute limit)
+04:48:44  crew       workflow_event  {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+04:48:44  crew       workflow_event  {"kind":"workflow.step.started","step":"review","superstep":4}
+04:48:44  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:48:45  crew       workflow_event  {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+04:48:45  crew       workflow_event  {"kind":"workflow.step.started","step":"publish","superstep":5}
+04:48:45  publisher  publish         {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:48:45  publisher  publish_error   Git command 'git commit -m "fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file
+
+04:48:45  crew       workflow_event  {"kind":"workflow.step.failed","step":"publish","superstep":5,"attempt":1,"status":"failed","error":"Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n"}
+04:48:45  crew       workflow_event  {"kind":"workflow.failed","error":"Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n"}
+04:48:45  crew       shift_ended     {"issuesFound":71,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":0,"failed":1,"prsOpened":0}
+04:54:54  crew       shift_started   Night shift started (workflow_dispatch)
+04:54:54  crew       sweep_stale     Swept 0 stale Tirion sessions
+04:54:54  scout      issues_listed   Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)
+04:54:59  scout      night_plan      Here is the night plan based on the provided batch:
+
+* **Prioritize the Blockers First:** Address `javascript:S2187` immediately because it carries a `BLOCKER` severity level, which poses the highest risk to system stability or security.
+* **Target Single File Execution:** Run the remediation on `test/datetime/degrade.test.js` as an isolated change to minimize merge conflicts and simplify verification.
+* **Low Volume, High Impact:** With only 1 issue in this batch, the fix can be applied, tested, and verified rapidly without consuming excessive build resources.
+* **Verify Test Integrity:** Ensure that updating the degrade test file does not introduce regressions in the date/time test suite.
+04:54:59  crew       workflow_event  {"kind":"workflow.started"}
+04:54:59  crew       workflow_event  {"kind":"workflow.step.started","step":"input","superstep":0}
+04:54:59  crew       workflow_event  {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+04:54:59  crew       workflow_event  {"kind":"workflow.step.started","step":"prepare","superstep":1}
+04:54:59  fixer      prepare         {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:54:59  crew       workflow_event  {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+04:54:59  crew       workflow_event  {"kind":"workflow.step.started","step":"fix","superstep":2}
+04:55:00  fixer      fix             {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:55:08  fixer      fix_result      {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":4,"costUsd":0.008686,"answer":"I have successfully fixed the SonarQube issue (`javascript:S2187` - Add some tests to this file or delete it) in `test/datetime/degrade.test.js` by adding test coverage for `toRelativeCalendar` falling back to English when `RelativeTimeFormat` is unavailable, mirroring the existing test for `toRelat"}
+04:55:08  crew       workflow_event  {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+04:55:08  crew       workflow_event  {"kind":"workflow.step.started","step":"check","superstep":3}
+04:55:08  verifier   check           {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:55:13  crew       pacing_wait     Waiting 65s before the reviewer (tokens-per-minute limit)
+04:56:18  crew       workflow_event  {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+04:56:18  crew       workflow_event  {"kind":"workflow.step.started","step":"review","superstep":4}
+04:56:18  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.model.stream","step":"review"}
+04:56:20  crew       workflow_event  {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+04:56:20  crew       workflow_event  {"kind":"workflow.step.started","step":"publish","superstep":5}
+04:56:20  publisher  publish         {"batchKey":"javascript:S2187:test/datetime/degrade.test.js:4306f2a202e5"}
+04:56:24  crew       workflow_event  {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+04:56:24  crew       workflow_event  {"kind":"workflow.step.started","step":"final","superstep":6}
+04:56:24  crew       workflow_event  {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+04:56:24  crew       workflow_event  {"kind":"workflow.finished"}
+04:56:24  crew       shift_ended     {"issuesFound":71,"batchesPlanned":1,"batchesAttempted":1,"succeeded":1,"rejected":0,"failed":0,"prsOpened":1}
+04:56:26  verifier   gate_pending    PR 1: Sonar API error: status 404 at /api/qualitygates/project_status

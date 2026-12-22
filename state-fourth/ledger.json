@@ -6,9 +6,11 @@
     "issueKeys": [
       "AaKcAjMNgA11NSt9LM5K"
     ],
-    "status": "failed",
+    "status": "pr_opened",
+    "prNumber": 1,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/1",
     "reason": "Git command 'git commit -m \"fix(test/datetime/degrade.test.js): fix javascript:S2187 [night-crew]\"' failed with code 1: .husky/pre-commit: 2: .: cannot open .husky/_/husky.sh: No such file\n",
-    "attempts": 3,
-    "updatedAt": "2026-12-22T04:48:45.204Z"
+    "attempts": 4,
+    "updatedAt": "2026-12-22T04:56:24.791Z"
   }
 ]
