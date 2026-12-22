@@ -204,12 +204,14 @@ jobs:
           cd "$TARGET_DIR"
           git config user.name "night-crew[bot]"
           git config user.email "night-crew@users.noreply.github.com"
-          # The target's own commit hooks (husky, lint-staged) aren't installed here and would fail the
-          # crew's commit; the crew runs its own checks (tests, type check, coverage, review) instead.
-          git config core.hooksPath /dev/null
           if [ -f package-lock.json ]; then
             $INSTALL_COMMAND || true
           fi
+          # The target's own commit hooks (husky, lint-staged) would fail the crew's commit; the crew runs
+          # its own checks (tests, type check, coverage, review) instead. Set after install, because
+          # husky's install script points core.hooksPath at .husky.
+          git config core.hooksPath /dev/null
+          git config --get core.hooksPath
 
       - name: Install Tirion and setup Vortex
         if: steps.target.outputs.skip != 'true'
