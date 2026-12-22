@@ -73,5 +73,18 @@
     "reason": "Review rejected: No files changed",
     "attempts": 1,
     "updatedAt": "2026-12-22T14:54:13.018Z"
+  },
+  {
+    "key": "javascript:S7773:src/zones/invalidZone.js:972fd34b130b",
+    "rule": "javascript:S7773",
+    "file": "src/zones/invalidZone.js",
+    "issueKeys": [
+      "AaKcAjJ1gA11NSt9LM4v"
+    ],
+    "status": "pr_opened",
+    "prNumber": 3,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/3",
+    "attempts": 1,
+    "updatedAt": "2026-12-22T16:19:53.510Z"
   }
 ]

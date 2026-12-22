@@ -1,0 +1,13 @@
+diff --git a/src/zones/invalidZone.js b/src/zones/invalidZone.js
+index 9a1a2d4..a4ce7f9 100644
+--- a/src/zones/invalidZone.js
++++ b/src/zones/invalidZone.js
+@@ -38,7 +38,7 @@ export default class InvalidZone extends Zone {
+ 
+   /** @override **/
+   offset() {
+-    return NaN;
++    return Number.NaN;
+   }
+ 
+   /** @override **/
