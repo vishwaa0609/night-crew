@@ -138,3 +138,8 @@
 {"ts":"2026-12-22T00:28:44.434Z","agent":"scout","event":"issues_listed","detail":"Found 4 open issues (4 in workflow files, skipped: githubactions:S7637, githubactions:S6505, githubactions:S8543)"}
 {"ts":"2026-12-22T00:28:44.434Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
 {"ts":"2026-12-22T00:28:44.434Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":4,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-22T01:45:21.568Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-22T01:45:21.574Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-22T01:45:22.138Z","agent":"scout","event":"issues_listed","detail":"Found 4 open issues (4 in workflow files, skipped: githubactions:S7637, githubactions:S6505, githubactions:S8543)"}
+{"ts":"2026-12-22T01:45:22.138Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
+{"ts":"2026-12-22T01:45:22.140Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":4,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
