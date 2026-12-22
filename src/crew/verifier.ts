@@ -1,4 +1,5 @@
-import { Batch } from './batches.js';
+import { Batch, isTestFile } from './batches.js';
+export { isTestFile };
 import { Git } from '../git.js';
 import { Exec } from '../git.js';
 import path from 'node:path';
@@ -144,6 +145,3 @@ export async function verifyBatch({
 }
 
 /** Test files the fixer may add or change next to the flagged file. */
-export function isTestFile(file: string): boolean {
-  return /(^|[\\/])(__tests__|tests?)[\\/]/.test(file) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(file);
-}

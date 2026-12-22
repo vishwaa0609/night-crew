@@ -161,6 +161,15 @@ export class SonarClient {
     return issues;
   }
 
+  /** The error of the latest failed SonarQube analysis of a pull request, if its last one failed. */
+  async failedAnalysis(projectKey: string, pullRequest: string | number): Promise<string | undefined> {
+    const data = (await this.request('/api/ce/activity', { component: projectKey, ps: 50 })) as {
+      tasks?: { pullRequest?: string; status?: string; errorMessage?: string }[];
+    };
+    const latest = (data.tasks || []).find((t) => String(t.pullRequest) === String(pullRequest));
+    return latest?.status === 'FAILED' ? latest.errorMessage || 'no reason given' : undefined;
+  }
+
   async qualityGate({
     projectKey,
     pullRequest,
