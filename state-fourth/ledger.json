@@ -24,5 +24,18 @@
     "reason": "Review rejected: The test failure shows that the added test expectations fail (`expect(d.offset).toBe(-120)` received false/different offset, or `d.isValid` is false). The fix does not pass the test suite and changes behavior incorrectly or uses incorrect test assertions.",
     "attempts": 1,
     "updatedAt": "2026-12-22T08:52:47.480Z"
+  },
+  {
+    "key": "javascript:S2871:src/impl/english.js:d49186e2f775",
+    "rule": "javascript:S2871",
+    "file": "src/impl/english.js",
+    "issueKeys": [
+      "AaKcAjIYgA11NSt9LM4d"
+    ],
+    "status": "pr_opened",
+    "prNumber": 2,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/2",
+    "attempts": 1,
+    "updatedAt": "2026-12-22T10:23:35.251Z"
   }
 ]

@@ -1,0 +1,13 @@
+diff --git a/src/impl/english.js b/src/impl/english.js
+index cf93798..57df463 100644
+--- a/src/impl/english.js
++++ b/src/impl/english.js
+@@ -2,7 +2,7 @@ import * as Formats from "./formats.js";
+ import { pick } from "./util.js";
+ 
+ function stringify(obj) {
+-  return JSON.stringify(obj, Object.keys(obj).sort());
++  return JSON.stringify(obj, Object.keys(obj).sort((a, b) => a.localeCompare(b)));
+ }
+ 
+ /**
