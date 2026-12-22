@@ -52,5 +52,18 @@
     "reason": "Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n].",
     "attempts": 0,
     "updatedAt": "2026-12-22T00:33:32.236Z"
+  },
+  {
+    "key": "typescript:S7773:src/decorator/typechecker/IsDate.ts:1a76106509c1",
+    "rule": "typescript:S7773",
+    "file": "src/decorator/typechecker/IsDate.ts",
+    "issueKeys": [
+      "AaKYR7D_hXtqBrkfzocu"
+    ],
+    "status": "pr_opened",
+    "prNumber": 3,
+    "prUrl": "https://github.com/vishwaa0609/class-validator/pull/3",
+    "attempts": 1,
+    "updatedAt": "2026-12-22T01:48:42.285Z"
   }
 ]

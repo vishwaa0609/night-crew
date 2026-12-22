@@ -1,0 +1,13 @@
+diff --git a/src/decorator/typechecker/IsDate.ts b/src/decorator/typechecker/IsDate.ts
+index ea12e92..a51be80 100644
+--- a/src/decorator/typechecker/IsDate.ts
++++ b/src/decorator/typechecker/IsDate.ts
+@@ -7,7 +7,7 @@ export const IS_DATE = 'isDate';
+  * Checks if a given value is a date.
+  */
+ export function isDate(value: unknown): value is Date {
+-  return value instanceof Date && !isNaN(value.getTime());
++  return value instanceof Date && !Number.isNaN(value.getTime());
+ }
+ 
+ /**
