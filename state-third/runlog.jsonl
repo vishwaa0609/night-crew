@@ -431,3 +431,5 @@
 {"ts":"2026-12-22T02:21:36.951Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":51,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
 {"ts":"2026-12-22T02:21:38.778Z","agent":"verifier","event":"gate_passed","detail":"PR 3"}
 {"ts":"2026-12-22T02:21:39.037Z","agent":"verifier","event":"gate_pending","detail":"PR 4: NONE"}
+{"ts":"2026-12-22T02:59:54.373Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-22T02:59:56.628Z","agent":"verifier","event":"gate_passed","detail":"PR 4"}
