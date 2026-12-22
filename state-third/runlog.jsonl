@@ -440,3 +440,4 @@
 {"ts":"2026-12-22T03:43:53.474Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":51,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-22T03:44:00.558Z","agent":"reporter","event":"report_issue_error","detail":"GitHub API error: status 410 at /repos/vishwaa0609/class-validator/issues"}
 {"ts":"2026-12-22T03:44:00.558Z","agent":"reporter","event":"report_published","detail":"{\"path\":\"reports/morning-report-2026-12-22.md\",\"byAgent\":true}"}
+{"ts":"2026-12-22T04:32:29.511Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
