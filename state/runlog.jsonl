@@ -1857,3 +1857,8 @@
 {"ts":"2026-12-22T03:41:50.613Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":6,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-22T03:41:55.521Z","agent":"reporter","event":"report_published","detail":"{\"path\":\"reports/morning-report-2026-12-22.md\",\"byAgent\":true,\"issueUrl\":\"https://github.com/vishwaa0609/elderjs/issues/16\"}"}
 {"ts":"2026-12-22T04:30:44.933Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-22T04:36:11.854Z","agent":"crew","event":"shift_started","detail":"Night shift started (workflow_dispatch)"}
+{"ts":"2026-12-22T04:36:11.862Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-22T04:36:12.193Z","agent":"scout","event":"issues_listed","detail":"Found 6 open issues (3 in workflow files, skipped: githubactions:S7637, githubactions:S6505)"}
+{"ts":"2026-12-22T04:36:12.195Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
+{"ts":"2026-12-22T04:36:12.195Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":6,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
