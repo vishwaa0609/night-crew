@@ -1,0 +1,13 @@
+diff --git a/src/decorator/typechecker/IsEnum.ts b/src/decorator/typechecker/IsEnum.ts
+index eb3d6b0..7e68521 100644
+--- a/src/decorator/typechecker/IsEnum.ts
++++ b/src/decorator/typechecker/IsEnum.ts
+@@ -16,7 +16,7 @@ export function isEnum(value: unknown, entity: any): boolean {
+  */
+ function validEnumValues(entity: any): string[] {
+   return Object.entries(entity)
+-    .filter(([key, value]) => isNaN(parseInt(key)))
++    .filter(([key, value]) => Number.isNaN(Number.parseInt(key, 10)))
+     .map(([key, value]) => value as string);
+ }
+ 
