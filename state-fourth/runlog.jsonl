@@ -207,3 +207,5 @@
 {"ts":"2026-12-22T08:52:47.477Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
 {"ts":"2026-12-22T08:52:47.481Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-22T08:52:49.439Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-22T09:27:50.393Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-22T09:27:52.385Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
