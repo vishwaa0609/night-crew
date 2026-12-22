@@ -19,6 +19,7 @@ Configure the following repository variables:
   - `TARGET2_REPO`, `TARGET2_SONAR_PROJECT_KEY`
   - `TARGET2_INSTALL_COMMAND` (default `npm ci --legacy-peer-deps`), `TARGET2_TEST_COMMAND` (default `npx jest`), `TARGET2_TYPECHECK_COMMAND` (default `npx tsc --noEmit -p tsconfig.prod.cjs.json`)
 - Optional third target, the same way with `TARGET3_*` variables (state in `state-third/`). It defaults to `vishwaa0609/class-validator` with `npm ci`, `npx jest` and `npx tsc --noEmit -p tsconfig.prod.cjs.json`.
+- Optional fourth target, the same way with `TARGET4_*` variables (state in `state-fourth/`). It defaults to `vishwaa0609/luxon` (plain JavaScript: `npx jest`, no type check, run with `TZ=America/New_York` and `LANG=en_US.utf8` as its tests expect).
 
 ## Triggering a Run by Hand
 You can trigger the Night Shift workflow manually from the GitHub Actions tab using `workflow_dispatch`:

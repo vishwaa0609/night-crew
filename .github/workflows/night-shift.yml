@@ -114,6 +114,16 @@ jobs:
             install: ${{ vars.TARGET3_INSTALL_COMMAND || 'npm ci' }}
             test: ${{ vars.TARGET3_TEST_COMMAND || 'npx jest' }}
             typecheck: ${{ vars.TARGET3_TYPECHECK_COMMAND || 'npx tsc --noEmit -p tsconfig.prod.cjs.json' }}
+          # Plain JavaScript, so no type check; its tests expect this time zone and locale.
+          - name: fourth
+            repo: ${{ vars.TARGET4_REPO || 'vishwaa0609/luxon' }}
+            sonar_key: ${{ vars.TARGET4_SONAR_PROJECT_KEY || 'vishwaa0609_luxon' }}
+            state: state-fourth
+            install: ${{ vars.TARGET4_INSTALL_COMMAND || 'npm ci' }}
+            test: ${{ vars.TARGET4_TEST_COMMAND || 'npx jest' }}
+            typecheck: ${{ vars.TARGET4_TYPECHECK_COMMAND || '' }}
+            tz: America/New_York
+            lang: en_US.utf8
     env:
       SONAR_PROJECT_KEY: ${{ matrix.sonar_key }}
       TARGET_REPO: ${{ matrix.repo }}
@@ -123,6 +133,8 @@ jobs:
       INSTALL_COMMAND: ${{ matrix.install }}
       TEST_COMMAND: ${{ matrix.test }}
       TYPECHECK_COMMAND: ${{ matrix.typecheck }}
+      TZ: ${{ matrix.tz || 'UTC' }}
+      LANG: ${{ matrix.lang || 'C.UTF-8' }}
     steps:
       - name: Skip a target that isn't set up
         id: target
