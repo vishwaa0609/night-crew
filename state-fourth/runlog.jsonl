@@ -591,3 +591,25 @@
 {"ts":"2026-12-22T20:23:41.235Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-22T20:23:41.547Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
 {"ts":"2026-12-22T20:23:42.202Z","agent":"verifier","event":"gate_passed","detail":"PR 6"}
+{"ts":"2026-12-22T21:18:02.588Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-22T21:18:02.611Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-22T21:18:03.054Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-22T21:18:05.035Z","agent":"scout","event":"night_plan_error","detail":"Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.."}
+{"ts":"2026-12-22T21:18:05.042Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-22T21:18:05.043Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-22T21:18:05.045Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T21:18:05.049Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-22T21:18:05.053Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S7773:src/zones/IANAZone.js:4686a909b2a0\"}"}
+{"ts":"2026-12-22T21:18:05.085Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-22T21:18:05.088Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-22T21:18:05.088Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S7773:src/zones/IANAZone.js:4686a909b2a0\"}"}
+{"ts":"2026-12-22T21:18:33.233Z","agent":"crew","event":"rate_wait","detail":"Per-minute limit or busy provider on javascript:S7773:src/zones/IANAZone.js:4686a909b2a0; waiting 65s, then retry 1 of 2"}
+{"ts":"2026-12-22T21:19:53.400Z","agent":"crew","event":"rate_wait","detail":"Per-minute limit or busy provider on javascript:S7773:src/zones/IANAZone.js:4686a909b2a0; waiting 65s, then retry 2 of 2"}
+{"ts":"2026-12-22T21:21:34.697Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S7773:src/zones/IANAZone.js:4686a909b2a0\",\"status\":\"failed\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":9,\"costUsd\":0.024205,\"answer\":\"{\\\"schema_version\\\":1,\\\"session_id\\\":\\\"sess_3f263809d2a7c50f\\\",\\\"outcome\\\":{\\\"status\\\":\\\"failed\\\"},\\\"exit_code\\\":1,\\\"exit_classification\\\":\\\"failure\\\",\\\"tools\\\":{\\\"calls\\\":9,\\\"successes\\\":8,\\\"errors\\\":1,\\\"denials\\\":0},\\\"permissions\\\":{\\\"mode\\\":\\\"auto-approve-ask\\\",\\\"auto_approved\\\":0,\\\"denied\\\":0},\\\"usage\\\":{\\\"pricing_status\\\":[{\\\"provider\\\":\",\"error\":\"provider request failed: Google rejected request (UNAVAILABLE): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; gave up after 1 request over 1s; try again later\"}"}
+{"ts":"2026-12-22T21:21:34.706Z","agent":"fixer","event":"provider_busy","detail":"{\"batchKey\":\"javascript:S7773:src/zones/IANAZone.js:4686a909b2a0\"}"}
+{"ts":"2026-12-22T21:21:34.707Z","agent":"fixer","event":"fix_error","detail":"Provider busy (503/overloaded); batch left for a later run"}
+{"ts":"2026-12-22T21:21:34.715Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.failed\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"failed\",\"error\":\"Provider busy (503/overloaded); batch left for a later run\"}"}
+{"ts":"2026-12-22T21:21:34.727Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.failed\",\"error\":\"Provider busy (503/overloaded); batch left for a later run\"}"}
+{"ts":"2026-12-22T21:21:34.728Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":0,\"failed\":1,\"prsOpened\":0}"}
+{"ts":"2026-12-22T21:21:36.640Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-22T21:21:37.017Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}

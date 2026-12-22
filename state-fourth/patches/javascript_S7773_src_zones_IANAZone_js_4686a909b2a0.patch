@@ -1,0 +1,26 @@
+diff --git a/src/zones/IANAZone.js b/src/zones/IANAZone.js
+index dea03c9..08378f0 100644
+--- a/src/zones/IANAZone.js
++++ b/src/zones/IANAZone.js
+@@ -48,7 +48,7 @@ function partsOffset(dtf, date) {
+     if (type === "era") {
+       filled[pos] = value;
+     } else if (!isUndefined(pos)) {
+-      filled[pos] = parseInt(value, 10);
++      filled[pos] = Number.parseInt(value, 10);
+     }
+   }
+   return filled;
+@@ -199,10 +199,10 @@ export default class IANAZone extends Zone {
+    * @return {number}
+    */
+   offset(ts) {
+-    if (!this.valid) return NaN;
++    if (!this.valid) return Number.NaN;
+     const date = new Date(ts);
+ 
+-    if (isNaN(date)) return NaN;
++    if (Number.isNaN(date.getTime())) return Number.NaN;
+ 
+     const dtf = makeDTF(this.name);
+     let [year, month, day, adOrBc, hour, minute, second] = dtf.formatToParts
