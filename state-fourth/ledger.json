@@ -37,5 +37,17 @@
     "prUrl": "https://github.com/vishwaa0609/luxon/pull/2",
     "attempts": 1,
     "updatedAt": "2026-12-22T10:23:35.251Z"
+  },
+  {
+    "key": "javascript:S8786:src/duration.js:f1754a5cc4db",
+    "rule": "javascript:S8786",
+    "file": "src/duration.js",
+    "issueKeys": [
+      "AaKcAjIdgA11NSt9LM4e"
+    ],
+    "status": "rejected",
+    "reason": "Review rejected: No files changed and the issue was not fixed.",
+    "attempts": 1,
+    "updatedAt": "2026-12-22T11:32:18.245Z"
   }
 ]
