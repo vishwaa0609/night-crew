@@ -280,3 +280,8 @@
 {"ts":"2026-12-23T11:30:50.952Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
 {"ts":"2026-12-23T11:30:50.953Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":4,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-23T12:22:37.659Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-23T13:35:43.261Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-23T13:35:43.266Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-23T13:35:43.812Z","agent":"scout","event":"issues_listed","detail":"Found 4 open issues (4 in workflow files, skipped: githubactions:S7637, githubactions:S6505, githubactions:S8543)"}
+{"ts":"2026-12-23T13:35:43.812Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
+{"ts":"2026-12-23T13:35:43.813Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":4,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
