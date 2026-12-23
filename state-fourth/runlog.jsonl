@@ -1362,3 +1362,7 @@
 {"ts":"2026-12-23T18:20:27.512Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-23T18:20:27.861Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
 {"ts":"2026-12-23T18:20:28.000Z","agent":"verifier","event":"gate_pending","detail":"PR 18: Sonar API error: status 404 at /api/qualitygates/project_status"}
+{"ts":"2026-12-23T19:00:42.836Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-23T19:00:44.396Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-23T19:00:44.933Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T19:00:45.622Z","agent":"verifier","event":"gate_passed","detail":"PR 18"}
