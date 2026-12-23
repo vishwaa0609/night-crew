@@ -76,9 +76,9 @@
       "AaKcAjJdgA11NSt9LM4q"
     ],
     "status": "rejected",
-    "reason": "Review rejected: No files changed",
-    "attempts": 1,
-    "updatedAt": "2026-12-22T14:54:13.018Z"
+    "reason": "Review rejected: The patch exports internal helper functions (`hackyOffset`, `partsOffset`) which changes what callers of the module see and is a breaking change for the module's public/exported surface.",
+    "attempts": 2,
+    "updatedAt": "2026-12-23T16:22:08.862Z"
   },
   {
     "key": "javascript:S7773:src/zones/invalidZone.js:972fd34b130b",
@@ -156,8 +156,9 @@
     "prNumber": 17,
     "prUrl": "https://github.com/vishwaa0609/luxon/pull/17",
     "reason": "Review rejected: Test command failed with exit code 1: calling `Number.isNaN(date)` where `date` is a Date object behaves differently from global `isNaN(date)` (which coerces the Date to a number), causing a `RangeError: Invalid time value` in `dtf.formatToParts(date)`.",
+    "gate": "OK",
     "attempts": 2,
-    "updatedAt": "2026-12-23T15:48:35.793Z"
+    "updatedAt": "2026-12-23T16:22:11.813Z"
   },
   {
     "key": "javascript:S7773:src/datetime.js:43c01bfcfe67",

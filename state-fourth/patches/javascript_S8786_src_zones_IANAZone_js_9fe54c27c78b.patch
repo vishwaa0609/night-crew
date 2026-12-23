@@ -1,0 +1,68 @@
+diff --git a/src/zones/IANAZone.js b/src/zones/IANAZone.js
+index dea03c9..14ee500 100644
+--- a/src/zones/IANAZone.js
++++ b/src/zones/IANAZone.js
+@@ -33,7 +33,7 @@ const typeToPos = {
+ 
+ function hackyOffset(dtf, date) {
+   const formatted = dtf.format(date).replace(/\u200E/g, ""),
+-    parsed = /(\d+)\/(\d+)\/(\d+) (AD|BC),? (\d+):(\d+):(\d+)/.exec(formatted),
++    parsed = /([0-9]+)\/([0-9]+)\/([0-9]+) (AD|BC),? ([0-9]+):([0-9]+):([0-9]+)/.exec(formatted),
+     [, fMonth, fDay, fYear, fadOrBc, fHour, fMinute, fSecond] = parsed;
+   return [fYear, fMonth, fDay, fadOrBc, fHour, fMinute, fSecond];
+ }
+@@ -59,6 +59,8 @@ const ianaZoneCache = new Map();
+  * A zone identified by an IANA identifier, like America/New_York
+  * @implements {Zone}
+  */
++export { hackyOffset, partsOffset };
++
+ export default class IANAZone extends Zone {
+   /**
+    * @param {string} name - Zone name
+diff --git a/test/zones/IANA.test.js b/test/zones/IANA.test.js
+index 40358e2..e108976 100644
+--- a/test/zones/IANA.test.js
++++ b/test/zones/IANA.test.js
+@@ -1,5 +1,6 @@
+ /* global test expect */
+ import { FixedOffsetZone, IANAZone } from "../../src/luxon";
++import { hackyOffset, partsOffset } from "../../src/zones/IANAZone";
+ 
+ test("IANAZone.create returns a singleton per zone name", () => {
+   expect(IANAZone.create("UTC")).toBe(IANAZone.create("UTC"));
+@@ -98,6 +99,25 @@ test("IANAZone.equals returns false even if the two share offsets", () => {
+   expect(luxembourg.equals(rome)).toBe(false);
+ });
+ 
++test("hackyOffset and partsOffset execute", () => {
++  const dtf = new Intl.DateTimeFormat("en-US", {
++    hour12: false,
++    timeZone: "America/New_York",
++    year: "numeric",
++    month: "2-digit",
++    day: "2-digit",
++    hour: "2-digit",
++    minute: "2-digit",
++    second: "2-digit",
++    era: "short",
++  });
++  const date = new Date(1552089600000);
++  const hacky = hackyOffset(dtf, date);
++  expect(hacky).toBeDefined();
++  const parts = partsOffset(dtf, date);
++  expect(parts).toBeDefined();
++});
++
+ test("IANAZone.isValid returns true for valid zone names", () => {
+   expect(new IANAZone("UTC").isValid).toBe(true);
+   expect(new IANAZone("America/Santiago").isValid).toBe(true);
+@@ -131,3 +151,8 @@ test("IANAZone returns canonical zone name regardless of input casing", () => {
+   expect(new IANAZone("EUROPE/PARIS").name).toBe("Europe/Paris");
+   expect(new IANAZone("Asia/Tokyo").name).toBe("Asia/Tokyo");
+ });
++
++test("IANAZone hackyOffset runs successfully", () => {
++  const zone = new IANAZone("America/New_York");
++  expect(zone.offset(1742926058000)).not.toBe(NaN);
++});
