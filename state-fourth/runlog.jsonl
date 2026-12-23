@@ -1138,3 +1138,80 @@
 {"ts":"2026-12-23T15:39:36.832Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
 {"ts":"2026-12-23T15:39:36.833Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S7773:src/duration.js:513566f465bd\"}"}
 {"ts":"2026-12-23T15:39:44.958Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-23T15:45:09.674Z","agent":"crew","event":"shift_started","detail":"Night shift started (workflow_dispatch)"}
+{"ts":"2026-12-23T15:45:09.683Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-23T15:45:09.689Z","agent":"crew","event":"resumed","detail":"Resuming thread javascript:S7773:src/duration.js:513566f465bd"}
+{"ts":"2026-12-23T15:45:09.690Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"night_crew.resume\"}"}
+{"ts":"2026-12-23T15:45:09.699Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-23T15:45:09.700Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-23T15:45:09.705Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S7773:src/duration.js:513566f465bd\"}"}
+{"ts":"2026-12-23T15:45:09.757Z","agent":"fixer","event":"worktree_restored","detail":"{\"batchKey\":\"javascript:S7773:src/duration.js:513566f465bd\",\"patch\":\"javascript_S7773_src_duration_js_513566f465bd.patch\"}"}
+{"ts":"2026-12-23T15:45:23.044Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-23T15:46:28.115Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:46:28.120Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-23T15:46:28.163Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.665Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.666Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.666Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.666Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.666Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.666Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.666Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.666Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.666Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.667Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.667Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:46:38.672Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:46:38.674Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-23T15:46:38.675Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"javascript:S7773:src/duration.js:513566f465bd\"}"}
+{"ts":"2026-12-23T15:46:42.809Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:46:42.811Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-23T15:46:42.813Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:46:42.816Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-23T15:46:43.504Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-23T15:46:44.456Z","agent":"scout","event":"night_plan","detail":"* **Start with the single planned batch**: Execute the `javascript:S7773` rule fix for `src/zones/IANAZone.js`.\n* **Address the MINOR severity**: Since all 4 issues carry a minor severity, there are no blocking critical or major vulnerabilities to triage first.\n* **Low-risk implementation**: Target all 4 issues in a single file sweep to ensure localized and straightforward remediation.\n* **Complete the queue**: This concludes the full scope of the current night plan in one efficient pass."}
+{"ts":"2026-12-23T15:46:44.458Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-23T15:46:44.459Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-23T15:46:44.459Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:46:44.461Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-23T15:46:44.461Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S7773:src/zones/IANAZone.js:4686a909b2a0\"}"}
+{"ts":"2026-12-23T15:46:44.500Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:46:44.501Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-23T15:46:44.502Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S7773:src/zones/IANAZone.js:4686a909b2a0\"}"}
+{"ts":"2026-12-23T15:47:14.357Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S7773:src/zones/IANAZone.js:4686a909b2a0\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":10,\"costUsd\":0.017908,\"answer\":\"I have successfully fixed the SonarQube `[javascript:S7773]` issues in `src/zones/IANAZone.js`:\\n1. Replaced `parseInt` with `Number.parseInt` at line 51.\\n2. Replaced `NaN` with `Number.NaN` at line 202.\\n3. Replaced `NaN` with `Number.NaN` at line 205, keeping the correct global `isNaN(date)` check (\"}"}
+{"ts":"2026-12-23T15:47:14.369Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:47:14.371Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-23T15:47:14.372Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S7773:src/zones/IANAZone.js:4686a909b2a0\"}"}
+{"ts":"2026-12-23T15:47:24.666Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-23T15:48:29.737Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:48:29.740Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-23T15:48:29.743Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.688Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.688Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.689Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.690Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.690Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.690Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.690Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.690Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T15:48:31.690Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:48:31.692Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-23T15:48:31.693Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"javascript:S7773:src/zones/IANAZone.js:4686a909b2a0\"}"}
+{"ts":"2026-12-23T15:48:35.787Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:48:35.789Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-23T15:48:35.789Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T15:48:35.792Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-23T15:48:35.793Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":2,\"succeeded\":2,\"rejected\":0,\"failed\":0,\"prsOpened\":2}"}
+{"ts":"2026-12-23T15:48:38.317Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-23T15:48:38.730Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T15:48:39.407Z","agent":"verifier","event":"gate_passed","detail":"PR 16"}
+{"ts":"2026-12-23T15:48:39.804Z","agent":"verifier","event":"gate_pending","detail":"PR 17: NONE"}

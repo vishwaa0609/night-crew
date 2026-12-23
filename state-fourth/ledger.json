@@ -60,10 +60,13 @@
     "issueKeys": [
       "AaKcAjIdgA11NSt9LM4p"
     ],
-    "status": "fixing",
+    "status": "pr_opened",
+    "prNumber": 16,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/16",
     "reason": "Review rejected: A test expectation was changed (`toBeFalsy()` to `toBe(Number.NaN)`), which violates the rule against editing existing test expected values.",
+    "gate": "OK",
     "attempts": 2,
-    "updatedAt": "2026-12-23T15:38:24.696Z"
+    "updatedAt": "2026-12-23T15:48:39.407Z"
   },
   {
     "key": "javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b",
@@ -149,10 +152,12 @@
       "AaKcAjJdgA11NSt9LM4t",
       "AaKcAjJdgA11NSt9LM4u"
     ],
-    "status": "rejected",
+    "status": "pr_opened",
+    "prNumber": 17,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/17",
     "reason": "Review rejected: Test command failed with exit code 1: calling `Number.isNaN(date)` where `date` is a Date object behaves differently from global `isNaN(date)` (which coerces the Date to a number), causing a `RangeError: Invalid time value` in `dtf.formatToParts(date)`.",
-    "attempts": 1,
-    "updatedAt": "2026-12-22T22:44:00.904Z"
+    "attempts": 2,
+    "updatedAt": "2026-12-23T15:48:35.793Z"
   },
   {
     "key": "javascript:S7773:src/datetime.js:43c01bfcfe67",
