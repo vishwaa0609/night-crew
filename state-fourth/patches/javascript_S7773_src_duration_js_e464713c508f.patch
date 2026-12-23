@@ -1,0 +1,49 @@
+diff --git a/src/duration.js b/src/duration.js
+index db74c7b..6f7c659 100644
+--- a/src/duration.js
++++ b/src/duration.js
+@@ -608,7 +608,7 @@ export default class Duration {
+    * @return {number}
+    */
+   toMillis() {
+-    if (!this.isValid) return NaN;
++    if (!this.isValid) return Number.NaN;
+ 
+     return durationToMillis(this.matrix, this.values);
+   }
+@@ -715,7 +715,7 @@ export default class Duration {
+    * @return {number}
+    */
+   as(unit) {
+-    return this.isValid ? this.shiftTo(unit).get(unit) : NaN;
++    return this.isValid ? this.shiftTo(unit).get(unit) : Number.NaN;
+   }
+ 
+   /**
+@@ -950,7 +950,7 @@ export default class Duration {
+    * @type {number}
+    */
+   get years() {
+-    return this.isValid ? this.values.years || 0 : NaN;
++    return this.isValid ? this.values.years || 0 : Number.NaN;
+   }
+ 
+   /**
+@@ -958,7 +958,7 @@ export default class Duration {
+    * @type {number}
+    */
+   get quarters() {
+-    return this.isValid ? this.values.quarters || 0 : NaN;
++    return this.isValid ? this.values.quarters || 0 : Number.NaN;
+   }
+ 
+   /**
+@@ -966,7 +966,7 @@ export default class Duration {
+    * @type {number}
+    */
+   get months() {
+-    return this.isValid ? this.values.months || 0 : NaN;
++    return this.isValid ? this.values.months || 0 : Number.NaN;
+   }
+ 
+   /**
