@@ -859,3 +859,55 @@
 {"ts":"2026-12-23T04:35:20.155Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-23T04:35:20.458Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
 {"ts":"2026-12-23T04:35:21.060Z","agent":"verifier","event":"gate_passed","detail":"PR 9"}
+{"ts":"2026-12-23T08:51:26.644Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-23T08:51:26.654Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-23T08:51:27.249Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-23T08:51:28.409Z","agent":"scout","event":"night_plan","detail":"Here is the night plan for the planned batch:\n\n* **Execute Batch 1 (`javascript:S7773` in `src/datetime.js`)**: This is the sole batch in the queue, containing 5 issues with a `MINOR` severity.\n* **Prioritize Low-Risk Changes**: Since the severity is minor, this batch carries a very low risk of introducing regressions or breaking core functionality overnight.\n* **Targeted Scope**: Confined entirely to a single file (`src/datetime.js`), making it quick to process, review, and verify.\n* **Clear Baseline**: Resolving these 5 issues establishes a clean baseline for `src/datetime.js` before any major features are touched.\n* **Rapid Completion**: With only one minor batch, the entire night plan will finish quickly, leaving the system in a clean state."}
+{"ts":"2026-12-23T08:51:28.415Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-23T08:51:28.416Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-23T08:51:28.419Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T08:51:28.425Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-23T08:51:28.429Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a46a82c009fa\"}"}
+{"ts":"2026-12-23T08:51:28.470Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T08:51:28.472Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-23T08:51:28.473Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a46a82c009fa\"}"}
+{"ts":"2026-12-23T08:51:59.448Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a46a82c009fa\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":6,\"costUsd\":0.018893,\"answer\":\"I have successfully fixed the SonarQube issues (`javascript:S7773`) in `src/datetime.js` by replacing `NaN` with `Number.NaN` for the `hour`, `minute`, `second`, `millisecond`, and `weekYear` getters on invalid DateTime instances, without changing any behavior or other source files. All tests in `te\"}"}
+{"ts":"2026-12-23T08:51:59.462Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T08:51:59.464Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-23T08:51:59.465Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a46a82c009fa\"}"}
+{"ts":"2026-12-23T08:52:13.138Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-23T08:53:18.210Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T08:53:18.214Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-23T08:53:18.219Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.205Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.206Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.206Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.206Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.206Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.206Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.206Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.206Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.207Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.207Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.207Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.207Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.207Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.207Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.207Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.207Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.207Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.208Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.208Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.208Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.208Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T08:53:19.210Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T08:53:19.212Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-23T08:53:19.213Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a46a82c009fa\"}"}
+{"ts":"2026-12-23T08:53:23.311Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T08:53:23.314Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-23T08:53:23.314Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T08:53:23.318Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-23T08:53:23.323Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-23T08:53:25.610Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-23T08:53:26.055Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T08:53:26.424Z","agent":"verifier","event":"gate_pending","detail":"PR 11: NONE"}

@@ -1,0 +1,49 @@
+diff --git a/src/datetime.js b/src/datetime.js
+index fd32d47..9285362 100644
+--- a/src/datetime.js
++++ b/src/datetime.js
+@@ -1236,7 +1236,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get hour() {
+-    return this.isValid ? this.c.hour : NaN;
++    return this.isValid ? this.c.hour : Number.NaN;
+   }
+ 
+   /**
+@@ -1245,7 +1245,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get minute() {
+-    return this.isValid ? this.c.minute : NaN;
++    return this.isValid ? this.c.minute : Number.NaN;
+   }
+ 
+   /**
+@@ -1254,7 +1254,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get second() {
+-    return this.isValid ? this.c.second : NaN;
++    return this.isValid ? this.c.second : Number.NaN;
+   }
+ 
+   /**
+@@ -1263,7 +1263,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get millisecond() {
+-    return this.isValid ? this.c.millisecond : NaN;
++    return this.isValid ? this.c.millisecond : Number.NaN;
+   }
+ 
+   /**
+@@ -1273,7 +1273,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get weekYear() {
+-    return this.isValid ? possiblyCachedWeekData(this).weekYear : NaN;
++    return this.isValid ? possiblyCachedWeekData(this).weekYear : Number.NaN;
+   }
+ 
+   /**

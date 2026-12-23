@@ -205,5 +205,22 @@
     "gate": "OK",
     "attempts": 1,
     "updatedAt": "2026-12-23T04:35:21.060Z"
+  },
+  {
+    "key": "javascript:S7773:src/datetime.js:a46a82c009fa",
+    "rule": "javascript:S7773",
+    "file": "src/datetime.js",
+    "issueKeys": [
+      "AaKcAjKEgA11NSt9LM43",
+      "AaKcAjKEgA11NSt9LM44",
+      "AaKcAjKEgA11NSt9LM45",
+      "AaKcAjKEgA11NSt9LM46",
+      "AaKcAjKEgA11NSt9LM47"
+    ],
+    "status": "pr_opened",
+    "prNumber": 11,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/11",
+    "attempts": 1,
+    "updatedAt": "2026-12-23T08:53:23.322Z"
   }
 ]
