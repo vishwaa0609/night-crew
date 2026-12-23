@@ -326,5 +326,19 @@
     "gate": "OK",
     "attempts": 1,
     "updatedAt": "2026-12-23T21:50:03.203Z"
+  },
+  {
+    "key": "javascript:S2699:test/datetime/toFormat.test.js:25b2c00c0850",
+    "rule": "javascript:S2699",
+    "file": "test/datetime/toFormat.test.js",
+    "issueKeys": [
+      "AaKcAjMqgA11NSt9LM5N",
+      "AaKcAjMqgA11NSt9LM5O"
+    ],
+    "status": "pr_opened",
+    "prNumber": 20,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/20",
+    "attempts": 1,
+    "updatedAt": "2026-12-23T22:43:50.813Z"
   }
 ]
