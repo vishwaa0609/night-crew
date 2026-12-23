@@ -62,13 +62,15 @@ The crew's core code was written by Tirion running headless from the build specs
 
 ## Evidence
 
-**The unattended run to judge: 14 hours, Dec 22 7:07 PM to Dec 23 9:17 AM IST** (13:37 to 03:47 UTC). Nobody touched the crew in this window: the last code change ([PR 42](https://github.com/vishwaa0609/night-crew/pull/42)) merged at 6:36 PM IST, before the first run, and every run was started by the schedule.
+**The unattended run to judge: 14 hours, Dec 22 7:07 PM to Dec 23 9:17 AM IST** (13:37 to 03:47 UTC). Nobody touched the crew in this window: the last code change ([PR 42](https://github.com/vishwaa0609/night-crew/pull/42)) merged at 6:36 PM IST, before the first run, and every run was started by the schedule. Two settings outside the crew were changed at about 7:50 AM IST, when the window was already past 12 hours: Issues were turned on for the luxon fork (so the Morning Report could post as an issue) and the night-crew SonarQube Cloud project was made public. Neither changed the crew, its code or its state.
+
+12 shifts did work in the window: 7 opened a PR, 3 had their fix rejected, and 2 failed because Gemini returned 503 (busy) errors (21:21 and 01:51 UTC). A failed batch is left for a later run, not counted as rejected, so the Morning Report lists those two only in its timeline.
 
 - Run log with timestamps: [`crew-state/state-fourth/timeline.txt`](https://github.com/vishwaa0609/night-crew/blob/crew-state/state-fourth/timeline.txt) (luxon) and the [scheduled Night Shift runs](https://github.com/vishwaa0609/night-crew/actions/workflows/night-shift.yml?query=event%3Aschedule), from [run 51070570605](https://github.com/vishwaa0609/night-crew/actions/runs/51070570605) to [run 51239876697](https://github.com/vishwaa0609/night-crew/actions/runs/51239876697).
 - 7 crew PRs on luxon, all passing the SonarQube quality gate: [#3](https://github.com/vishwaa0609/luxon/pull/3), [#4](https://github.com/vishwaa0609/luxon/pull/4), [#5](https://github.com/vishwaa0609/luxon/pull/5), [#6](https://github.com/vishwaa0609/luxon/pull/6), [#7](https://github.com/vishwaa0609/luxon/pull/7), [#8](https://github.com/vishwaa0609/luxon/pull/8), [#9](https://github.com/vishwaa0609/luxon/pull/9) (javascript:S7773).
 - Fixes the crew refused, with the reason, in the report. Example: `Number.isNaN(date)` on a Date would change behaviour, so it was rejected instead of shipped.
 - Morning Report written by the Reporter agent at the end of the run: [luxon issue 10](https://github.com/vishwaa0609/luxon/issues/10).
-- No quota stops in that window, and 0 failed jobs.
+- No quota stops in that window, and every GitHub Actions job finished green.
 
 Earlier runs:
 - Dec 19, 2:01 to 9:26 PM IST: elderjs PRs [#4](https://github.com/vishwaa0609/elderjs/pull/4) and [#5](https://github.com/vishwaa0609/elderjs/pull/5) passed the gate. Later elderjs and class-transformer crew PRs were reviewed and merged by a human; see the [Morning Reports](https://github.com/vishwaa0609/night-crew/tree/crew-state/state/reports).
