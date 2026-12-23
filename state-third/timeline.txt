@@ -35104,3 +35104,656 @@
 21:16:00  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
 21:16:00  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
 21:16:00  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+11:37:42  crew       shift_started       Night shift started (schedule)
+11:37:42  crew       sweep_stale         Swept 0 stale Tirion sessions
+11:37:42  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+11:37:43  scout      night_plan          * **Execute batch immediately:** Address the single MAJOR issue in `src/validation/Validator.ts` (rule `typescript:S6671`).
+* **Low volume, high impact:** With only 1 issue in the queue, the entire batch can be resolved in a single, quick pass.
+* **Risk mitigation:** Fixing this MAJOR severity issue first prevents potential runtime or type-checking errors in the validation logic.
+* **Streamlined verification:** Run targeted TypeScript compilation and tests on `src/validation/Validator.ts` immediately after the fix to ensure correctness.
+* **Rapid completion:** The night plan requires no prioritization sequencing since only one batch is scheduled.
+11:37:43  crew       workflow_event      {"kind":"workflow.started"}
+11:37:43  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+11:37:43  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+11:37:43  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+11:37:43  fixer      prepare             {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb"}
+11:37:43  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+11:37:43  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+11:37:43  fixer      fix                 {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb"}
+11:38:15  fixer      fix_result          {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":8,"costUsd":0.016633,"answer":"I have resolved the SonarQube [typescript:S6671] issue in `src/validation/Validator.ts` by ensuring `validateOrReject` rejects with an `Error` instance containing the validation errors as a property rather than rejecting with a bare array. I also updated the test suite in `test/functional/reject-val"}
+11:38:15  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+11:38:15  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+11:38:15  verifier   check               {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb"}
+11:38:26  crew       pacing_wait         Waiting 65s before the reviewer (tokens-per-minute limit)
+11:39:31  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+11:39:31  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+11:39:31  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+11:39:32  crew       workflow_event      {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+11:39:32  crew       workflow_event      {"kind":"workflow.step.started","step":"publish","superstep":5}
+11:39:32  publisher  publish             {"batchKey":"typescript:S6671:src/validation/Validator.ts:707abd52d7fb"}
+11:39:36  crew       workflow_event      {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+11:39:36  crew       workflow_event      {"kind":"workflow.step.started","step":"final","superstep":6}
+11:39:36  crew       workflow_event      {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+11:39:36  crew       workflow_event      {"kind":"workflow.finished"}
+11:39:36  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":1,"rejected":0,"failed":0,"prsOpened":1}
+11:39:37  verifier   gate_pending        PR 1: Sonar API error: status 404 at /api/qualitygates/project_status
+12:28:31  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+12:28:33  verifier   gate_passed         PR 1
+13:39:32  crew       shift_started       Night shift started (schedule)
+13:39:32  crew       sweep_stale         Swept 0 stale Tirion sessions
+13:39:32  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+13:39:33  scout      night_plan          * **Priority Order:** Process the single batch immediately since the workload is minimal (1 issue).
+* **Target File:** `sample/sample3-nested-objects/app.ts` is the sole file requiring attention.
+* **Severity Strategy:** Address the `MAJOR` severity issue first to prevent potential runtime or type inconsistencies in nested objects.
+* **Execution:** Apply the fix for rule `typescript:S9383` in one go.
+* **Verification:** Run a quick TypeScript compilation check on the modified file to ensure no regressions were introduced.
+13:39:33  crew       workflow_event      {"kind":"workflow.started"}
+13:39:33  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+13:39:33  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+13:39:33  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+13:39:33  fixer      prepare             {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+13:39:33  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+13:39:33  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+13:39:33  fixer      fix                 {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+13:39:38  crew       rate_wait           Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 1 of 2
+13:41:01  fixer      fix_result          {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":6,"costUsd":0.008539,"answer":"Fixed the SonarQube [typescript:S9383] issue in `sample/sample3-nested-objects/app.ts` by adding a `.catch(...)` handler to the unawaited promise returned by `validator.validate(post1)`. Ran the test suite successfully (all 806 tests passed). Left changes uncommitted as requested."}
+13:41:01  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+13:41:01  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+13:41:01  verifier   check               {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+13:41:19  crew       pacing_wait         Waiting 65s before Tirion's repair pass (tokens-per-minute limit)
+13:42:24  fixer      repair_started      {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","reasons":["No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them"]}
+13:42:32  crew       rate_wait           Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 1 of 2
+13:44:03  fixer      repair_result       {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"succeeded","toolCalls":10,"costUsd":0.014889,"answer":"I have wrapped up the task:\n- Added a named export `runSample3` containing the logic in `sample/sample3-nested-objects/app.ts` so that its validation error/result lines are executed directly.\n- Created/updated `test/functional/sample3-nested-objects.spec.ts` to call `runSample3()` directly, exercisi"}
+13:44:17  verifier   repair_checked      {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","ok":true,"reasons":[]}
+13:44:17  crew       pacing_wait         Waiting 65s before the reviewer (tokens-per-minute limit)
+13:45:22  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+13:45:22  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+13:45:22  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+13:45:25  crew       workflow_event      {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+13:45:25  crew       workflow_event      {"kind":"workflow.step.started","step":"publish","superstep":5}
+13:45:25  publisher  publish             {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+13:45:29  crew       workflow_event      {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+13:45:29  crew       workflow_event      {"kind":"workflow.step.started","step":"final","superstep":6}
+13:45:29  crew       workflow_event      {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+13:45:29  crew       workflow_event      {"kind":"workflow.finished"}
+13:45:29  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":1,"rejected":0,"failed":0,"prsOpened":1}
+13:45:31  verifier   gate_pending        PR 2: Sonar API error: status 404 at /api/qualitygates/project_status
+14:04:57  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+14:05:01  verifier   gate_failed         PR 2: new_reliability_rating = 3 (needs <= 1); PR closed, batch requeued
+14:53:23  crew       shift_started       Night shift started (schedule)
+14:53:23  crew       sweep_stale         Swept 0 stale Tirion sessions
+14:53:24  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+14:53:25  scout      night_plan_error    Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete..
+14:53:25  crew       workflow_event      {"kind":"workflow.started"}
+14:53:25  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+14:53:25  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+14:53:25  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+14:53:25  fixer      prepare             {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+14:53:25  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+14:53:25  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+14:53:25  fixer      fix                 {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+14:53:46  fixer      fix_result          {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":10,"costUsd":0.017862,"answer":"I have successfully fixed the SonarQube S9383 issue in `sample/sample3-nested-objects/app.ts` by adding a `.catch(...)` handler to the floating `validator.validate(post1)` promise chain. All tests passed successfully, and the change has been committed as requested."}
+14:53:46  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+14:53:46  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+14:53:46  verifier   check               {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+14:54:00  crew       pacing_wait         Waiting 65s before Tirion's repair pass (tokens-per-minute limit)
+14:55:05  fixer      repair_started      {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","reasons":["No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them"]}
+14:55:13  crew       rate_wait           Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 1 of 2
+14:56:27  crew       rate_wait           Per-minute limit or busy provider on typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43; waiting 65s, then retry 2 of 2
+14:57:33  fixer      repair_result       {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"failed","toolCalls":0,"answer":"{\"schema_version\":1,\"session_id\":\"sess_c03775f955b68126\",\"outcome\":{\"status\":\"failed\"},\"exit_code\":1,\"exit_classification\":\"failure\",\"tools\":{\"calls\":0,\"successes\":0,\"errors\":0,\"denials\":0},\"permissions\":{\"mode\":\"auto-approve-ask\",\"auto_approved\":0,\"denied\":0},\"usage\":{\"pricing_status\":[{\"provider\":","error":"provider request failed: Google rejected request (UNAVAILABLE): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.; gave up after 1 request over 1s; try again later"}
+14:57:45  verifier   repair_checked      {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","ok":false,"reasons":["No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them"]}
+14:57:45  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+14:57:45  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+14:57:45  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+14:57:59  crew       workflow_event      {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+14:57:59  crew       workflow_event      {"kind":"workflow.step.started","step":"publish","superstep":5}
+14:57:59  publisher  reject              {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","reason":"Review rejected: No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them"}
+14:57:59  crew       workflow_event      {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+14:57:59  crew       workflow_event      {"kind":"workflow.step.started","step":"final","superstep":6}
+14:57:59  crew       workflow_event      {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+14:57:59  crew       workflow_event      {"kind":"workflow.finished"}
+14:57:59  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":1,"failed":0,"prsOpened":0}
+15:25:42  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+16:13:50  crew       shift_started       Night shift started (schedule)
+16:13:50  crew       sweep_stale         Swept 0 stale Tirion sessions
+16:13:50  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+16:13:52  scout      night_plan          Here is the night plan for the planned batch:
+
+* **Single Batch Execution:** Process the only planned batch (`typescript:S9383` in `sample/sample3-nested-objects/app.ts`) as the entire workload for tonight.
+* **Priority Alignment:** Address the **MAJOR** severity issue first to mitigate potential runtime risks in the nested objects implementation.
+* **Low Impact & Risk:** With only 1 issue in a single file, the change footprint is minimal, requiring standard regression testing.
+* **Immediate Verification:** Run the TypeScript compiler and relevant tests on `app.ts` immediately after the fix to ensure no breaking changes.
+* **Completion:** Wrap up the maintenance task quickly, as the queue contains no other pending batches.
+16:13:52  crew       workflow_event      {"kind":"workflow.started"}
+16:13:52  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+16:13:52  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+16:13:52  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+16:13:52  fixer      prepare             {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+16:13:52  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+16:13:52  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+16:13:52  fixer      fix                 {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+16:14:24  fixer      fix_result          {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"failed","model":"google:gemini-3.5-flash-lite","toolCalls":8,"costUsd":0.021228,"answer":"I have fixed the SonarQube [typescript:S9383] issue in `sample/sample3-nested-objects/app.ts` by prefixing the unawaited promise returned by `validator.validate(post1)` with the `void` operator. I also added a test covering the sample code in `test/functional/nested-validation.spec.ts`,"}
+16:14:24  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+16:14:24  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+16:14:24  verifier   check               {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43"}
+16:14:41  crew       pacing_wait         Waiting 65s before Tirion's repair pass (tokens-per-minute limit)
+16:15:46  fixer      repair_started      {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","reasons":["No test runs changed line(s) 17 of sample/sample3-nested-objects/app.ts; add a test that covers them"]}
+16:16:13  fixer      repair_result       {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","status":"succeeded","toolCalls":9,"costUsd":0.017155,"answer":"I have successfully added the unit test covering line 17 of `sample/sample3-nested-objects/app.ts` by exporting `runSample` without modifying its original behavior, placing the new test in `sample/sample3-nested-objects/__tests__/app.spec.ts`. All tests passed, and the changes have been committed."}
+16:16:27  verifier   repair_checked      {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","ok":true,"reasons":[]}
+16:16:27  crew       pacing_wait         Waiting 65s before the reviewer (tokens-per-minute limit)
+16:17:32  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+16:17:32  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+16:17:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+16:17:33  crew       workflow_event      {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+16:17:33  crew       workflow_event      {"kind":"workflow.step.started","step":"publish","superstep":5}
+16:17:33  publisher  reject              {"batchKey":"typescript:S9383:sample/sample3-nested-objects/app.ts:d615f4d9ce43","reason":"Review rejected: Review rejected: No test runs changed line(s) 19, 20 of sample/sample3-nested-objects/app.ts; add a test that covers them"}
+16:17:33  crew       workflow_event      {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+16:17:33  crew       workflow_event      {"kind":"workflow.step.started","step":"final","superstep":6}
+16:17:33  crew       workflow_event      {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+16:17:33  crew       workflow_event      {"kind":"workflow.finished"}
+16:17:33  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":1,"failed":0,"prsOpened":0}
+16:54:01  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+19:42:47  crew       shift_started       Night shift started (schedule)
+19:42:47  crew       sweep_stale         Swept 0 stale Tirion sessions
+19:42:47  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+19:42:50  scout      night_plan          * **Prioritize the single batch:** Focus on the only planned batch for `sample/sample5-schemas/app.ts`.
+* **Address MAJOR severity first:** Although there is only one batch, its MAJOR severity demands attention to prevent potential runtime or type issues.
+* **Low-volume execution:** With an issue count of only 1, this batch can be resolved quickly with minimal risk of regression.
+* **Targeted file scope:** Changes are isolated to `sample/sample5-schemas/app.ts`, ensuring a clean and contained pull request.
+* **Rule compliance:** Fix rule `typescript:S9383` to maintain codebase standards and static analysis health.
+19:42:50  crew       workflow_event      {"kind":"workflow.started"}
+19:42:50  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+19:42:50  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+19:42:50  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+19:42:50  fixer      prepare             {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b"}
+19:42:50  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+19:42:50  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+19:42:50  fixer      fix                 {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b"}
+19:43:08  fixer      fix_result          {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":5,"costUsd":0.010203,"answer":"I have successfully resolved the SonarQube issue ([typescript:S9383]) in `sample/sample5-schemas/app.ts` by prefixing the unawaited `validate('post', post10)` promise with the `void` operator. All project tests passed successfully, and the changes have been committed as requested."}
+19:43:08  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+19:43:08  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+19:43:08  verifier   check               {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b"}
+19:43:21  crew       pacing_wait         Waiting 65s before Tirion's repair pass (tokens-per-minute limit)
+19:44:26  fixer      repair_started      {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","reasons":["No test runs changed line(s) 137 of sample/sample5-schemas/app.ts; add a test that covers them"]}
+19:44:34  crew       rate_wait           Per-minute limit or busy provider on typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b; waiting 65s, then retry 1 of 2
+19:46:01  fixer      repair_result       {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","status":"failed","toolCalls":12,"costUsd":0.015197,"answer":"{\"schema_version\":1,\"session_id\":\"sess_f1e0ddde0af6fecc\",\"outcome\":{\"status\":\"incomplete\",\"reason\":\"step_limit\"},\"exit_code\":1,\"exit_classification\":\"incomplete\",\"turn_ids\":[\"turn-1\"],\"stop_reason\":\"end_turn\",\"incomplete\":{\"reason\":\"step_limit\",\"had_tool_successes\":true},\"tools\":{\"calls\":12,\"success"}
+19:46:04  verifier   repair_checked      {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","ok":false,"reasons":["Test command failed with exit code 1: ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do\ntransform: {\n    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],\n},\nts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do\ntransform: {\n    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],\n},\nts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do\ntransform: {\n    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],\n},\nFAIL sample/sample5-schemas/__tests__/app.spec.ts\n  ● Test suite failed to run\n\n    TypeError: Right-hand side of 'instanceof' is not an object\n\n    \u001b[0m \u001b[90m 118 |\u001b[39m     \u001b[36mconst\u001b[39m filteredForInheritedMetadatasSearch \u001b[33m=\u001b[39m []\u001b[33m;\u001b[39m\n     \u001b[90m 119 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [key\u001b[33m,\u001b[39m value] \u001b[36mof\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mvalidationMetadatas\u001b[33m.\u001b[39mentries()) {\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 120 |\u001b[39m       \u001b[36mif\u001b[39m (targetConstructor\u001b[33m.\u001b[39mprototype \u001b[36minstanceof\u001b[39m key) {\n     \u001b[90m     |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 121 |\u001b[39m         filteredForInheritedMetadatasSearch\u001b[33m.\u001b[39mpush(\u001b[33m...\u001b[39mvalue)\u001b[33m;\u001b[39m\n     \u001b[90m 122 |\u001b[39m       }\n     \u001b[90m 123 |\u001b[39m     }\u001b[0m\n\n      at MetadataStorage.getTargetValidationMetadatas (src/metadata/MetadataStorage.ts:120:38)\n      at ValidationExecutor.execute (src/validation/ValidationExecutor.ts:61:50)\n      at Validator.coreValidate (src/validation/Validator.ts:107:14)\n      at Validator.validate (src/validation/Validator.ts:32:17)\n      at validate (src/index.ts:52:40)\n      at Object.<anonymous> (sample/sample5-schemas/app.ts:21:9)\n      at Object.<anonymous> (sample/sample5-schemas/__tests__/app.spec.ts:1:1)\n\nPASS test/functional/nested-validation.spec.ts\nPASS test/functional/promise-validation.spec.ts\nPASS test/functional/custom-decorators.spec.ts\nPASS test/functional/validation-options.spec.ts\nPASS test/functional/validator-options.spec.ts\nPASS test/functional/sync-validation.spec.ts\nPASS test/functional/validation-error.spec.ts\nPASS test/functional/whitelist-validation.spec.ts\nPASS test/functional/inherited-validation.spec.ts\nPASS test/functional/reject-validation.spec.ts\nPASS test/functional/conditional-validation.spec.ts\nPASS src/decorator/string/IsPhoneNumber.spec.ts\nPASS test/utils.spec.ts\nPASS src/decorator/common/IsIn.spec.ts\nPASS test/functional/validation-functions-and-decorators.spec.ts\n\nTest Suites: 1 failed, 15 passed, 16 total\nTests:       806 passed, 806 total\nSnapshots:   0 total\nTime:        2.618 s, estimated 4 s\nRan all test suites.\n"]}
+19:46:04  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+19:46:04  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+19:46:04  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+19:46:05  crew       workflow_event      {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+19:46:05  crew       workflow_event      {"kind":"workflow.step.started","step":"publish","superstep":5}
+19:46:05  publisher  reject              {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","reason":"Review rejected: The test run failed because `sample/sample5-schemas/app.ts` failed during test suite execution due to an incorrect relative path when requiring `post.json`."}
+19:46:05  crew       workflow_event      {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+19:46:05  crew       workflow_event      {"kind":"workflow.step.started","step":"final","superstep":6}
+19:46:05  crew       workflow_event      {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+19:46:05  crew       workflow_event      {"kind":"workflow.finished"}
+19:46:05  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":1,"failed":0,"prsOpened":0}
+20:18:29  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+21:17:37  crew       shift_started       Night shift started (schedule)
+21:17:37  crew       sweep_stale         Swept 0 stale Tirion sessions
+21:17:37  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+21:17:39  scout      night_plan          * **Batch Priority:** Execute the single planned batch for `typescript:S9383` in `sample/sample5-schemas/app.ts`.
+* **Severity & Scope:** Address the MAJOR severity issue first to mitigate potential type safety or schema runtime risks.
+* **Low Volume:** With only 1 issue in the queue, the execution time will be minimal, carrying almost zero regression risk for the nightly run.
+* **Targeted Fix:** Focus entirely on `app.ts` schemas without needing file dependency ordering.
+* **Verification:** Run a quick build/type check on `app.ts` immediately after the fix to ensure the schema definitions remain valid.
+21:17:39  crew       workflow_event      {"kind":"workflow.started"}
+21:17:39  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+21:17:39  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+21:17:39  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+21:17:39  fixer      prepare             {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b"}
+21:17:39  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+21:17:39  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+21:17:39  fixer      fix                 {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b"}
+21:17:58  fixer      fix_result          {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":6,"costUsd":0.013866,"answer":"I have successfully resolved the SonarQube issue ([typescript:S9383]) in `sample/sample5-schemas/app.ts` by prefixing the unawaited promise at line 137 with the `void` operator. \n\n- **Changes made:** Prefixed `validate('post', post10)...` with `void` in `sample/sample5-schemas/app.ts`.\n- **Tests run"}
+21:17:58  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+21:17:58  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+21:17:58  verifier   check               {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b"}
+21:18:10  crew       pacing_wait         Waiting 65s before Tirion's repair pass (tokens-per-minute limit)
+21:19:15  fixer      repair_started      {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","reasons":["No test runs changed line(s) 137 of sample/sample5-schemas/app.ts; add a test that covers them"]}
+21:19:32  fixer      repair_result       {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","status":"failed","toolCalls":12,"costUsd":0.018607,"answer":"{\"schema_version\":1,\"session_id\":\"sess_3d533592b9a4139f\",\"outcome\":{\"status\":\"incomplete\",\"reason\":\"step_limit\"},\"exit_code\":1,\"exit_classification\":\"incomplete\",\"turn_ids\":[\"turn-1\"],\"stop_reason\":\"end_turn\",\"incomplete\":{\"reason\":\"step_limit\",\"had_tool_successes\":true},\"tools\":{\"calls\":12,\"success"}
+21:19:34  verifier   repair_checked      {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","ok":false,"reasons":["Test command failed with exit code 1: ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do\ntransform: {\n    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],\n},\nts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do\ntransform: {\n    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],\n},\nts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do\ntransform: {\n    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],\n},\nFAIL sample/sample5-schemas/__tests__/app.spec.ts\n  ● Test suite failed to run\n\n    \u001b[96msample/sample5-schemas/__tests__/app.spec.ts\u001b[0m:\u001b[93m18\u001b[0m:\u001b[93m26\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2769: \u001b[0mNo overload matches this call.\n      Overload 1 of 2, '(object: object, validatorOptions?: ValidatorOptions): Promise<ValidationError[]>', gave the following error.\n        Type 'Post' has no properties in common with type 'ValidatorOptions'.\n      Overload 2 of 2, '(schemaName: string, object: object, validatorOptions?: ValidatorOptions): Promise<ValidationError[]>', gave the following error.\n        Argument of type 'typeof Post' is not assignable to parameter of type 'string'.\n\n    \u001b[7m18\u001b[0m     const result = await validate(Post, post10);\n    \u001b[7m  \u001b[0m \u001b[91m                         ~~~~~~~~\u001b[0m\n\n      \u001b[96msrc/index.ts\u001b[0m:\u001b[93m46\u001b[0m:\u001b[93m17\u001b[0m\n        \u001b[7m46\u001b[0m export function validate(\n        \u001b[7m  \u001b[0m \u001b[96m                ~~~~~~~~\u001b[0m\n        The call would have succeeded against this implementation, but implementation signatures of overloads are not externally visible.\n\nPASS test/functional/validation-options.spec.ts\nPASS test/functional/custom-decorators.spec.ts\nPASS test/functional/nested-validation.spec.ts\nPASS test/functional/promise-validation.spec.ts\nPASS test/functional/conditional-validation.spec.ts\nPASS test/functional/sync-validation.spec.ts\nPASS test/functional/whitelist-validation.spec.ts\nPASS test/functional/validation-error.spec.ts\nPASS test/functional/validator-options.spec.ts\nPASS test/functional/inherited-validation.spec.ts\nPASS test/functional/reject-validation.spec.ts\nPASS src/decorator/string/IsPhoneNumber.spec.ts\nPASS src/decorator/common/IsIn.spec.ts\nPASS test/utils.spec.ts\nPASS test/functional/validation-functions-and-decorators.spec.ts\n\nTest Suites: 1 failed, 15 passed, 16 total\nTests:       806 passed, 806 total\nSnapshots:   0 total\nTime:        2.437 s, estimated 4 s\nRan all test suites.\n"]}
+21:19:34  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+21:19:34  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+21:19:34  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+21:19:37  crew       workflow_event      {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+21:19:37  crew       workflow_event      {"kind":"workflow.step.started","step":"publish","superstep":5}
+21:19:37  publisher  reject              {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","reason":"Review rejected: The test run failed because `sample/sample5-schemas/__tests__/app.spec.ts` failed during test suite execution (`TS2769: No overload matches this call` when calling `validate(Post, post10)` instead of `validate('post', post10)`)."}
+21:19:37  crew       workflow_event      {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+21:19:37  crew       workflow_event      {"kind":"workflow.step.started","step":"final","superstep":6}
+21:19:37  crew       workflow_event      {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+21:19:37  crew       workflow_event      {"kind":"workflow.finished"}
+21:19:37  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":1,"failed":0,"prsOpened":0}
+21:50:43  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+22:39:56  crew       shift_started       Night shift started (schedule)
+22:39:56  crew       sweep_stale         Swept 0 stale Tirion sessions
+22:39:57  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+22:39:59  scout      night_plan          Here is the night plan based on the provided batch:
+
+* **Execution Order:** Process the single planned batch (`typescript:S9383` in `sample/sample5-schemas/app.ts`) as the first and only priority.
+* **Severity Priority:** Address this immediately as it carries a `MAJOR` severity level, preventing potential runtime or type-checking issues.
+* **Scope Management:** With only 1 issue planned across 1 file, the batch is extremely lightweight and low-risk for a quick, clean resolution.
+* **Verification:** Run the TypeScript compiler/linter check immediately after the fix to confirm the issue is successfully resolved.
+22:39:59  crew       workflow_event      {"kind":"workflow.started"}
+22:39:59  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+22:39:59  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+22:39:59  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+22:39:59  fixer      prepare             {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b"}
+22:39:59  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+22:39:59  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+22:39:59  fixer      fix                 {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b"}
+22:40:16  fixer      fix_result          {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":8,"costUsd":0.017274,"answer":"I have fixed the SonarQube issue [typescript:S9383] at line 137 in `sample/sample5-schemas/app.ts` by prefixing the `validate('post', post10)` promise invocation with the `void` operator. The project's tests have successfully run and passed (806 tests passed), and the change has been committed."}
+22:40:16  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+22:40:16  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+22:40:16  verifier   check               {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b"}
+22:40:30  crew       pacing_wait         Waiting 65s before Tirion's repair pass (tokens-per-minute limit)
+22:41:35  fixer      repair_started      {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","reasons":["No test runs changed line(s) 137 of sample/sample5-schemas/app.ts; add a test that covers them"]}
+22:42:01  crew       rate_wait           Per-minute limit or busy provider on typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b; waiting 65s, then retry 1 of 2
+22:43:35  fixer      repair_result       {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","status":"failed","toolCalls":12,"costUsd":0.018086,"answer":"{\"schema_version\":1,\"session_id\":\"sess_cad887281b135951\",\"outcome\":{\"status\":\"incomplete\",\"reason\":\"step_limit\"},\"exit_code\":1,\"exit_classification\":\"incomplete\",\"turn_ids\":[\"turn-1\"],\"stop_reason\":\"end_turn\",\"incomplete\":{\"reason\":\"step_limit\",\"had_tool_successes\":true},\"tools\":{\"calls\":12,\"success"}
+22:43:38  verifier   repair_checked      {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","ok":false,"reasons":["Test command failed with exit code 1: ts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do\ntransform: {\n    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],\n},\nts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do\ntransform: {\n    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],\n},\nts-jest[ts-jest-transformer] (WARN) Define `ts-jest` config under `globals` is deprecated. Please do\ntransform: {\n    <transform_regex>: ['ts-jest', { /* ts-jest config goes here in Jest */ }],\n},\nPASS test/functional/validation-options.spec.ts\nPASS test/functional/nested-validation.spec.ts\nPASS test/functional/promise-validation.spec.ts\nPASS test/functional/custom-decorators.spec.ts\nPASS test/functional/validator-options.spec.ts\nPASS test/functional/validation-error.spec.ts\nPASS test/functional/inherited-validation.spec.ts\nFAIL sample/sample5-schemas/__tests__/app.spec.ts\n  ● Test suite failed to run\n\n    Cannot find module '/home/runner/work/night-crew/night-crew/state/worktrees/typescript_S9383_sample_sample5-schemas_app_ts_f0768a4b108b/sample/sample5-schemas/../../../../sample/sample5-schemas/post.json' from 'sample/sample5-schemas/app.ts'\n\n    Require stack:\n      sample/sample5-schemas/app.ts\n      sample/sample5-schemas/__tests__/app.spec.ts\n\n    \u001b[0m \u001b[90m 3 |\u001b[39m\n     \u001b[90m 4 |\u001b[39m \u001b[90m// load schema. we load it a bit tricky way because we output source code into separate directory, so our json resource left in another directory\u001b[39m\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m \u001b[36mconst\u001b[39m postSchema \u001b[33m=\u001b[39m require(__dirname \u001b[33m+\u001b[39m \u001b[32m'/../../../../sample/sample5-schemas/post.json'\u001b[39m)\u001b[33m;\u001b[39m\n     \u001b[90m   |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 6 |\u001b[39m\n     \u001b[90m 7 |\u001b[39m \u001b[90m// register this schema\u001b[39m\n     \u001b[90m 8 |\u001b[39m registerSchema(postSchema)\u001b[33m;\u001b[39m\u001b[0m\n\n      at Resolver._throwModNotFoundError (../../../target/node_modules/jest-resolve/build/resolver.js:427:11)\n      at Object.<anonymous> (sample/sample5-schemas/app.ts:5:20)\n      at Object.<anonymous> (sample/sample5-schemas/__tests__/app.spec.ts:1:1)\n\nPASS test/functional/conditional-validation.spec.ts\nPASS test/functional/reject-validation.spec.ts\nPASS test/functional/sync-validation.spec.ts\nPASS src/decorator/string/IsPhoneNumber.spec.ts\nPASS src/decorator/common/IsIn.spec.ts\nPASS test/functional/whitelist-validation.spec.ts\nPASS test/utils.spec.ts\nPASS test/functional/validation-functions-and-decorators.spec.ts\n\nTest Suites: 1 failed, 15 passed, 16 total\nTests:       806 passed, 806 total\nSnapshots:   0 total\nTime:        2.73 s, estimated 4 s\nRan all test suites.\n"]}
+22:43:38  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+22:43:38  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+22:43:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+22:43:39  crew       workflow_event      {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+22:43:39  crew       workflow_event      {"kind":"workflow.step.started","step":"publish","superstep":5}
+22:43:39  publisher  reject              {"batchKey":"typescript:S9383:sample/sample5-schemas/app.ts:f0768a4b108b","reason":"Review rejected: The test run failed because `sample/sample5-schemas/__tests__/app.spec.ts` failed to find `post.json` due to incorrect relative paths when executing tests from the worktree root."}
+22:43:39  crew       workflow_event      {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+22:43:39  crew       workflow_event      {"kind":"workflow.step.started","step":"final","superstep":6}
+22:43:39  crew       workflow_event      {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+22:43:39  crew       workflow_event      {"kind":"workflow.finished"}
+22:43:39  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":1,"failed":0,"prsOpened":0}
+23:15:43  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+00:29:48  crew       shift_started       Night shift started (schedule)
+00:29:48  crew       sweep_stale         Swept 0 stale Tirion sessions
+00:29:49  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637)
+00:29:50  scout      night_plan          * **Priority Execution:** Run the single planned batch immediately since the workload is minimal (1 issue).
+* **Target File:** Process `sample/sample7-inheritance-support/app.ts` to address TypeScript inheritance patterns (`typescript:S9383`).
+* **Severity Management:** Although the severity is **MAJOR**, the scope is restricted to just one file and one issue, allowing for a swift, low-risk remediation.
+* **Verification:** Run a quick compilation or type-check on the modified file to ensure the inheritance fix introduces no regressions.
+00:29:50  crew       workflow_event      {"kind":"workflow.started"}
+00:29:50  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+00:29:50  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+00:29:50  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+00:29:50  fixer      prepare             {"batchKey":"typescript:S9383:sample/sample7-inheritance-support/app.ts:e199ae5c0152"}
+00:29:50  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+00:29:50  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+00:29:50  fixer      fix                 {"batchKey":"typescript:S9383:sample/sample7-inheritance-support/app.ts:e199ae5c0152"}
+00:30:34  fixer      fix_result          {"batchKey":"typescript:S9383:sample/sample7-inheritance-support/app.ts:e199ae5c0152","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":5,"costUsd":0.012777,"answer":"I have fixed the SonarQube issue ([typescript:S9383]) in `sample/sample7-inheritance-support/app.ts` by explicitly prefixing the floating promise expression with the `void` operator (`void validate(post1).then(...)`), which marks the promise as intentionally ignored. All tests passed successfully. A"}
+00:30:34  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+00:30:34  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+00:30:34  verifier   check               {"batchKey":"typescript:S9383:sample/sample7-inheritance-support/app.ts:e199ae5c0152"}
+00:30:46  crew       pacing_wait         Waiting 65s before Tirion's repair pass (tokens-per-minute limit)
+00:31:51  fixer      repair_started      {"batchKey":"typescript:S9383:sample/sample7-inheritance-support/app.ts:e199ae5c0152","reasons":["No test runs changed line(s) 12 of sample/sample7-inheritance-support/app.ts; add a test that covers them"]}
+00:32:17  fixer      repair_result       {"batchKey":"typescript:S9383:sample/sample7-inheritance-support/app.ts:e199ae5c0152","status":"failed","toolCalls":12,"costUsd":0.020128,"answer":"{\"schema_version\":1,\"session_id\":\"sess_eff9b5076f72da97\",\"outcome\":{\"status\":\"incomplete\",\"reason\":\"step_limit\"},\"exit_code\":1,\"exit_classification\":\"incomplete\",\"turn_ids\":[\"turn-1\"],\"stop_reason\":\"end_turn\",\"incomplete\":{\"reason\":\"step_limit\",\"had_tool_successes\":true},\"tools\":{\"calls\":12,\"success"}
+00:32:26  verifier   repair_checked      {"batchKey":"typescript:S9383:sample/sample7-inheritance-support/app.ts:e199ae5c0152","ok":true,"reasons":[]}
+00:32:26  crew       pacing_wait         Waiting 65s before the reviewer (tokens-per-minute limit)
+00:33:31  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+00:33:31  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+00:33:31  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+00:33:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+00:33:32  crew       workflow_event      {"kind":"workflow.step.failed","step":"review","superstep":4,"attempt":1,"status":"failed","error":"Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]."}
+00:33:32  crew       workflow_event      {"kind":"workflow.failed","error":"Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]."}
+00:33:32  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":0,"rejected":0,"failed":1,"prsOpened":0}
+01:46:22  crew       shift_started       Night shift started (schedule)
+01:46:22  crew       sweep_stale         Swept 0 stale Tirion sessions
+01:46:23  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample or example files no test runs, skipped)
+01:46:27  scout      night_plan          * **Start with the single MINOR batch**: Since the list contains only one item (`src/decorator/typechecker/IsDate.ts`), execute this immediately to clear the queue.
+* **Low-risk implementation**: The `typescript:S7773` rule and `MINOR` severity indicate a low-impact change that requires minimal regression testing.
+* **Quick validation**: Run TypeScript compilation and relevant unit tests once the fix is applied to `IsDate.ts` to ensure type safety is maintained.
+01:46:27  crew       workflow_event      {"kind":"workflow.started"}
+01:46:27  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+01:46:27  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+01:46:27  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+01:46:27  fixer      prepare             {"batchKey":"typescript:S7773:src/decorator/typechecker/IsDate.ts:1a76106509c1"}
+01:46:27  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+01:46:27  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+01:46:27  fixer      fix                 {"batchKey":"typescript:S7773:src/decorator/typechecker/IsDate.ts:1a76106509c1"}
+01:47:19  fixer      fix_result          {"batchKey":"typescript:S7773:src/decorator/typechecker/IsDate.ts:1a76106509c1","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":5,"costUsd":0.008975,"answer":"I have successfully addressed the SonarQube issue ([typescript:S7773] line 10: Prefer `Number.isNaN` over `isNaN`) in `src/decorator/typechecker/IsDate.ts` using the smallest safe change. \n\n- **Changes made:** Replaced `isNaN(value.getTime())` with `Number.isNaN(value.getTime())` in `src/decorator/t"}
+01:47:19  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+01:47:19  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+01:47:19  verifier   check               {"batchKey":"typescript:S7773:src/decorator/typechecker/IsDate.ts:1a76106509c1"}
+01:47:32  crew       pacing_wait         Waiting 65s before the reviewer (tokens-per-minute limit)
+01:48:37  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+01:48:37  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+01:48:37  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+01:48:38  crew       workflow_event      {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+01:48:38  crew       workflow_event      {"kind":"workflow.step.started","step":"publish","superstep":5}
+01:48:38  publisher  publish             {"batchKey":"typescript:S7773:src/decorator/typechecker/IsDate.ts:1a76106509c1"}
+01:48:42  crew       workflow_event      {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+01:48:42  crew       workflow_event      {"kind":"workflow.step.started","step":"final","superstep":6}
+01:48:42  crew       workflow_event      {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+01:48:42  crew       workflow_event      {"kind":"workflow.finished"}
+01:48:42  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":1,"rejected":0,"failed":0,"prsOpened":1}
+01:48:44  verifier   gate_pending        PR 3: Sonar API error: status 404 at /api/qualitygates/project_status
+02:19:16  crew       shift_started       Night shift started (schedule)
+02:19:16  crew       sweep_stale         Swept 0 stale Tirion sessions
+02:19:16  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample or example files no test runs, skipped)
+02:19:25  scout      night_plan          * **Batch to execute first:** `typescript:S7773` in `src/decorator/typechecker/IsEnum.ts`.
+* **Rationale:** It is the only planned batch in the queue, making it the default and highest-priority task for this run.
+* **Scope & Impact:** The batch contains a very low issue count (2 issues) with a `MINOR` severity rating, ensuring a quick and low-risk execution.
+* **Execution flow:** Process the file sequentially to resolve both minor typechecker issues in the decorator logic.
+* **Verification:** Run the TypeScript compiler and relevant unit tests immediately after the fix to confirm no regressions are introduced in the enum validation.
+02:19:25  crew       workflow_event      {"kind":"workflow.started"}
+02:19:25  crew       workflow_event      {"kind":"workflow.step.started","step":"input","superstep":0}
+02:19:25  crew       workflow_event      {"kind":"workflow.step.finished","step":"input","superstep":0,"attempt":1,"status":"succeeded"}
+02:19:25  crew       workflow_event      {"kind":"workflow.step.started","step":"prepare","superstep":1}
+02:19:25  fixer      prepare             {"batchKey":"typescript:S7773:src/decorator/typechecker/IsEnum.ts:db11e307366a"}
+02:19:25  crew       workflow_event      {"kind":"workflow.step.finished","step":"prepare","superstep":1,"attempt":1,"status":"succeeded"}
+02:19:25  crew       workflow_event      {"kind":"workflow.step.started","step":"fix","superstep":2}
+02:19:25  fixer      fix                 {"batchKey":"typescript:S7773:src/decorator/typechecker/IsEnum.ts:db11e307366a"}
+02:20:10  fixer      fix_result          {"batchKey":"typescript:S7773:src/decorator/typechecker/IsEnum.ts:db11e307366a","status":"succeeded","model":"google:gemini-3.5-flash-lite","toolCalls":5,"costUsd":0.016083,"answer":"I have successfully updated `src/decorator/typechecker/IsEnum.ts` to use `Number.isNaN` and `Number.parseInt` as specified by SonarQube rules (`[typescript:S7773]`), verified all changes with the existing tests covering `IsEnum`, and left the workspace uncommitted as requested."}
+02:20:10  crew       workflow_event      {"kind":"workflow.step.finished","step":"fix","superstep":2,"attempt":1,"status":"succeeded"}
+02:20:10  crew       workflow_event      {"kind":"workflow.step.started","step":"check","superstep":3}
+02:20:10  verifier   check               {"batchKey":"typescript:S7773:src/decorator/typechecker/IsEnum.ts:db11e307366a"}
+02:20:21  crew       pacing_wait         Waiting 65s before the reviewer (tokens-per-minute limit)
+02:21:26  crew       workflow_event      {"kind":"workflow.step.finished","step":"check","superstep":3,"attempt":1,"status":"succeeded"}
+02:21:26  crew       workflow_event      {"kind":"workflow.step.started","step":"review","superstep":4}
+02:21:26  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.model.stream","step":"review"}
+02:21:32  crew       workflow_event      {"kind":"workflow.step.finished","step":"review","superstep":4,"attempt":1,"status":"succeeded"}
+02:21:32  crew       workflow_event      {"kind":"workflow.step.started","step":"publish","superstep":5}
+02:21:32  publisher  publish             {"batchKey":"typescript:S7773:src/decorator/typechecker/IsEnum.ts:db11e307366a"}
+02:21:36  crew       workflow_event      {"kind":"workflow.step.finished","step":"publish","superstep":5,"attempt":1,"status":"succeeded"}
+02:21:36  crew       workflow_event      {"kind":"workflow.step.started","step":"final","superstep":6}
+02:21:36  crew       workflow_event      {"kind":"workflow.step.finished","step":"final","superstep":6,"attempt":1,"status":"succeeded"}
+02:21:36  crew       workflow_event      {"kind":"workflow.finished"}
+02:21:36  crew       shift_ended         {"issuesFound":51,"batchesPlanned":1,"batchesAttempted":1,"succeeded":1,"rejected":0,"failed":0,"prsOpened":1}
+02:21:38  verifier   gate_passed         PR 3
+02:21:39  verifier   gate_pending        PR 4: NONE
+02:59:54  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+02:59:56  verifier   gate_passed         PR 4
+03:43:53  crew       shift_started       Night shift started (schedule)
+03:43:53  crew       sweep_stale         Swept 0 stale Tirion sessions
+03:43:53  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample or example files no test runs, skipped)
+03:43:53  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+03:43:53  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+03:44:00  reporter   report_issue_error  GitHub API error: status 410 at /repos/vishwaa0609/class-validator/issues
+03:44:00  reporter   report_published    {"path":"reports/morning-report-2026-12-22.md","byAgent":true}
+04:32:29  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+04:38:08  crew       shift_started       Night shift started (workflow_dispatch)
+04:38:08  crew       sweep_stale         Swept 0 stale Tirion sessions
+04:38:08  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+04:38:08  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+04:38:08  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+04:45:57  crew       shift_started       Night shift started (workflow_dispatch)
+04:45:57  crew       sweep_stale         Swept 0 stale Tirion sessions
+04:45:57  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+04:45:57  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+04:45:57  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+04:54:04  crew       shift_started       Night shift started (workflow_dispatch)
+04:54:04  crew       sweep_stale         Swept 0 stale Tirion sessions
+04:54:05  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+04:54:05  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+04:54:05  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+08:49:06  crew       shift_started       Night shift started (schedule)
+08:49:06  crew       sweep_stale         Swept 0 stale Tirion sessions
+08:49:07  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+08:49:07  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+08:49:07  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+09:26:44  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+10:21:08  crew       shift_started       Night shift started (workflow_dispatch)
+10:21:08  crew       sweep_stale         Swept 0 stale Tirion sessions
+10:21:08  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+10:21:08  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+10:21:08  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+10:54:04  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+11:30:48  crew       shift_started       Night shift started (schedule)
+11:30:48  crew       sweep_stale         Swept 0 stale Tirion sessions
+11:30:49  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+11:30:49  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+11:30:49  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+12:24:58  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+13:36:27  crew       shift_started       Night shift started (schedule)
+13:36:27  crew       sweep_stale         Swept 0 stale Tirion sessions
+13:36:27  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+13:36:27  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+13:36:27  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+14:05:18  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+14:50:54  crew       shift_started       Night shift started (schedule)
+14:50:54  crew       sweep_stale         Swept 0 stale Tirion sessions
+14:50:54  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+14:50:54  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+14:50:54  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+15:25:39  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+16:15:21  crew       shift_started       Night shift started (schedule)
+16:15:21  crew       sweep_stale         Swept 0 stale Tirion sessions
+16:15:22  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+16:15:22  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+16:15:22  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+16:55:40  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+17:20:37  crew       shift_started       Night shift started (schedule)
+17:20:37  crew       sweep_stale         Swept 0 stale Tirion sessions
+17:20:38  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+17:20:38  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+17:20:38  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+17:52:11  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+18:14:55  crew       shift_started       Night shift started (schedule)
+18:14:55  crew       sweep_stale         Swept 0 stale Tirion sessions
+18:14:56  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+18:14:56  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+18:14:56  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+18:59:42  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+19:48:33  crew       shift_started       Night shift started (schedule)
+19:48:33  crew       sweep_stale         Swept 0 stale Tirion sessions
+19:48:34  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+19:48:34  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+19:48:34  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+20:22:37  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+21:16:51  crew       shift_started       Night shift started (schedule)
+21:16:51  crew       sweep_stale         Swept 0 stale Tirion sessions
+21:16:51  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+21:16:51  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+21:16:51  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+21:47:42  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+22:40:46  crew       shift_started       Night shift started (schedule)
+22:40:46  crew       sweep_stale         Swept 0 stale Tirion sessions
+22:40:46  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+22:40:46  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+22:40:46  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+23:12:44  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+00:27:22  crew       shift_started       Night shift started (schedule)
+00:27:23  crew       sweep_stale         Swept 0 stale Tirion sessions
+00:27:23  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+00:27:23  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+00:27:23  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+01:46:52  crew       shift_started       Night shift started (schedule)
+01:46:52  crew       sweep_stale         Swept 0 stale Tirion sessions
+01:46:53  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+01:46:53  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+01:46:53  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+02:19:16  crew       shift_started       Night shift started (schedule)
+02:19:16  crew       sweep_stale         Swept 0 stale Tirion sessions
+02:19:17  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+02:19:17  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+02:19:17  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+02:58:15  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+03:44:00  crew       shift_started       Night shift started (schedule)
+03:44:00  crew       sweep_stale         Swept 0 stale Tirion sessions
+03:44:01  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+03:44:01  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+03:44:01  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+03:44:04  reporter   report_issue_error  GitHub API error: status 410 at /repos/vishwaa0609/class-validator/issues
+03:44:04  reporter   report_published    {"path":"reports/morning-report-2026-12-23.md","byAgent":true}
+08:50:09  crew       shift_started       Night shift started (schedule)
+08:50:09  crew       sweep_stale         Swept 0 stale Tirion sessions
+08:50:10  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+08:50:10  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+08:50:10  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+09:28:06  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+10:21:00  crew       shift_started       Night shift started (schedule)
+10:21:00  crew       sweep_stale         Swept 0 stale Tirion sessions
+10:21:01  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+10:21:01  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+10:21:01  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+10:55:42  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+11:31:52  crew       shift_started       Night shift started (schedule)
+11:31:52  crew       sweep_stale         Swept 0 stale Tirion sessions
+11:31:53  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+11:31:53  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+11:31:53  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+12:23:32  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+13:36:41  crew       shift_started       Night shift started (schedule)
+13:36:41  crew       sweep_stale         Swept 0 stale Tirion sessions
+13:36:41  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+13:36:41  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+13:36:41  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+14:03:13  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+14:53:12  crew       shift_started       Night shift started (schedule)
+14:53:12  crew       sweep_stale         Swept 0 stale Tirion sessions
+14:53:13  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+14:53:13  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+14:53:13  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+15:27:39  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+15:37:00  crew       shift_started       Night shift started (workflow_dispatch)
+15:37:00  crew       sweep_stale         Swept 0 stale Tirion sessions
+15:37:01  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+15:37:01  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+15:37:01  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+15:43:48  crew       shift_started       Night shift started (workflow_dispatch)
+15:43:48  crew       sweep_stale         Swept 0 stale Tirion sessions
+15:43:48  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+15:43:48  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+15:43:48  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+16:15:19  crew       shift_started       Night shift started (schedule)
+16:15:19  crew       sweep_stale         Swept 0 stale Tirion sessions
+16:15:19  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+16:15:19  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+16:15:19  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+16:55:22  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+17:21:54  crew       shift_started       Night shift started (schedule)
+17:21:54  crew       sweep_stale         Swept 0 stale Tirion sessions
+17:21:54  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+17:21:54  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+17:21:54  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+17:54:09  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+18:17:20  crew       shift_started       Night shift started (schedule)
+18:17:20  crew       sweep_stale         Swept 0 stale Tirion sessions
+18:17:21  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+18:17:21  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+18:17:21  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+18:59:24  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+19:46:51  crew       shift_started       Night shift started (schedule)
+19:46:51  crew       sweep_stale         Swept 0 stale Tirion sessions
+19:46:52  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+19:46:52  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+19:46:52  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+20:17:56  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
+21:15:59  crew       shift_started       Night shift started (schedule)
+21:15:59  crew       sweep_stale         Swept 0 stale Tirion sessions
+21:16:00  scout      issues_listed       Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)
+21:16:00  scout      queue_empty         No batch to try: every open issue has a PR or is resting after 3 attempts
+21:16:00  crew       shift_ended         {"issuesFound":51,"batchesPlanned":0,"batchesAttempted":0,"succeeded":0,"rejected":0,"failed":0,"prsOpened":0}
+21:48:45  crew       backup_skipped      Backup slot: a shift started in the last 60 minutes, nothing to do
