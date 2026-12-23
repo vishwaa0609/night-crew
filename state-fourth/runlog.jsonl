@@ -911,3 +911,7 @@
 {"ts":"2026-12-23T08:53:25.610Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-23T08:53:26.055Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
 {"ts":"2026-12-23T08:53:26.424Z","agent":"verifier","event":"gate_pending","detail":"PR 11: NONE"}
+{"ts":"2026-12-23T09:29:13.120Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-23T09:29:15.244Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-23T09:29:15.523Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T09:29:16.200Z","agent":"verifier","event":"gate_passed","detail":"PR 11"}
