@@ -1,0 +1,49 @@
+diff --git a/src/datetime.js b/src/datetime.js
+index fd32d47..3029fe8 100644
+--- a/src/datetime.js
++++ b/src/datetime.js
+@@ -1209,7 +1209,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get quarter() {
+-    return this.isValid ? Math.ceil(this.c.month / 3) : NaN;
++    return this.isValid ? Math.ceil(this.c.month / 3) : Number.NaN;
+   }
+ 
+   /**
+@@ -1218,7 +1218,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get month() {
+-    return this.isValid ? this.c.month : NaN;
++    return this.isValid ? this.c.month : Number.NaN;
+   }
+ 
+   /**
+@@ -1227,7 +1227,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get day() {
+-    return this.isValid ? this.c.day : NaN;
++    return this.isValid ? this.c.day : Number.NaN;
+   }
+ 
+   /**
+@@ -1312,7 +1312,7 @@ export default class DateTime {
+    * @returns {number}
+    */
+   get localWeekday() {
+-    return this.isValid ? possiblyCachedLocalWeekData(this).weekday : NaN;
++    return this.isValid ? possiblyCachedLocalWeekData(this).weekday : Number.NaN;
+   }
+ 
+   /**
+@@ -1322,7 +1322,7 @@ export default class DateTime {
+    * @returns {number}
+    */
+   get localWeekNumber() {
+-    return this.isValid ? possiblyCachedLocalWeekData(this).weekNumber : NaN;
++    return this.isValid ? possiblyCachedLocalWeekData(this).weekNumber : Number.NaN;
+   }
+ 
+   /**

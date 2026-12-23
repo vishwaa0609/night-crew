@@ -165,7 +165,24 @@
     "status": "pr_opened",
     "prNumber": 7,
     "prUrl": "https://github.com/vishwaa0609/luxon/pull/7",
+    "gate": "OK",
     "attempts": 1,
-    "updatedAt": "2026-12-23T00:30:30.044Z"
+    "updatedAt": "2026-12-23T01:52:00.225Z"
+  },
+  {
+    "key": "javascript:S7773:src/datetime.js:87dabe5ae64f",
+    "rule": "javascript:S7773",
+    "file": "src/datetime.js",
+    "issueKeys": [
+      "AaKcAjKEgA11NSt9LM4_",
+      "AaKcAjKEgA11NSt9LM4-",
+      "AaKcAjKEgA11NSt9LM40",
+      "AaKcAjKEgA11NSt9LM41",
+      "AaKcAjKEgA11NSt9LM42"
+    ],
+    "status": "failed",
+    "reason": "Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n].",
+    "attempts": 0,
+    "updatedAt": "2026-12-23T01:51:57.035Z"
   }
 ]
