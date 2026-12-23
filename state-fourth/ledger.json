@@ -60,10 +60,10 @@
     "issueKeys": [
       "AaKcAjIdgA11NSt9LM4p"
     ],
-    "status": "rejected",
+    "status": "fixing",
     "reason": "Review rejected: A test expectation was changed (`toBeFalsy()` to `toBe(Number.NaN)`), which violates the rule against editing existing test expected values.",
-    "attempts": 1,
-    "updatedAt": "2026-12-22T13:39:22.922Z"
+    "attempts": 2,
+    "updatedAt": "2026-12-23T15:38:24.696Z"
   },
   {
     "key": "javascript:S8786:src/zones/IANAZone.js:9fe54c27c78b",
