@@ -238,7 +238,8 @@
     "status": "pr_opened",
     "prNumber": 12,
     "prUrl": "https://github.com/vishwaa0609/luxon/pull/12",
+    "gate": "OK",
     "attempts": 1,
-    "updatedAt": "2026-12-23T10:23:53.184Z"
+    "updatedAt": "2026-12-23T10:57:14.297Z"
   }
 ]
