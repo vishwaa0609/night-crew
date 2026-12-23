@@ -1117,3 +1117,7 @@
 {"ts":"2026-12-23T14:56:27.656Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-23T14:56:28.378Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
 {"ts":"2026-12-23T14:56:29.006Z","agent":"verifier","event":"gate_pending","detail":"PR 15: NONE"}
+{"ts":"2026-12-23T15:28:48.448Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-23T15:28:50.494Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-23T15:28:50.916Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T15:28:51.706Z","agent":"verifier","event":"gate_passed","detail":"PR 15"}

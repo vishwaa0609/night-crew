@@ -49,8 +49,9 @@
     "prNumber": 15,
     "prUrl": "https://github.com/vishwaa0609/luxon/pull/15",
     "reason": "Review rejected: No files changed and the issue was not fixed.",
+    "gate": "OK",
     "attempts": 2,
-    "updatedAt": "2026-12-23T14:56:25.999Z"
+    "updatedAt": "2026-12-23T15:28:51.706Z"
   },
   {
     "key": "javascript:S7773:src/duration.js:513566f465bd",
