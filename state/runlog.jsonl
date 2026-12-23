@@ -1989,3 +1989,4 @@
 {"ts":"2026-12-23T13:34:34.712Z","agent":"scout","event":"issues_listed","detail":"Found 6 open issues (3 in workflow files, skipped: githubactions:S7637, githubactions:S6505)"}
 {"ts":"2026-12-23T13:34:34.713Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
 {"ts":"2026-12-23T13:34:34.713Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":6,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-23T14:01:03.769Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
