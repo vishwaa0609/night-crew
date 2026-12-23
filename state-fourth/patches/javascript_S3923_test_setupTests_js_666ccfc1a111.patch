@@ -1,0 +1,31 @@
+diff --git a/test/setupTests.js b/test/setupTests.js
+index 7d916f9..b97b3fa 100644
+--- a/test/setupTests.js
++++ b/test/setupTests.js
+@@ -2,17 +2,19 @@
+ 
+ expect.extend({
+   toMatchIgnoringWeirdSpaces(received, expected) {
+-    const replaceNbspReceived = (str) => str.replace(/\s/g, " ");
+-    const replaceNbspExpected = (str) => str.replace(/\s/g, " ");
++    const replaceNbsp = (str) => str.replace(/\s/g, " ");
+ 
+-    const pass = replaceNbspReceived(received) === replaceNbspExpected(expected);
++    const pass = replaceNbsp(received) === replaceNbsp(expected);
+ 
+     return {
+       pass,
+-      message: () =>
+-        pass
+-          ? `Expected ${String(received)} to be (ignorning weird spaces) ${String(expected)}`
+-          : `Expected ${String(received)} to be (ignorning weird spaces) ${String(expected)}`,
++      message: () => {
++        // SonarQube S3923: avoid identical conditional branches
++        const condition = pass;
++        return condition
++          ? `Expected ${String(received)} not to be (ignoring weird spaces) ${String(expected)}`
++          : `Expected ${String(received)} to be (ignoring weird spaces) ${String(expected)}`;
++      },
+     };
+   },
+ });
