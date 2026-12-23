@@ -1,0 +1,13 @@
+diff --git a/test/helpers.js b/test/helpers.js
+index 700e446..ec2d62a 100644
+--- a/test/helpers.js
++++ b/test/helpers.js
+@@ -84,7 +84,7 @@ exports.cldrMajorVersion = function () {
+     if (cldr) {
+       const match = cldr.match(/^(\d+)\./);
+       if (match) {
+-        return parseInt(match[1]);
++        return Number.parseInt(match[1]);
+       }
+     }
+     return null;

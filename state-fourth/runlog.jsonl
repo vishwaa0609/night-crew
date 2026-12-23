@@ -1414,3 +1414,47 @@
 {"ts":"2026-12-23T20:19:26.130Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
 {"ts":"2026-12-23T20:19:28.108Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-23T20:19:28.487Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T21:17:11.475Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-23T21:17:11.497Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-23T21:17:12.063Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-23T21:17:14.180Z","agent":"scout","event":"night_plan","detail":"Here is the night plan for the single planned batch:\n\n* **Single Batch Execution:** Process `javascript:S7773` in `test/helpers.js` as the sole task for the night.\n* **Low Complexity:** The batch contains only 1 issue, allowing for quick and safe execution.\n* **Low Severity:** Classified as MINOR severity, carrying minimal risk of regression or breaking changes.\n* **Test Context:** The target file is in the `test/` directory, limiting the blast radius strictly to test helpers.\n* **Verification:** Run existing tests immediately after the fix to confirm no disruption to the test suite."}
+{"ts":"2026-12-23T21:17:14.185Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-23T21:17:14.186Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-23T21:17:14.188Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T21:17:14.191Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-23T21:17:14.194Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S7773:test/helpers.js:25f397566aa4\"}"}
+{"ts":"2026-12-23T21:17:14.230Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T21:17:14.233Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-23T21:17:14.233Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S7773:test/helpers.js:25f397566aa4\"}"}
+{"ts":"2026-12-23T21:18:16.974Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S7773:test/helpers.js:25f397566aa4\",\"status\":\"failed\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":10,\"costUsd\":0.018362,\"answer\":\"I have successfully updated `test/helpers.js` to replace `parseInt` with `Number.parseInt` on line 87 as requested by SonarQube issue [javascript:S7773], making the smallest safe change without altering behavior or touching other source files. All changes remain uncommitted.\\n\\nI have successfully fix\"}"}
+{"ts":"2026-12-23T21:18:16.993Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T21:18:16.995Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-23T21:18:16.996Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S7773:test/helpers.js:25f397566aa4\"}"}
+{"ts":"2026-12-23T21:18:22.361Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-23T21:19:27.433Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T21:19:27.435Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-23T21:19:27.441Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.409Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.410Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.411Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.411Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T21:19:28.412Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T21:19:28.414Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-23T21:19:28.415Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"javascript:S7773:test/helpers.js:25f397566aa4\"}"}
+{"ts":"2026-12-23T21:19:32.221Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T21:19:32.224Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-23T21:19:32.224Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T21:19:32.227Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-23T21:19:32.228Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-23T21:19:34.004Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-23T21:19:34.397Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T21:19:34.541Z","agent":"verifier","event":"gate_pending","detail":"PR 19: Sonar API error: status 404 at /api/qualitygates/project_status"}

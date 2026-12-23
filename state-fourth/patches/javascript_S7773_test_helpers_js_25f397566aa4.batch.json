@@ -1,0 +1,1 @@
+{"key":"javascript:S7773:test/helpers.js:25f397566aa4","rule":"javascript:S7773","file":"test/helpers.js","issues":[{"key":"AaKcAjMugA11NSt9LM5P","rule":"javascript:S7773","severity":"MINOR","type":"CODE_SMELL","message":"Prefer `Number.parseInt` over `parseInt`.","file":"test/helpers.js","line":87,"effort":"2min"}]}
