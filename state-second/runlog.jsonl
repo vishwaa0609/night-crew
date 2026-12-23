@@ -261,3 +261,4 @@
 {"ts":"2026-12-23T03:43:02.409Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":4,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-23T03:43:06.232Z","agent":"reporter","event":"report_issue_error","detail":"GitHub API error: status 410 at /repos/vishwaa0609/class-transformer/issues"}
 {"ts":"2026-12-23T03:43:06.233Z","agent":"reporter","event":"report_published","detail":"{\"path\":\"reports/morning-report-2026-12-23.md\",\"byAgent\":true}"}
+{"ts":"2026-12-23T04:33:21.330Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
