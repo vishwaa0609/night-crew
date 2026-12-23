@@ -800,3 +800,7 @@
 {"ts":"2026-12-23T02:22:42.991Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-23T02:22:43.600Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
 {"ts":"2026-12-23T02:22:43.991Z","agent":"verifier","event":"gate_pending","detail":"PR 8: NONE"}
+{"ts":"2026-12-23T02:59:12.765Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-23T02:59:14.292Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-23T02:59:14.803Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T02:59:15.662Z","agent":"verifier","event":"gate_passed","detail":"PR 8"}

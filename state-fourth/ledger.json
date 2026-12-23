@@ -184,7 +184,8 @@
     "prNumber": 8,
     "prUrl": "https://github.com/vishwaa0609/luxon/pull/8",
     "reason": "Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n].",
+    "gate": "OK",
     "attempts": 1,
-    "updatedAt": "2026-12-23T02:22:41.202Z"
+    "updatedAt": "2026-12-23T02:59:15.662Z"
   }
 ]
