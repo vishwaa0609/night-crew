@@ -150,5 +150,22 @@
     "reason": "Review rejected: Test command failed with exit code 1: calling `Number.isNaN(date)` where `date` is a Date object behaves differently from global `isNaN(date)` (which coerces the Date to a number), causing a `RangeError: Invalid time value` in `dtf.formatToParts(date)`.",
     "attempts": 1,
     "updatedAt": "2026-12-22T22:44:00.904Z"
+  },
+  {
+    "key": "javascript:S7773:src/datetime.js:43c01bfcfe67",
+    "rule": "javascript:S7773",
+    "file": "src/datetime.js",
+    "issueKeys": [
+      "AaKcAjKEgA11NSt9LM48",
+      "AaKcAjKEgA11NSt9LM49",
+      "AaKcAjKEgA11NSt9LM4y",
+      "AaKcAjKEgA11NSt9LM4z",
+      "AaKcAjKEgA11NSt9LM5A"
+    ],
+    "status": "pr_opened",
+    "prNumber": 7,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/7",
+    "attempts": 1,
+    "updatedAt": "2026-12-23T00:30:30.044Z"
   }
 ]

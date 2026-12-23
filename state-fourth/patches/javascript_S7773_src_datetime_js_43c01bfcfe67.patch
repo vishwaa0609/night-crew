@@ -1,0 +1,49 @@
+diff --git a/src/datetime.js b/src/datetime.js
+index fd32d47..8be9656 100644
+--- a/src/datetime.js
++++ b/src/datetime.js
+@@ -700,7 +700,7 @@ export default class DateTime {
+    * @return {DateTime}
+    */
+   static fromJSDate(date, options = {}) {
+-    const ts = isDate(date) ? date.valueOf() : NaN;
++    const ts = isDate(date) ? date.valueOf() : Number.NaN;
+     if (Number.isNaN(ts)) {
+       return DateTime.invalid("invalid input");
+     }
+@@ -1200,7 +1200,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get year() {
+-    return this.isValid ? this.c.year : NaN;
++    return this.isValid ? this.c.year : Number.NaN;
+   }
+ 
+   /**
+@@ -1283,7 +1283,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get weekNumber() {
+-    return this.isValid ? possiblyCachedWeekData(this).weekNumber : NaN;
++    return this.isValid ? possiblyCachedWeekData(this).weekNumber : Number.NaN;
+   }
+ 
+   /**
+@@ -1294,7 +1294,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get weekday() {
+-    return this.isValid ? possiblyCachedWeekData(this).weekday : NaN;
++    return this.isValid ? possiblyCachedWeekData(this).weekday : Number.NaN;
+   }
+ 
+   /**
+@@ -1331,7 +1331,7 @@ export default class DateTime {
+    * @returns {number}
+    */
+   get localWeekYear() {
+-    return this.isValid ? possiblyCachedLocalWeekData(this).weekYear : NaN;
++    return this.isValid ? possiblyCachedLocalWeekData(this).weekYear : Number.NaN;
+   }
+ 
+   /**
