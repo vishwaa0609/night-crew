@@ -804,3 +804,54 @@
 {"ts":"2026-12-23T02:59:14.292Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-23T02:59:14.803Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
 {"ts":"2026-12-23T02:59:15.662Z","agent":"verifier","event":"gate_passed","detail":"PR 8"}
+{"ts":"2026-12-23T03:45:08.663Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-23T03:45:08.690Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-23T03:45:09.189Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-23T03:45:10.151Z","agent":"scout","event":"night_plan","detail":"* **Batch 1:** `src/datetime.js` (Rule: `javascript:S7773`, 5 issues, MINOR severity).\n* **Rationale:** Since this is the only planned batch in the list, it gets full priority for the session.\n* **Risk Management:** The issues are flagged as MINOR, meaning they carry low risk of breaking core functionality during the nightly run.\n* **Execution:** Proceed with addressing all 5 instances in `src/datetime.js` to clear the technical debt on this file completely.\n* **Verification:** Run the relevant JavaScript linter/tests on `src/datetime.js` post-fix to confirm no regressions are introduced."}
+{"ts":"2026-12-23T03:45:10.156Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-23T03:45:10.157Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-23T03:45:10.159Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T03:45:10.165Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-23T03:45:10.168Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a12ee904a534\"}"}
+{"ts":"2026-12-23T03:45:10.203Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T03:45:10.206Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-23T03:45:10.207Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a12ee904a534\"}"}
+{"ts":"2026-12-23T03:45:31.672Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a12ee904a534\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":9,\"costUsd\":0.018773,\"answer\":\"I have resolved the specified SonarQube issues (`javascript:S7773`) in `src/datetime.js` by replacing instances of `NaN` with `Number.NaN` on lines 1343, 1393, 1515, 1526, and 1542, using the smallest safe change without altering behavior or touching other source files. Existing getter tests in `tes\"}"}
+{"ts":"2026-12-23T03:45:31.684Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T03:45:31.706Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-23T03:45:31.706Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a12ee904a534\"}"}
+{"ts":"2026-12-23T03:45:41.744Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-23T03:46:46.778Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T03:46:46.782Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-23T03:46:46.787Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.609Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.609Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.610Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.611Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.611Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.611Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.611Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T03:46:47.612Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T03:46:47.614Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-23T03:46:47.615Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"javascript:S7773:src/datetime.js:a12ee904a534\"}"}
+{"ts":"2026-12-23T03:46:52.057Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T03:46:52.059Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-23T03:46:52.059Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T03:46:52.062Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-23T03:46:52.064Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-23T03:46:53.909Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-23T03:46:54.181Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T03:46:54.422Z","agent":"verifier","event":"gate_pending","detail":"PR 9: NONE"}
+{"ts":"2026-12-23T03:46:57.277Z","agent":"reporter","event":"report_published","detail":"{\"path\":\"reports/morning-report-2026-12-23.md\",\"byAgent\":true,\"issueUrl\":\"https://github.com/vishwaa0609/luxon/issues/10\"}"}

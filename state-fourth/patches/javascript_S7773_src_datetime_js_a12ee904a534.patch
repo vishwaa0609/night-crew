@@ -1,0 +1,49 @@
+diff --git a/src/datetime.js b/src/datetime.js
+index fd32d47..8096175 100644
+--- a/src/datetime.js
++++ b/src/datetime.js
+@@ -1340,7 +1340,7 @@ export default class DateTime {
+    * @type {number|DateTime}
+    */
+   get ordinal() {
+-    return this.isValid ? gregorianToOrdinal(this.c).ordinal : NaN;
++    return this.isValid ? gregorianToOrdinal(this.c).ordinal : Number.NaN;
+   }
+ 
+   /**
+@@ -1390,7 +1390,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get offset() {
+-    return this.isValid ? +this.o : NaN;
++    return this.isValid ? +this.o : Number.NaN;
+   }
+ 
+   /**
+@@ -1512,7 +1512,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get daysInYear() {
+-    return this.isValid ? daysInYear(this.year) : NaN;
++    return this.isValid ? daysInYear(this.year) : Number.NaN;
+   }
+ 
+   /**
+@@ -1523,7 +1523,7 @@ export default class DateTime {
+    * @type {number}
+    */
+   get weeksInWeekYear() {
+-    return this.isValid ? weeksInWeekYear(this.weekYear) : NaN;
++    return this.isValid ? weeksInWeekYear(this.weekYear) : Number.NaN;
+   }
+ 
+   /**
+@@ -1539,7 +1539,7 @@ export default class DateTime {
+           this.loc.getMinDaysInFirstWeek(),
+           this.loc.getStartOfWeek()
+         )
+-      : NaN;
++      : Number.NaN;
+   }
+ 
+   /**
