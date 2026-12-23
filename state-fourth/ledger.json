@@ -286,5 +286,18 @@
     "gate": "OK",
     "attempts": 1,
     "updatedAt": "2026-12-23T14:04:27.275Z"
+  },
+  {
+    "key": "javascript:S2970:test/datetime/tokenParse.test.js:c8d721072e3a",
+    "rule": "javascript:S2970",
+    "file": "test/datetime/tokenParse.test.js",
+    "issueKeys": [
+      "AaKcAjMTgA11NSt9LM5L"
+    ],
+    "status": "pr_opened",
+    "prNumber": 18,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/18",
+    "attempts": 1,
+    "updatedAt": "2026-12-23T18:20:25.273Z"
   }
 ]

@@ -1316,3 +1316,49 @@
 {"ts":"2026-12-23T17:55:29.947Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
 {"ts":"2026-12-23T17:55:32.198Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-23T17:55:32.740Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T18:18:41.784Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-23T18:18:41.793Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-23T18:18:42.145Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-23T18:18:48.228Z","agent":"scout","event":"night_plan","detail":"Here is the night plan based on the provided batch:\n\n* **Priority Focus:** Execute the single planned batch (`javascript:S2970`) for `test/datetime/tokenParse.test.js`.\n* **Severity Handling:** Address this batch first because its severity is **BLOCKER**, which presents the highest risk to code health.\n* **Scope Management:** With only 1 issue in the queue, the batch can be quickly resolved in a single, isolated commit.\n* **Verification:** Run the unit tests specifically targeting `test/datetime/tokenParse.test.js` immediately after the fix to confirm the blocker is cleared without regressions."}
+{"ts":"2026-12-23T18:18:48.234Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-23T18:18:48.235Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-23T18:18:48.238Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T18:18:48.242Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-23T18:18:48.245Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S2970:test/datetime/tokenParse.test.js:c8d721072e3a\"}"}
+{"ts":"2026-12-23T18:18:48.283Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T18:18:48.285Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-23T18:18:48.286Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S2970:test/datetime/tokenParse.test.js:c8d721072e3a\"}"}
+{"ts":"2026-12-23T18:19:08.349Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S2970:test/datetime/tokenParse.test.js:c8d721072e3a\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":6,\"costUsd\":0.010096,\"answer\":\"I have successfully fixed the SonarQube issue ([javascript:S2970]) in `test/datetime/tokenParse.test.js` by changing `expect(i.invalid).not.toBeNull;` to the proper Jest assertion `expect(i.invalid).not.toBeNull();`.\\n\\nThe specific test block (`DateTime.fromFormat() yields Invalid reason 'unparseable\"}"}
+{"ts":"2026-12-23T18:19:08.369Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T18:19:08.371Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-23T18:19:08.372Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S2970:test/datetime/tokenParse.test.js:c8d721072e3a\"}"}
+{"ts":"2026-12-23T18:19:15.155Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-23T18:20:20.225Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T18:20:20.228Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-23T18:20:20.234Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.165Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.165Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.166Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.166Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.166Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.166Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.166Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.166Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.166Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.167Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.167Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.167Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.167Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.167Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.168Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-23T18:20:21.169Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T18:20:21.171Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-23T18:20:21.172Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"javascript:S2970:test/datetime/tokenParse.test.js:c8d721072e3a\"}"}
+{"ts":"2026-12-23T18:20:25.266Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T18:20:25.268Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-23T18:20:25.268Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-23T18:20:25.271Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-23T18:20:25.273Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-23T18:20:27.512Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-23T18:20:27.861Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-23T18:20:28.000Z","agent":"verifier","event":"gate_pending","detail":"PR 18: Sonar API error: status 404 at /api/qualitygates/project_status"}

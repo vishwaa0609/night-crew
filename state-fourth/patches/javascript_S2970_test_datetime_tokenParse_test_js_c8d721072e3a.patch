@@ -1,0 +1,13 @@
+diff --git a/test/datetime/tokenParse.test.js b/test/datetime/tokenParse.test.js
+index 7e0c01b..cc0ce6a 100644
+--- a/test/datetime/tokenParse.test.js
++++ b/test/datetime/tokenParse.test.js
+@@ -20,7 +20,7 @@ test("DateTime.fromFormat() parses basic times", () => {
+ 
+ test("DateTime.fromFormat() yields Invalid reason 'unparseable' for incompatible formats", () => {
+   const i = DateTime.fromFormat("Mar 3, 2020", "MMM dd, yyyy");
+-  expect(i.invalid).not.toBeNull;
++  expect(i.invalid).not.toBeNull();
+   expect(i.invalid.reason).toEqual("unparsable");
+ });
+ 

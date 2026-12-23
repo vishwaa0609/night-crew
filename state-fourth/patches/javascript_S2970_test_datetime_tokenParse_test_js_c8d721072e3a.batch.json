@@ -1,0 +1,1 @@
+{"key":"javascript:S2970:test/datetime/tokenParse.test.js:c8d721072e3a","rule":"javascript:S2970","file":"test/datetime/tokenParse.test.js","issues":[{"key":"AaKcAjMTgA11NSt9LM5L","rule":"javascript:S2970","severity":"BLOCKER","type":"CODE_SMELL","message":"Call this 'toBeNull' assertion.","file":"test/datetime/tokenParse.test.js","line":23,"effort":"5min"}]}
