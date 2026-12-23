@@ -2,7 +2,7 @@
 
 A crew of agents that clears SonarQube issues while you sleep. **Tirion** writes every fix, **Omega** runs the crew as a checkpointed workflow, and **SonarQube Cloud** decides what ships.
 
-It runs unattended on GitHub Actions, six times a night, against a real open-source fork ([vishwaa0609/elderjs](https://github.com/vishwaa0609/elderjs)), and leaves you small pull requests plus a Morning Report.
+It runs unattended on GitHub Actions, about every 90 minutes, against four real open-source forks ([elderjs](https://github.com/vishwaa0609/elderjs), [class-transformer](https://github.com/vishwaa0609/class-transformer), [class-validator](https://github.com/vishwaa0609/class-validator) and [luxon](https://github.com/vishwaa0609/luxon)), and leaves you small pull requests plus a Morning Report.
 
 ## What you wake up to
 
@@ -62,16 +62,29 @@ The crew's core code was written by Tirion running headless from the build specs
 
 ## Evidence
 
-- Crew PRs on elderjs that passed the SonarQube quality gate: [#4](https://github.com/vishwaa0609/elderjs/pull/4) (S2871), [#5](https://github.com/vishwaa0609/elderjs/pull/5) (S1764), [#7](https://github.com/vishwaa0609/elderjs/pull/7) (S8786, with tests).
-- A PR the gate caught and the crew closed by itself: [#3](https://github.com/vishwaa0609/elderjs/pull/3).
-- Morning Report written by the Reporter agent: [elderjs issue 8](https://github.com/vishwaa0609/elderjs/issues/8).
-- Run logs: the [`crew-state` branch](https://github.com/vishwaa0609/night-crew/tree/crew-state/state) and the [Night Shift runs](https://github.com/vishwaa0609/night-crew/actions/workflows/night-shift.yml).
+**The unattended run to judge: 14 hours, Dec 22 7:07 PM to Dec 23 9:17 AM IST** (13:37 to 03:47 UTC). Nobody touched the crew in this window: the last code change ([PR 42](https://github.com/vishwaa0609/night-crew/pull/42)) merged at 6:36 PM IST, before the first run, and every run was started by the schedule.
+
+- Run log with timestamps: [`crew-state/state-fourth/timeline.txt`](https://github.com/vishwaa0609/night-crew/blob/crew-state/state-fourth/timeline.txt) (luxon) and the [scheduled Night Shift runs](https://github.com/vishwaa0609/night-crew/actions/workflows/night-shift.yml?query=event%3Aschedule), from [run 51070570605](https://github.com/vishwaa0609/night-crew/actions/runs/51070570605) to [run 51239876697](https://github.com/vishwaa0609/night-crew/actions/runs/51239876697).
+- 7 crew PRs on luxon, all passing the SonarQube quality gate: [#3](https://github.com/vishwaa0609/luxon/pull/3), [#4](https://github.com/vishwaa0609/luxon/pull/4), [#5](https://github.com/vishwaa0609/luxon/pull/5), [#6](https://github.com/vishwaa0609/luxon/pull/6), [#7](https://github.com/vishwaa0609/luxon/pull/7), [#8](https://github.com/vishwaa0609/luxon/pull/8), [#9](https://github.com/vishwaa0609/luxon/pull/9) (javascript:S7773).
+- Fixes the crew refused, with the reason, in the report. Example: `Number.isNaN(date)` on a Date would change behaviour, so it was rejected instead of shipped.
+- Morning Report written by the Reporter agent at the end of the run: [luxon issue 10](https://github.com/vishwaa0609/luxon/issues/10).
+- No quota stops in that window, and 0 failed jobs.
+
+Earlier runs:
+- Dec 19, 2:01 to 9:26 PM IST: elderjs PRs [#4](https://github.com/vishwaa0609/elderjs/pull/4) and [#5](https://github.com/vishwaa0609/elderjs/pull/5) passed the gate. Later elderjs and class-transformer crew PRs were reviewed and merged by a human; see the [Morning Reports](https://github.com/vishwaa0609/night-crew/tree/crew-state/state/reports).
+- A PR the gate caught and the crew closed by itself: [elderjs #3](https://github.com/vishwaa0609/elderjs/pull/3).
+
+## Other AI tools used
+
+- **Tirion** wrote the crew's core code and writes every fix at run time.
+- **Google Gemini** (`gemini-3.5-flash-lite`, free tier) is the model behind Tirion and the Omega agents.
+- **Claude** (Claude Code) wrote the build specs and prompts that Tirion built from, made the labelled plumbing fixes, and watched the runs.
 
 ## Run it
 
 ### On GitHub Actions (how it runs every night)
 
-See [docs/RUNNING.md](docs/RUNNING.md) for secrets and variables. The `Night Shift` workflow runs on a schedule (00:30 to 08:30 IST) and can be started by hand with `max_batches`, `dry_run` and `morning_report`.
+See [docs/RUNNING.md](docs/RUNNING.md) for secrets and variables. The `Night Shift` workflow runs on a schedule (about every 90 minutes, with backup slots) and can be started by hand with `max_batches`, `dry_run` and `morning_report`.
 
 ### Locally
 
