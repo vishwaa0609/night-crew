@@ -223,5 +223,22 @@
     "gate": "OK",
     "attempts": 1,
     "updatedAt": "2026-12-23T09:29:16.200Z"
+  },
+  {
+    "key": "javascript:S7773:src/duration.js:a68f744e217e",
+    "rule": "javascript:S7773",
+    "file": "src/duration.js",
+    "issueKeys": [
+      "AaKcAjIdgA11NSt9LM4k",
+      "AaKcAjIdgA11NSt9LM4l",
+      "AaKcAjIdgA11NSt9LM4m",
+      "AaKcAjIdgA11NSt9LM4n",
+      "AaKcAjIdgA11NSt9LM4o"
+    ],
+    "status": "pr_opened",
+    "prNumber": 12,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/12",
+    "attempts": 1,
+    "updatedAt": "2026-12-23T10:23:53.184Z"
   }
 ]

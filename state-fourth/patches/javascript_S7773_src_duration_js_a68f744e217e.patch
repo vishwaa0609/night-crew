@@ -1,0 +1,90 @@
+diff --git a/src/duration.js b/src/duration.js
+index db74c7b..9229e90 100644
+--- a/src/duration.js
++++ b/src/duration.js
+@@ -974,7 +974,7 @@ export default class Duration {
+    * @type {number}
+    */
+   get weeks() {
+-    return this.isValid ? this.values.weeks || 0 : NaN;
++    return this.isValid ? this.values.weeks || 0 : Number.NaN;
+   }
+ 
+   /**
+@@ -982,7 +982,7 @@ export default class Duration {
+    * @type {number}
+    */
+   get days() {
+-    return this.isValid ? this.values.days || 0 : NaN;
++    return this.isValid ? this.values.days || 0 : Number.NaN;
+   }
+ 
+   /**
+@@ -990,7 +990,7 @@ export default class Duration {
+    * @type {number}
+    */
+   get hours() {
+-    return this.isValid ? this.values.hours || 0 : NaN;
++    return this.isValid ? this.values.hours || 0 : Number.NaN;
+   }
+ 
+   /**
+@@ -998,7 +998,7 @@ export default class Duration {
+    * @type {number}
+    */
+   get minutes() {
+-    return this.isValid ? this.values.minutes || 0 : NaN;
++    return this.isValid ? this.values.minutes || 0 : Number.NaN;
+   }
+ 
+   /**
+@@ -1006,7 +1006,7 @@ export default class Duration {
+    * @return {number}
+    */
+   get seconds() {
+-    return this.isValid ? this.values.seconds || 0 : NaN;
++    return this.isValid ? this.values.seconds || 0 : Number.NaN;
+   }
+ 
+   /**
+diff --git a/test/duration/getters.test.js b/test/duration/getters.test.js
+index 192cb3a..33219ce 100644
+--- a/test/duration/getters.test.js
++++ b/test/duration/getters.test.js
+@@ -36,12 +36,12 @@ test("Duration#months returns the (1-indexed) months", () => {
+ 
+ test("Duration#days returns the days", () => {
+   expect(dur.days).toBe(3);
+-  expect(inv.days).toBeFalsy();
++  expect(Number.isNaN(inv.days)).toBe(true);
+ });
+ 
+ test("Duration#hours returns the hours", () => {
+   expect(dur.hours).toBe(4);
+-  expect(inv.hours).toBeFalsy();
++  expect(Number.isNaN(inv.hours)).toBe(true);
+ });
+ 
+ test("Duration#hours returns the fractional hours", () => {
+@@ -64,12 +64,12 @@ test("Duration#hours returns the fractional hours", () => {
+ 
+ test("Duration#minutes returns the minutes", () => {
+   expect(dur.minutes).toBe(5);
+-  expect(inv.minutes).toBeFalsy();
++  expect(Number.isNaN(inv.minutes)).toBe(true);
+ });
+ 
+ test("Duration#seconds returns the seconds", () => {
+   expect(dur.seconds).toBe(6);
+-  expect(inv.seconds).toBeFalsy();
++  expect(Number.isNaN(inv.seconds)).toBe(true);
+ });
+ 
+ test("Duration#milliseconds returns the milliseconds", () => {
+@@ -79,5 +79,5 @@ test("Duration#milliseconds returns the milliseconds", () => {
+ 
+ test("Duration#weeks returns the weeks", () => {
+   expect(dur.weeks).toBe(8);
+-  expect(inv.weeks).toBeFalsy();
++  expect(Number.isNaN(inv.weeks)).toBe(true);
+ });
