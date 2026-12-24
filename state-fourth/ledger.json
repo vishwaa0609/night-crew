@@ -309,9 +309,9 @@
       "AaKcAjNEgA11NSt9LM5Q"
     ],
     "status": "rejected",
-    "reason": "Review rejected: The diff changes the error message text returned when `pass` is true (from `\"Expected ... to be ...\"` to `\"Expected ... not to be ...\"`) which alters the matcher behavior and output messages. Furthermore, introducing a local variable `const condition = pass;` combined with an artificial branch just to bypass the static analysis rule without addressing the underlying logic correctly is a workaround rather than a proper fix.",
-    "attempts": 1,
-    "updatedAt": "2026-12-23T19:52:11.893Z"
+    "reason": "Review rejected: The diff changes the error message text returned when `pass` is true (from `\\\"Expected ... to be ...\\\"` to `\\\"Expected ... not to be ...\\\"`) which alters the matcher behavior and output messages.",
+    "attempts": 2,
+    "updatedAt": "2026-12-24T01:51:04.962Z"
   },
   {
     "key": "javascript:S7773:test/helpers.js:25f397566aa4",

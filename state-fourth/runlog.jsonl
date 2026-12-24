@@ -1554,3 +1554,48 @@
 {"ts":"2026-12-24T00:34:14.817Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-24T00:34:17.241Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-24T00:34:17.637Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-24T01:49:12.752Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-24T01:49:12.761Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-24T01:49:13.261Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-24T01:49:14.273Z","agent":"scout","event":"night_plan","detail":"Here is the night plan for the single planned batch:\n\n* **Execute immediately:** Process `test/setupTests.js` for rule `javascript:S3923`.\n* **Priority reasoning:** With only one batch in the queue, it requires no complex sequencing and can be resolved instantly.\n* **Severity handling:** The issue is classified as `MAJOR`, so addressing it removes a significant technical debt item right at the start.\n* **Scope containment:** Confined strictly to the test setup file, minimizing the risk of regression in core application logic.\n* **Validation:** Run existing tests post-remediation to ensure the single fix does not break the test environment setup."}
+{"ts":"2026-12-24T01:49:14.280Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-24T01:49:14.281Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-24T01:49:14.283Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T01:49:14.288Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-24T01:49:14.292Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\"}"}
+{"ts":"2026-12-24T01:49:14.333Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T01:49:14.335Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-24T01:49:14.335Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\"}"}
+{"ts":"2026-12-24T01:49:51.796Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":7,\"costUsd\":0.016836,\"answer\":\"I have fixed the SonarQube S3923 issue in `test/setupTests.js` where the conditional operation inside `message()` returned the same string regardless of `pass`. \\n\\n- **Fix**: Updated `message()` so that when `pass` is true, it returns a distinct expectation message (`Expected ... not to be (ignorning\"}"}
+{"ts":"2026-12-24T01:49:51.816Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T01:49:51.818Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-24T01:49:51.819Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\"}"}
+{"ts":"2026-12-24T01:49:58.854Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-24T01:51:03.879Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T01:51:03.882Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-24T01:51:03.888Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.948Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.948Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.948Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.948Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.948Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.948Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.948Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.949Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.949Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.949Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.949Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.949Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.950Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.950Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.950Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T01:51:04.951Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T01:51:04.953Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-24T01:51:04.954Z","agent":"publisher","event":"reject","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\",\"reason\":\"Review rejected: The diff changes the error message text returned when `pass` is true (from `\\\\\\\"Expected ... to be ...\\\\\\\"` to `\\\\\\\"Expected ... not to be ...\\\\\\\"`) which alters the matcher behavior and output messages.\"}"}
+{"ts":"2026-12-24T01:51:04.955Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T01:51:04.956Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-24T01:51:04.957Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T01:51:04.961Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-24T01:51:04.963Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":0,\"rejected\":1,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-24T01:51:07.290Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-24T01:51:07.569Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
