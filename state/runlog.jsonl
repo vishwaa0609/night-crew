@@ -2064,3 +2064,4 @@
 {"ts":"2026-12-24T03:42:15.648Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
 {"ts":"2026-12-24T03:42:15.649Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":6,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-24T03:42:19.989Z","agent":"reporter","event":"report_published","detail":"{\"path\":\"reports/morning-report-2026-12-24.md\",\"byAgent\":true,\"issueUrl\":\"https://github.com/vishwaa0609/elderjs/issues/18\"}"}
+{"ts":"2026-12-24T04:33:40.602Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
