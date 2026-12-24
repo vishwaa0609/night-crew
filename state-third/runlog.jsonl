@@ -656,3 +656,4 @@
 {"ts":"2026-12-24T10:20:20.927Z","agent":"scout","event":"issues_listed","detail":"Found 51 open issues (3 in workflow files, skipped: githubactions:S7637; 44 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
 {"ts":"2026-12-24T10:20:20.929Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
 {"ts":"2026-12-24T10:20:20.929Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":51,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-24T10:59:57.137Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
