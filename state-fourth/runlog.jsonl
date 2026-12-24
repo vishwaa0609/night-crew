@@ -1825,3 +1825,45 @@
 {"ts":"2026-12-24T15:28:07.786Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
 {"ts":"2026-12-24T15:28:09.967Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-24T15:28:10.406Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-24T16:16:00.057Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-24T16:16:00.064Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-24T16:16:00.694Z","agent":"scout","event":"issues_listed","detail":"Found 71 open issues (2 in workflow files, skipped: githubactions:S6505, githubactions:S8482; 9 in sample, example, docs, benchmark or docker files no test runs, skipped)"}
+{"ts":"2026-12-24T16:16:08.102Z","agent":"scout","event":"night_plan","detail":"Here is the night plan for the single planned batch:\n\n* **Target Batch:** `javascript:S3923` in `test/setupTests.js` (1 issue, MAJOR severity).\n* **Execution Order:** Process this single batch immediately as the sole priority for the shift.\n* **Rationale:** With only one issue in the queue, there is no need for complex sequencing or dependency sorting.\n* **Risk Management:** The MAJOR severity in a test setup file requires a quick verification to ensure test execution is not disrupted.\n* **Completion Goal:** Resolve the issue and run the test suite to achieve a clean state before concluding the night."}
+{"ts":"2026-12-24T16:16:08.107Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.started\"}"}
+{"ts":"2026-12-24T16:16:08.107Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"input\",\"superstep\":0}"}
+{"ts":"2026-12-24T16:16:08.109Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"input\",\"superstep\":0,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T16:16:08.113Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"prepare\",\"superstep\":1}"}
+{"ts":"2026-12-24T16:16:08.116Z","agent":"fixer","event":"prepare","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\"}"}
+{"ts":"2026-12-24T16:16:08.148Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"prepare\",\"superstep\":1,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T16:16:08.150Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"fix\",\"superstep\":2}"}
+{"ts":"2026-12-24T16:16:08.150Z","agent":"fixer","event":"fix","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\"}"}
+{"ts":"2026-12-24T16:17:13.086Z","agent":"fixer","event":"fix_result","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\",\"status\":\"succeeded\",\"model\":\"google:gemini-3.5-flash-lite\",\"toolCalls\":9,\"costUsd\":0.029769,\"answer\":\"Fixed the SonarQube issue [javascript:S3923] in `test/setupTests.js` where both branches of the conditional in `toMatchIgnoringWeirdSpaces` returned the same message. Updated the `pass` branch message to return `\\\"Expected ... to not be ...\\\"` while keeping the failure branch message as `\\\"Expected ...\"}"}
+{"ts":"2026-12-24T16:17:13.103Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"fix\",\"superstep\":2,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T16:17:13.109Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"check\",\"superstep\":3}"}
+{"ts":"2026-12-24T16:17:13.110Z","agent":"verifier","event":"check","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\"}"}
+{"ts":"2026-12-24T16:17:18.349Z","agent":"crew","event":"pacing_wait","detail":"Waiting 65s before the reviewer (tokens-per-minute limit)"}
+{"ts":"2026-12-24T16:18:23.425Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"check\",\"superstep\":3,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T16:18:23.427Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"review\",\"superstep\":4}"}
+{"ts":"2026-12-24T16:18:23.432Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.429Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.429Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.430Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.430Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.430Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.430Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.430Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.430Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.430Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.430Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.430Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.model.stream\",\"step\":\"review\"}"}
+{"ts":"2026-12-24T16:18:27.431Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"review\",\"superstep\":4,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T16:18:27.455Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"publish\",\"superstep\":5}"}
+{"ts":"2026-12-24T16:18:27.456Z","agent":"publisher","event":"publish","detail":"{\"batchKey\":\"javascript:S3923:test/setupTests.js:666ccfc1a111\"}"}
+{"ts":"2026-12-24T16:18:31.291Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"publish\",\"superstep\":5,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T16:18:31.296Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.started\",\"step\":\"final\",\"superstep\":6}"}
+{"ts":"2026-12-24T16:18:31.296Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.step.finished\",\"step\":\"final\",\"superstep\":6,\"attempt\":1,\"status\":\"succeeded\"}"}
+{"ts":"2026-12-24T16:18:31.303Z","agent":"crew","event":"workflow_event","detail":"{\"kind\":\"workflow.finished\"}"}
+{"ts":"2026-12-24T16:18:31.305Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":1,\"batchesAttempted\":1,\"succeeded\":1,\"rejected\":0,\"failed\":0,\"prsOpened\":1}"}
+{"ts":"2026-12-24T16:18:33.606Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-24T16:18:34.031Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-24T16:18:34.420Z","agent":"verifier","event":"gate_pending","detail":"PR 22: NONE"}

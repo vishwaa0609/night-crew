@@ -1,22 +1,13 @@
 diff --git a/test/setupTests.js b/test/setupTests.js
-index 7d916f9..a166e08 100644
+index 7d916f9..e640da6 100644
 --- a/test/setupTests.js
 +++ b/test/setupTests.js
-@@ -9,10 +9,13 @@ expect.extend({
- 
-     return {
-       pass,
--      message: () =>
--        pass
--          ? `Expected ${String(received)} to be (ignorning weird spaces) ${String(expected)}`
+@@ -12,7 +12,7 @@ expect.extend({
+       message: () =>
+         pass
+           ? `Expected ${String(received)} to be (ignorning weird spaces) ${String(expected)}`
 -          : `Expected ${String(received)} to be (ignorning weird spaces) ${String(expected)}`,
-+      message: () => {
-+        const expectedStr = String(expected);
-+        const receivedStr = String(received);
-+        return pass
-+          ? `Expected ${receivedStr} not to be (ignoring weird spaces) ${expectedStr}`
-+          : `Expected ${receivedStr} to be (ignoring weird spaces) ${expectedStr}`;
-+      },
++          : `Expected ${String(received)} to not be (ignorning weird spaces) ${String(expected)}`,
      };
    },
  });

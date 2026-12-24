@@ -308,10 +308,12 @@
     "issueKeys": [
       "AaKcAjNEgA11NSt9LM5Q"
     ],
-    "status": "rejected",
+    "status": "pr_opened",
+    "prNumber": 22,
+    "prUrl": "https://github.com/vishwaa0609/luxon/pull/22",
     "reason": "Review rejected: The diff changes the error message text returned when `pass` is true (from `\"Expected ... to be ...\"` to `\"Expected ... not to be ...\"`) which alters the matcher behavior and output messages, as noted in the previous rejection.",
-    "attempts": 3,
-    "updatedAt": "2026-12-24T03:48:10.112Z"
+    "attempts": 4,
+    "updatedAt": "2026-12-24T16:18:31.304Z"
   },
   {
     "key": "javascript:S7773:test/helpers.js:25f397566aa4",
