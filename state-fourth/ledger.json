@@ -76,9 +76,9 @@
       "AaKcAjJdgA11NSt9LM4q"
     ],
     "status": "rejected",
-    "reason": "Review rejected: The test modification replaces an existing test (`IANAZone.type returns a static string`) instead of adding a new test, which violates the requirement not to edit/delete existing tests.",
-    "attempts": 3,
-    "updatedAt": "2026-12-23T17:26:16.402Z"
+    "reason": "Review rejected: No test runs changed line(s) 36 of src/zones/IANAZone.js; add a test that covers them",
+    "attempts": 4,
+    "updatedAt": "2026-12-24T08:58:21.397Z"
   },
   {
     "key": "javascript:S7773:src/zones/invalidZone.js:972fd34b130b",
