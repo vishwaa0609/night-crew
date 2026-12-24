@@ -309,9 +309,9 @@
       "AaKcAjNEgA11NSt9LM5Q"
     ],
     "status": "rejected",
-    "reason": "Review rejected: The diff changes the error message text returned when `pass` is true (from `\\\"Expected ... to be ...\\\"` to `\\\"Expected ... not to be ...\\\"`) which alters the matcher behavior and output messages.",
-    "attempts": 2,
-    "updatedAt": "2026-12-24T01:51:04.962Z"
+    "reason": "Review rejected: The diff changes the error message text returned when `pass` is true (from `\"Expected ... to be ...\"` to `\"Expected ... not to be ...\"`) which alters the matcher behavior and output messages, as noted in the previous rejection.",
+    "attempts": 3,
+    "updatedAt": "2026-12-24T03:48:10.112Z"
   },
   {
     "key": "javascript:S7773:test/helpers.js:25f397566aa4",
