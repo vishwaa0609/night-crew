@@ -21,9 +21,9 @@
       "AaKcAjMTgA11NSt9LM5M"
     ],
     "status": "rejected",
-    "reason": "Review rejected: The test failure shows that the added test expectations fail (`expect(d.offset).toBe(-120)` received false/different offset, or `d.isValid` is false). The fix does not pass the test suite and changes behavior incorrectly or uses incorrect test assertions.",
-    "attempts": 1,
-    "updatedAt": "2026-12-22T08:52:47.480Z"
+    "reason": "Review rejected: The test failure shows that the added test expectations fail (`expect(i.day).toBe(25)` received 24). The fix does not pass the test suite and changes behavior incorrectly or uses incorrect test assertions.",
+    "attempts": 2,
+    "updatedAt": "2026-12-24T00:34:14.816Z"
   },
   {
     "key": "javascript:S2871:src/impl/english.js:d49186e2f775",
