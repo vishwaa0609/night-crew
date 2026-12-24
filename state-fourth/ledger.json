@@ -21,9 +21,9 @@
       "AaKcAjMTgA11NSt9LM5M"
     ],
     "status": "rejected",
-    "reason": "Review rejected: The test failure shows that the added test expectations fail (`expect(d.day).toBe(25)` received 24). The fix does not pass the test suite and changes behavior incorrectly or uses incorrect test assertions.",
-    "attempts": 3,
-    "updatedAt": "2026-12-24T02:24:52.502Z"
+    "reason": "Review rejected: The patch modifies existing test expectations unrelated to the SonarQube issue (changing `expect(i.day).toBe(11)` to `12` in other tests), which breaks the test suite.",
+    "attempts": 4,
+    "updatedAt": "2026-12-24T14:54:04.986Z"
   },
   {
     "key": "javascript:S2871:src/impl/english.js:d49186e2f775",

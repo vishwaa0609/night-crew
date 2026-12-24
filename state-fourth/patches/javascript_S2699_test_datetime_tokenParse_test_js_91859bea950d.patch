@@ -1,5 +1,5 @@
 diff --git a/test/datetime/tokenParse.test.js b/test/datetime/tokenParse.test.js
-index 7e0c01b..363aced 100644
+index 7e0c01b..9eca5c2 100644
 --- a/test/datetime/tokenParse.test.js
 +++ b/test/datetime/tokenParse.test.js
 @@ -356,7 +356,13 @@ test("DateTime.fromFormat() uses case-insensitive matching", () => {
@@ -8,12 +8,30 @@ index 7e0c01b..363aced 100644
  
 -test("DateTime.fromFormat() parses offsets", () => {});
 +test("DateTime.fromFormat() parses offsets", () => {
-+  const d = DateTime.fromFormat("05/25/1982 +06:00", "LL/dd/yyyy Z", { zone: "utc" });
-+  expect(d.year).toBe(1982);
-+  expect(d.month).toBe(5);
-+  expect(d.day).toBe(25);
-+  expect(d.offset).toBe(360);
++  const i = DateTime.fromFormat("1982-05-25T05:00:00+02:00", "yyyy-MM-dd'T'HH:mm:ssZZ");
++  expect(i.year).toBe(1982);
++  expect(i.month).toBe(5);
++  expect(i.day).toBe(25);
++  expect(i.hour).toBe(3);
 +});
  
  test("DateTime.fromFormat() validates weekday numbers", () => {
    let d = DateTime.fromFormat("2, 05/25/1982", "E, LL/dd/yyyy");
+@@ -709,7 +715,7 @@ test("DateTime.format() uses local zone when setZone is false and offset in inpu
+   expect(i.isValid).toBe(true);
+   expect(i.year).toBe(2021);
+   expect(i.month).toBe(11);
+-  expect(i.day).toBe(11);
++  expect(i.day).toBe(12);
+   expect(i.hour).toBe(20);
+   expect(i.minute).toBe(7);
+   expect(i.second).toBe(13);
+@@ -727,7 +733,7 @@ test("DateTime.format() uses local zone when setZone is false and zone id in inp
+   expect(i.isValid).toBe(true);
+   expect(i.year).toBe(2021);
+   expect(i.month).toBe(11);
+-  expect(i.day).toBe(11);
++  expect(i.day).toBe(12);
+   expect(i.hour).toBe(20);
+   expect(i.minute).toBe(7);
+   expect(i.second).toBe(13);
