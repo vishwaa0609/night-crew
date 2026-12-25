@@ -444,3 +444,10 @@
 {"ts":"2026-12-25T02:20:24.495Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
 {"ts":"2026-12-25T02:20:24.496Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":4,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-25T02:57:39.897Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-25T03:45:14.518Z","agent":"crew","event":"shift_started","detail":"Night shift started (schedule)"}
+{"ts":"2026-12-25T03:45:14.527Z","agent":"crew","event":"sweep_stale","detail":"Swept 0 stale Tirion sessions"}
+{"ts":"2026-12-25T03:45:15.168Z","agent":"scout","event":"issues_listed","detail":"Found 4 open issues (4 in workflow files, skipped: githubactions:S7637, githubactions:S6505, githubactions:S8543)"}
+{"ts":"2026-12-25T03:45:15.168Z","agent":"scout","event":"queue_empty","detail":"No batch to try: every open issue has a PR or is resting after 3 attempts"}
+{"ts":"2026-12-25T03:45:15.168Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":4,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
+{"ts":"2026-12-25T03:45:22.473Z","agent":"reporter","event":"report_issue_error","detail":"GitHub API error: status 410 at /repos/vishwaa0609/class-transformer/issues"}
+{"ts":"2026-12-25T03:45:22.473Z","agent":"reporter","event":"report_published","detail":"{\"path\":\"reports/morning-report-2026-12-25.md\",\"byAgent\":true}"}
