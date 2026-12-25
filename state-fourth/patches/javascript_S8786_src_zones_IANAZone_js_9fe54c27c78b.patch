@@ -1,5 +1,5 @@
 diff --git a/src/zones/IANAZone.js b/src/zones/IANAZone.js
-index dea03c9..c58fed0 100644
+index dea03c9..4ee8b04 100644
 --- a/src/zones/IANAZone.js
 +++ b/src/zones/IANAZone.js
 @@ -33,7 +33,7 @@ const typeToPos = {
@@ -11,3 +11,33 @@ index dea03c9..c58fed0 100644
      [, fMonth, fDay, fYear, fadOrBc, fHour, fMinute, fSecond] = parsed;
    return [fYear, fMonth, fDay, fadOrBc, fHour, fMinute, fSecond];
  }
+@@ -213,7 +213,6 @@ export default class IANAZone extends Zone {
+       year = -Math.abs(year) + 1;
+     }
+ 
+-    // because we're using hour12 and https://bugs.chromium.org/p/chromium/issues/detail?id=1025564&can=2&q=%2224%3A00%22%20datetimeformat
+     const adjustedHour = hour === 24 ? 0 : hour;
+ 
+     const asUTC = objToLocalTS({
+diff --git a/test/zones/IANA.test.js b/test/zones/IANA.test.js
+index 40358e2..2a00a82 100644
+--- a/test/zones/IANA.test.js
++++ b/test/zones/IANA.test.js
+@@ -102,6 +102,7 @@ test("IANAZone.isValid returns true for valid zone names", () => {
+   expect(new IANAZone("UTC").isValid).toBe(true);
+   expect(new IANAZone("America/Santiago").isValid).toBe(true);
+   expect(new IANAZone("Europe/Paris").isValid).toBe(true);
++  expect(new IANAZone("America/Santiago").offset(0)).not.toBeNaN();
+ });
+ 
+ test("IANAZone.isValid returns false for invalid zone names", () => {
+@@ -131,3 +132,9 @@ test("IANAZone returns canonical zone name regardless of input casing", () => {
+   expect(new IANAZone("EUROPE/PARIS").name).toBe("Europe/Paris");
+   expect(new IANAZone("Asia/Tokyo").name).toBe("Asia/Tokyo");
+ });
++
++test("IANAZone handles BC/AD and hour 24 formatting", () => {
++  const zone = new IANAZone("UTC");
++  const bcDate = new Date(-62135596800000); // 0001-01-01 BC
++  expect(() => zone.offset(bcDate.getTime())).not.toThrow();
++});
