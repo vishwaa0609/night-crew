@@ -20,10 +20,10 @@
     "issueKeys": [
       "AaKcAjMTgA11NSt9LM5M"
     ],
-    "status": "failed",
-    "reason": "Model router night-crew-model failed through google:gemini-3.5-flash-lite: Model provider google:gemini-3.5-flash-lite failed: 503 [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n].",
-    "attempts": 4,
-    "updatedAt": "2026-12-25T03:49:23.924Z"
+    "status": "rejected",
+    "reason": "Review rejected: The patch added an assertion with an incorrect expected value (Expected: 360, Received: -240), causing the test suite to fail.",
+    "attempts": 5,
+    "updatedAt": "2026-12-25T16:07:39.829Z"
   },
   {
     "key": "javascript:S2871:src/impl/english.js:d49186e2f775",
