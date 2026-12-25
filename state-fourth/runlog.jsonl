@@ -2089,3 +2089,6 @@
 {"ts":"2026-12-25T13:31:22.431Z","agent":"crew","event":"shift_ended","detail":"{\"issuesFound\":71,\"batchesPlanned\":0,\"batchesAttempted\":0,\"succeeded\":0,\"rejected\":0,\"failed\":0,\"prsOpened\":0}"}
 {"ts":"2026-12-25T13:31:24.101Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
 {"ts":"2026-12-25T13:31:24.449Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
+{"ts":"2026-12-25T13:59:04.873Z","agent":"crew","event":"backup_skipped","detail":"Backup slot: a shift started in the last 60 minutes, nothing to do"}
+{"ts":"2026-12-25T13:59:07.044Z","agent":"verifier","event":"gate_pending","detail":"PR 1: NONE"}
+{"ts":"2026-12-25T13:59:07.559Z","agent":"verifier","event":"gate_pending","detail":"PR 2: NONE"}
